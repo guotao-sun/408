@@ -28,7 +28,7 @@
       const mine = String(picked).indexOf(k) > -1;
       const isAns = String((S._map[n] || {}).ans || '').indexOf(k) > -1;
       if (isAns && mine) { cls += ' correct mine'; mk = '✓'; }
-      else if (isAns) { cls += ' correct missed'; mk = '✓漏'; }
+      else if (isAns) { cls += ' correct missed'; mk = S.multi.some(m => m.n === n) ? '✓漏' : '✓'; }
       else if (mine) { cls += ' wrong'; mk = '✗'; }
       else { cls += ' dim'; }
     } else if (!picked && draft[n] && draft[n].indexOf(k) > -1) {
