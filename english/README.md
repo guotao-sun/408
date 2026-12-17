@@ -4,10 +4,10 @@
 
 ## 在线站点（GitHub Pages）
 
-**站点首页：<https://guotao-sun.github.io/408/english/exam/>**
+**站点首页：<https://guotao-sun.github.io/408/english/>**
 
 - **2010–2026 全卷交互练习（17 套）**：入口见站点首页“交互练习”区，直达链接形如
-  <https://guotao-sun.github.io/408/english/exam/practice/2025-english2-practice.html>（把 2025 换成对应年份即可）
+  <https://guotao-sun.github.io/408/english/practice/2025-english2-practice.html>（把 2025 换成对应年份即可）
   - 按原卷结构还原：完形 → 阅读 → 新题型 → 翻译 → 作文
   - 点选项即判分，展开中文解析（依据句 / 为什么选 / 错项分析）
   - 支持计时、单题重做、全部重做；答题进度保存在浏览器本地，刷新不丢
@@ -17,11 +17,12 @@
 
 | 目录 / 文件 | 说明 |
 |---|---|
-| `index.html` | 站点首页：练习页入口 + 各年份真题链接 |
+| `index.html` | 站点首页：交互练习入口 + 各年份真题 PDF + 备考资料 + 词汇入口 |
 | `practice/` | 交互练习页（2010–2026 共 17 套全卷） |
 | `papers/` | 2010–2026 年原始真题 PDF 共 18 份（纯试题、无解析，含 2010–2022 合并本） |
 | `extras/` | 备考资料：作文模板速记卡、阅读救命词表（各含网页版 HTML 与 PDF 双版本） |
 | `notes/` | 学习笔记（纯 Markdown，仅仓库存档、不上站点）：`pronunciation-linking-core.md` 发音连读与意群断句、`reading-question-logic.md` 阅读命题逻辑与定位法 |
+| `vocab/` | 大纲词汇页（`index.html` 6551 词表 + `english_data.js` 词库数据），可从首页导航“词汇”进入 |
 
 ## 使用说明
 

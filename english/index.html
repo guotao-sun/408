@@ -1,287 +1,367 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>考研英语词汇 - 极简背单词</title>
-    <style>
-        :root{--sidebar-width:260px;--primary:#c0392b;--primary-light:rgba(192,57,43,0.08);--bg:#f8f6f3;--text:#2c2c2c;--text-secondary:#777;--border:rgba(0,0,0,0.06)}
-        *{margin:0;padding:0;box-sizing:border-box}
-        body,html{height:100%;width:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow:hidden;user-select:none}
-        .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:16px 0;transition:transform .3s cubic-bezier(0.16,1,0.3,1)}
-        .sidebar::-webkit-scrollbar{width:4px}
-        .sidebar::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.08);border-radius:4px}
-        .sidebar-section{padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04)}
-        .sidebar-section:last-child{border-bottom:none}
-        .sidebar-title{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--primary);font-weight:800;padding:0 18px;margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
-        .sidebar-title::after{content:'▾';font-size:10px;transition:transform .2s;color:var(--text-secondary)}
-        .sidebar-section.collapsed .sidebar-title::after{transform:rotate(-90deg)}
-        .sidebar-section.collapsed .sidebar-section-body{display:none}
-        .nav-btns{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);display:flex;gap:16px;pointer-events:auto}
-        .nav-btn{width:56px;height:56px;border-radius:50%;border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s cubic-bezier(0.16,1,0.3,1);font-size:22px;color:var(--text-secondary)}
-        .nav-btn:hover{border-color:rgba(192,57,43,0.3);color:var(--primary);background:rgba(255,255,255,0.95)}
-        .nav-btn:active{transform:scale(0.92)}
-        .nav-btn:disabled{opacity:0.3;cursor:not-allowed}
-        .sidebar-back{display:flex;align-items:center;gap:6px;padding:8px 18px;color:var(--text-secondary);text-decoration:none;font-size:13px;font-weight:500;transition:.2s}
-        .sidebar-back:hover{color:var(--primary)}
-        .sidebar .pill{display:block;margin:4px 12px;width:calc(100% - 24px);text-align:left}
-        .sidebar .search-box{padding:0 12px}
-        .sidebar .search-box input{width:100%}
-        .sidebar .search-box input:focus{width:100%}
-        .menu-toggle{display:none;position:fixed;top:12px;left:12px;z-index:150;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;color:var(--text)}
-        .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:90}
-        .sidebar-overlay.show{display:block}
-        .pill{padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid rgba(0,0,0,0.08);background:#fff;color:#777;transition:0.3s cubic-bezier(0.16,1,0.3,1);white-space:nowrap}
-        .pill:hover{background:rgba(192,57,43,0.04);color:var(--primary);border-color:rgba(192,57,43,0.15)}
-        .pill.active{background:var(--primary-light);color:var(--primary);border-color:rgba(192,57,43,0.2)}
-        .pill.active-sub{background:rgba(192,57,43,0.1);color:var(--primary);border-color:rgba(192,57,43,0.2)}
-        .pill.gp{background:rgba(192,57,43,0.06);color:var(--primary);border-color:rgba(192,57,43,0.12);font-weight:600}
-        .pill.gp.active{background:rgba(192,57,43,0.1);border-color:rgba(192,57,43,0.2)}
-        .tag{font-size:13px;font-weight:bold;color:#999;background:rgba(0,0,0,0.03);padding:5px 10px;border-radius:8px}
-        .search-box{pointer-events:auto}
-        .search-box input{padding:5px 12px;border-radius:20px;border:1px solid rgba(0,0,0,0.08);font-size:14px;outline:none;transition:0.3s cubic-bezier(0.16,1,0.3,1);background:#fff;color:var(--text)}
-        .search-box input:focus{border-color:rgba(192,57,43,0.3)}
-        .search-box input::placeholder{color:#ccc}
-        #main-screen{height:100%;margin-left:var(--sidebar-width);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;position:relative}
-        .word-card{width:90%;max-width:800px;padding:20px}
-        .word-line{font-size:72px;font-weight:800;margin-bottom:8px;letter-spacing:-1px}
-        .def-item{font-size:26px;line-height:1.5;margin-bottom:8px;color:#1d1d1f}
-        .page-info{font-size:14px;color:#999;margin-top:16px}
-        #fav-btn.active{color:#FF3B30}
-        .hint{position:absolute;bottom:16px;font-size:12px;color:#ccc}
-        #sr{display:none;position:fixed;top:50%;left:calc(var(--sidebar-width) + (100% - var(--sidebar-width)) / 2);transform:translate(-50%,-50%);width:90%;max-width:560px;max-height:65vh;overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.15);z-index:110;padding:10px}
-        #sr.show{display:block}
-        .si{padding:8px 12px;border-radius:10px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,0.04)}
-        .si:hover{background:rgba(192,57,43,0.02)}
-        .si:last-child{border-bottom:none}
-        .si-w{font-size:17px;font-weight:700}
-        .si-d{font-size:13px;color:#999;margin-top:2px}
-        .si-p{font-size:11px;color:var(--primary);margin-top:1px}
-        #bv{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:200;overflow-y:auto;padding:16px;box-sizing:border-box}
-        #bv.show{display:block}
-        .bg{margin-bottom:20px}
-        .bgt{font-size:17px;font-weight:700;color:var(--primary);padding:8px 0;border-bottom:2px solid rgba(192,57,43,0.15);margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-        .bgt .ct{font-size:13px;color:#999;font-weight:400}
-        .bgt .ar{transition:transform .2s}
-        .bgt.hid .ar{transform:rotate(-90deg)}
-        .bw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
-        .bw-grid.hid{display:none}
-        .bw-item{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;transition:0.3s cubic-bezier(0.16,1,0.3,1)}
-        .bw-item:hover{border-color:rgba(192,57,43,0.2);background:rgba(192,57,43,0.02)}
-        .bw-item .bw-w{font-size:15px;font-weight:600}
-        .bw-item .bw-d{font-size:12px;color:#999;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .cb{position:fixed;top:14px;right:20px;z-index:210;pointer-events:auto}
-        .loading{text-align:center;padding:40px;color:#999;font-size:16px}
-        @media(max-width:768px){
-            .sidebar{transform:translateX(-100%);width:280px}
-            .sidebar.open{transform:translateX(0)}
-            .menu-toggle{display:block}
-            #main-screen{margin-left:0}
-            .word-line{font-size:44px}
-            .def-item{font-size:19px}
-            #sr{left:50%;transform:translateX(-50%)}
-            .nav-btns{bottom:100px}
-            .nav-btn{width:48px;height:48px;font-size:18px}
-        }
-    </style>
-</head>
-<body oncontextmenu="return false">
-<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
-<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
-<div class="sidebar" id="sidebar">
-    <a href="../index.html" class="sidebar-back">← 返回</a>
-    <a href="exam/index.html" class="sidebar-back" style="color:var(--primary);font-weight:600">英语二真题练习 →</a>
-    <div class="sidebar-section collapsed" id="gs">
-        <div class="sidebar-title" onclick="toggleSection(this)">词库分类</div>
-        <div class="sidebar-section-body">
-            <div class="pill gp active" id="g-bk" onclick="setGroup('必考词')">必考词</div>
-            <div class="pill gp" id="g-jc" onclick="setGroup('基础词')">基础词</div>
-            <div class="pill gp" id="g-jd" onclick="setGroup('简单基础词')">简单词</div>
-            <div class="pill gp" id="g-cg" onclick="setGroup('超纲词')">超纲词</div>
-        </div>
-    </div>
-    <div class="sidebar-section" id="us" style="display:none">
-        <div class="sidebar-title" onclick="toggleSection(this)">单元</div>
-        <div class="sidebar-section-body"><div id="up"></div></div>
-    </div>
-    <div class="sidebar-section" id="fs" style="display:none">
-        <div class="sidebar-title" onclick="toggleSection(this)">收藏筛选</div>
-        <div class="sidebar-section-body"><div id="ff"></div></div>
-    </div>
-    <div class="sidebar-section collapsed">
-        <div class="sidebar-title" onclick="toggleSection(this)">浏览模式</div>
-        <div class="sidebar-section-body">
-            <div class="pill active" id="m-seq" onclick="setMode('seq')">顺序</div>
-            <div class="pill" id="m-rand" onclick="setMode('rand')">随机</div>
-            <div class="pill" id="m-reset" onclick="resetQ()">重置</div>
-        </div>
-    </div>
-    <div class="sidebar-section collapsed">
-        <div class="sidebar-title" onclick="toggleSection(this)">视图</div>
-        <div class="sidebar-section-body">
-            <div class="pill active" id="v-all" onclick="setView('all')">学习</div>
-            <div class="pill" id="v-fav" onclick="setView('fav')">收藏</div>
-            <div class="pill" id="browse-btn" onclick="toggleBrowse()">📚 浏览全部</div>
-        </div>
-    </div>
-    <div class="sidebar-section collapsed">
-        <div class="sidebar-title" onclick="toggleSection(this)">搜索</div>
-        <div class="sidebar-section-body">
-            <div class="search-box"><input id="si" placeholder="搜索单词..." oninput="doSearch(this.value)" onfocus="doSearch(this.value)" onblur="setTimeout(hideSR,200)"></div>
-        </div>
-    </div>
-    <div class="sidebar-section">
-        <div id="progress" class="tag" style="margin:0 18px;display:block;text-align:center">0/0</div>
-    </div>
-</div>
-<div id="main-screen">
-    <div class="word-card">
-        <div class="word-line" id="dw">Loading...</div>
-        <div id="dd"></div>
-        <div class="page-info" id="dp"></div>
-    </div>
-    <div class="nav-btns">
-        <button class="nav-btn" id="prev-btn" onclick="event.stopPropagation();goPrev()">◂</button>
-        <button class="nav-btn" id="fav-btn" onclick="toggleFav(event)" style="width:48px;height:48px;font-size:24px">★</button>
-        <button class="nav-btn" id="next-btn" onclick="event.stopPropagation();goNext()">▸</button>
-    </div>
-    <div class="hint">← → 方向键翻页</div>
-</div>
-<div id="sr"></div>
-<div id="bv"><div class="cb"><div class="pill" onclick="toggleBrowse()">✕</div></div><div id="bc"></div></div>
-<script src="english_data.js"></script>
-<script>
-
-const GMAP={'必考词':'bk','基础词':'jc','简单基础词':'jd','超纲词':'cg'};
-
-let S=JSON.parse(localStorage.getItem('ws'))||{v:'all',g:'必考词',u:'all',s:'seq',ff:'all'};
-let PM=JSON.parse(localStorage.getItem('wp'))||{};
-let FV=JSON.parse(localStorage.getItem('wf'))||{};
-let RQ=JSON.parse(localStorage.getItem('wr'))||{};
-let Q=[],C=0,bOpen=false,sIdx=null;
-
-const AC=new(window.AudioContext||window.webkitAudioContext)();
-const NS=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
-let ni=0;
-function playN(d){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=NS[((ni%NS.length)+NS.length)%NS.length];o.type='sine';g.gain.setValueAtTime(.1,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.2);o.start();o.stop(AC.currentTime+.2);ni+=d}
-
-function getWords(){
-    const gd=WD[S.g];
-    if(!gd)return[];
-    if(S.u==='all')return Object.entries(gd).flatMap(([p,ws])=>ws.map(w=>({w:w[0],d:w[1],p})));
-    const ud=gd[S.u];if(!ud)return[];
-    return ud.map(w=>({w:w[0],d:w[1],p:S.u}));
-}
-
-function buildQ(fr=false){
-    let base,key=S.v+'_'+S.g+'_'+S.u+'_'+S.s;
-    if(S.v==='fav'){base=Object.values(FV);if(S.ff!=='all')base=base.filter(w=>w.p===S.ff)}
-    else base=getWords();
-    if(!base.length){Q=[];C=0;renderE();return}
-    if(S.s==='rand'){
-        if(fr||!RQ[key]||RQ[key].length!==base.length){RQ[key]=[...base].sort(()=>Math.random()-.5);localStorage.setItem('wr',JSON.stringify(RQ))}
-        Q=RQ[key];
-    }else Q=base;
-    C=fr?0:(PM[key]||0);if(C>=Q.length)C=0;
-    renderW();updateFUI();
-}
-
-function renderW(){
-    if(!Q.length)return;
-    const w=Q[C];
-    document.getElementById('dw').innerText=w.w;
-    document.getElementById('dd').innerHTML=w.d.split(/[;；]/).map(d=>'<div class="def-item">'+d.trim()+'</div>').join('');
-    document.getElementById('dp').innerText=w.p?'📖 '+w.p:'';
-    document.getElementById('fav-btn').className=FV[w.w]?'active':'';
-    document.getElementById('progress').innerText=(C+1)+'/'+Q.length;
-    document.getElementById('prev-btn').disabled=C===0;
-    document.getElementById('next-btn').disabled=C>=Q.length-1;
-    PM[S.v+'_'+S.g+'_'+S.u+'_'+S.s]=C;
-    localStorage.setItem('wp',JSON.stringify(PM));
-}
-function renderE(){document.getElementById('dw').innerText='暂无词汇';document.getElementById('dd').innerHTML='<div class="def-item">请选择分类</div>';document.getElementById('dp').innerText='';document.getElementById('progress').innerText='0/0'}
-
-function toggleSection(titleEl){titleEl.parentElement.classList.toggle('collapsed')}
-
-function goNext(){if(C<Q.length-1){C++;playN(1);renderW()}}
-
-function goPrev(){if(C>0){C--;playN(-1);renderW()}}
-
-function setMode(m){S.s=m;save();document.getElementById('m-seq').classList.toggle('active',m==='seq');document.getElementById('m-rand').classList.toggle('active',m==='rand');document.getElementById('m-reset').innerText=m==='rand'?'重洗':'重置';buildQ()}
-
-function setGroup(g){S.g=g;S.u='all';save();document.querySelectorAll('#gs .pill').forEach(e=>e.classList.remove('active'));document.getElementById('g-'+GMAP[g]).classList.add('active');updateUS();buildQ()}
-
-function setUnit(u){S.u=u;save();document.querySelectorAll('#up .pill').forEach(e=>e.classList.remove('active-sub'));const id='u_'+u.replace(/[^a-zA-Z0-9]/g,'_');const b=document.getElementById(id);if(b)b.classList.add('active-sub');buildQ()}
-
-function updateUS(){
-    document.getElementById('us').style.display='';
-    const cd=CI[S.g];let h='<div class="pill active-sub" onclick="setUnit(&apos;all&apos;)">全部</div>';
-    for(const p in cd){const id='u_'+p.replace(/[^a-zA-Z0-9]/g,'_');const s=p.replace(S.g,'')||p;h+='<div class="pill" id="'+id+'" onclick="setUnit(&apos;'+p.replace(/'/g,"&apos;")+'&apos;)">'+s+'('+cd[p]+')</div>'}
-    document.getElementById('up').innerHTML=h;
-}
-
-function setView(v){S.v=v;save();document.getElementById('v-all').classList.toggle('active',v==='all');document.getElementById('v-fav').classList.toggle('active',v==='fav');document.getElementById('gs').style.display=v==='all'?'':'none';document.getElementById('us').style.display=v==='all'?'':'none';document.getElementById('fs').style.display=v==='fav'?'':'none';buildQ()}
-
-function save(){localStorage.setItem('ws',JSON.stringify(S))}
-
-function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('show')}
-
-function toggleFav(e){e.stopPropagation();if(!Q.length)return;const w=Q[C];FV[w.w]?delete FV[w.w]:FV[w.w]=w;localStorage.setItem('wf',JSON.stringify(FV));document.getElementById('fav-btn').className=FV[w.w]?'active':''}
-
-function updateFUI(){if(S.v!=='fav')return;const srcs=new Set(Object.values(FV).map(w=>w.p));let h='<div class="pill '+(S.ff==='all'?'active-sub':'')+'" onclick="setFF(&apos;all&apos;)">全部</div>';for(const s of srcs)h+='<div class="pill '+(S.ff===s?'active-sub':'')+'" onclick="setFF(&apos;'+s.replace(/'/g,"&apos;")+'&apos;)">'+s+'</div>';document.getElementById('ff').innerHTML=h}
-function setFF(f){S.ff=f;save();buildQ()}
-function resetQ(){buildQ(true)}
-
-// Search
-function ensureSI(){if(sIdx)return;sIdx=[];for(const[g,cd]of(Object.entries(WD)))for(const[p,ws]of(Object.entries(cd)))for(const w of ws)sIdx.push({w:w[0],d:w[1],p})}
-function doSearch(q){const r=document.getElementById('sr');if(!q.trim()){r.classList.remove('show');return}ensureSI();const ql=q.toLowerCase().trim();const m=sIdx.filter(w=>w.w.toLowerCase().includes(ql)||w.d.toLowerCase().includes(ql)).slice(0,30);if(!m.length){r.innerHTML='<div class="loading">🔍 无匹配</div>'}else{r.innerHTML=m.map(w=>'<div class="si" onclick="goW(&apos;'+w.w.replace(/'/g,"&apos;")+'&apos;,&apos;'+w.p.replace(/'/g,"&apos;")+'&apos;)"><div class="si-w">'+w.w+'</div><div class="si-d">'+w.d+'</div><div class="si-p">'+w.p+'</div></div>').join('')}r.classList.add('show')}
-function hideSR(){document.getElementById('sr').classList.remove('show')}
-
-async function goW(word,page){
-    hideSR();document.getElementById('si').value='';
-    let group='必考词';for(const g of Object.keys(CI))if(page.startsWith(g)||page===g){group=g;break}
-    S.v='all';S.g=group;S.u=page;S.s='seq';save();
-    document.getElementById('v-all').classList.add('active');document.getElementById('v-fav').classList.remove('active');
-    document.getElementById('gs').style.display='';
-    document.querySelectorAll('#gs .pill').forEach(e=>e.classList.remove('active'));
-    document.getElementById('g-'+GMAP[group]).classList.add('active');
-    document.getElementById('m-seq').classList.add('active');document.getElementById('m-rand').classList.remove('active');
-    updateUS();buildQ();
-    const idx=Q.findIndex(w=>w.w===word);if(idx>=0){C=idx;renderW()}
-    if(window.innerWidth<=768){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('show')}
-}
-
-// Browse
-function toggleBrowse(){bOpen=!bOpen;document.getElementById('bv').classList.toggle('show',bOpen);if(bOpen)renderB()}
-function renderB(){
-    let h='';
-    for(const[g,cd]of(Object.entries(WD))){
-        for(const[p,ws]of(Object.entries(cd))){
-            h+='<div class="bg"><div class="bgt" onclick="this.classList.toggle(&apos;hid&apos;);this.nextElementSibling.classList.toggle(&apos;hid&apos;)"><span>'+p+' <span class="ct">('+ws.length+'词)</span></span><span class="ar">▼</span></div><div class="bw-grid">'+ws.map(w=>'<div class="bw-item" onclick="goW(&apos;'+w[0].replace(/'/g,"&apos;")+'&apos;,&apos;'+p.replace(/'/g,"&apos;")+'&apos;)"><div class="bw-w">'+w[0]+'</div><div class="bw-d">'+w[1]+'</div></div>').join('')+'</div></div>'
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="考研英语二历年真题 PDF（2010–2026）与在线交互练习：点选项即判分，逐题中文解析。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>考研英语二 · 真题练习</title>
+<style>
+  /* ===== 设计变量：浅色 / 深色 ===== */
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#f5f5f7;
+    --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+    --accent:#0071e3; --accent-soft:rgba(0,113,227,.1);
+    --border:rgba(0,0,0,.08); --border-strong:rgba(0,0,0,.16);
+    --nav-bg:rgba(255,255,255,.65);
+    --glass:rgba(255,255,255,.6);
+    --glass-edge:rgba(255,255,255,.6);
+    --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+    --shadow-md:0 2px 6px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08);
+    --shadow-lg:0 4px 12px rgba(0,0,0,.06),0 24px 48px rgba(0,0,0,.12);
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e;
+      --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+      --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+      --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.22);
+      --nav-bg:rgba(22,22,23,.65);
+      --glass:rgba(28,28,30,.55);
+      --glass-edge:rgba(255,255,255,.12);
+      --wash-a:rgba(41,151,255,.22); --wash-b:rgba(191,90,242,.18);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 2px 6px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.45);
+      --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55);
     }
-    document.getElementById('bc').innerHTML=h;
-}
+  }
 
-// Init
-window.onload=function(){
-    document.getElementById('m-seq').classList.toggle('active',S.s==='seq');
-    document.getElementById('m-rand').classList.toggle('active',S.s==='rand');
-    document.getElementById('v-all').classList.toggle('active',S.v==='all');
-    document.getElementById('v-fav').classList.toggle('active',S.v==='fav');
-    document.getElementById('gs').style.display=S.v==='all'?'':'none';
-    document.getElementById('us').style.display=S.v==='all'?'':'none';
-    document.getElementById('fs').style.display=S.v==='fav'?'':'none';
-    document.querySelectorAll('#gs .pill').forEach(e=>e.classList.remove('active'));
-    const gb=document.getElementById('g-'+GMAP[S.g]);if(gb)gb.classList.add('active');
-    if(S.g)updateUS();
-    buildQ();
-    document.addEventListener('keydown',function(e){
-        if(e.key==='Escape'){var sb=document.getElementById('sidebar');if(sb.classList.contains('open')){sb.classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('show')}}
-        if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goNext()}
-        if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goPrev()}
-    });
-};
+  /* ===== 基础：系统字体、正文行距 ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:100%/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a{color:inherit; text-decoration:none}
+  /* ===== 磨玻璃：固定底色晕，供半透明卡片透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:60rem; margin:0 auto; padding:0 1.25rem}
+
+  /* ===== 吸顶半透明导航：内容从下方滚过 ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s var(--ease), background .3s var(--ease);
+  }
+  .nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; max-width:60rem; margin:0 auto}
+  .brand{display:inline-flex; align-items:center; gap:.5rem; font-weight:650; font-size:.95rem; letter-spacing:-.01em}
+  .brand svg{color:var(--accent)}
+  .nav-links{display:flex; align-items:center; gap:.25rem}
+  .navlink{
+    display:inline-flex; align-items:center; padding:.35rem .65rem; border-radius:8px;
+    font-size:.85rem; color:var(--text-2);
+    transition:color .2s, background .2s, transform .1s ease-out;
+  }
+  .navlink:hover{color:var(--text); background:var(--accent-soft)}
+  .navlink:active{transform:scale(.97)}
+
+  /* ===== 入场：轻微上浮，克制无回弹 ===== */
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .rise{animation:rise .55s var(--ease) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+
+  /* ===== Hero：大标题负字距、紧行距 ===== */
+  .hero{padding:4.25rem 0 2.75rem}
+  .badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-size:.78rem; font-weight:550; letter-spacing:.01em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.3rem .8rem; border-radius:999px;
+  }
+  h1{
+    margin:.9rem 0 0; font-size:clamp(2.4rem,7vw,3.6rem);
+    line-height:1.05; letter-spacing:-.02em; font-weight:700; font-optical-sizing:auto;
+  }
+  .lead{margin:1rem 0 0; max-width:34rem; font-size:clamp(1rem,2.5vw,1.15rem); line-height:1.6; color:var(--text-2)}
+  .cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.45rem;
+    padding:.8rem 1.5rem; border-radius:999px; font-size:.95rem; font-weight:600;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s;
+  }
+  .btn:active{transform:scale(.97); transition:transform .1s ease-out}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:var(--shadow-md)}
+  .btn-ghost{border:1px solid var(--border-strong); color:var(--text)}
+  .btn-ghost:hover{background:var(--surface); transform:translateY(-1px)}
+
+  /* ===== 区块 ===== */
+  section{scroll-margin-top:4.5rem; margin-top:3.25rem}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  h2{margin:0; font-size:1.35rem; font-weight:650; letter-spacing:-.015em; line-height:1.2}
+  .sec-sub{font-size:.85rem; color:var(--text-3)}
+
+  /* ===== 练习主卡：大表面 = 更厚阴影 ===== */
+  .feature{
+    display:block; margin-top:1.25rem; padding:1.75rem 1.5rem;
+    background:var(--surface); border:1px solid var(--border); border-radius:1.25rem;
+    box-shadow:var(--shadow-md);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  }
+  .feature:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border-strong)}
+  .feature:active{transform:scale(.97); transition:transform .1s ease-out}
+  .feature-top{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+  .feature-title{font-size:1.2rem; font-weight:650; letter-spacing:-.01em}
+  .arrow{
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+    width:2.1rem; height:2.1rem; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
+    transition:transform .3s var(--ease);
+  }
+  .feature:hover .arrow{transform:translateX(3px)}
+  .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem}
+  .chip{
+    font-size:.75rem; color:var(--text-2);
+    background:var(--surface-2); border:1px solid var(--border);
+    padding:.25rem .7rem; border-radius:999px;
+  }
+  .feature-desc{margin:.9rem 0 0; font-size:.9rem; line-height:1.6; color:var(--text-2)}
+
+  /* ===== 真题年份网格 ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:.75rem; margin-top:1.25rem}
+  .tile{
+    position:relative; display:flex; flex-direction:column;
+    padding:1rem 1.5rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow-sm);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .tile:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+  .tile:active{transform:scale(.97); transition:transform .1s ease-out}
+  .year{font-size:1.3rem; font-weight:650; letter-spacing:-.01em; line-height:1.2}
+  .tile-label{margin-top:.15rem; font-size:.78rem; color:var(--text-3)}
+  .tag{
+    align-self:flex-start; margin-top:.65rem;
+    font-size:.68rem; font-weight:600; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.15rem .5rem; border-radius:6px;
+  }
+  .new{
+    position:absolute; top:1rem; right:1.5rem;
+    font-size:.65rem; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); padding:.1rem .45rem; border-radius:999px;
+  }
+
+  /* ===== 说明与页脚 ===== */
+  .note{
+    display:flex; gap:.75rem; align-items:flex-start;
+    margin-top:3rem; padding:1rem 1.25rem;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:1rem;
+    font-size:.85rem; line-height:1.6; color:var(--text-2);
+  }
+  .note svg{flex-shrink:0; margin-top:.15rem; color:var(--text-3)}
+  /* ===== 磨玻璃卡片：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .tile,.note{
+    background-color:var(--glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 var(--glass-edge);
+  }
+  .tile:hover{box-shadow:var(--shadow-md), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .tile,.note{background:var(--surface); background-image:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+  }
+  footer{
+    margin-top:3rem; border-top:1px solid var(--border);
+    padding:2rem 0 2.75rem; font-size:.8rem; color:var(--text-3);
+  }
+  .foot-in{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  footer a{color:var(--text-2); transition:color .2s}
+  footer a:hover{color:var(--accent)}
+
+  /* ===== 无障碍：减弱动效 / 减弱透明 / 高对比 ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rise{animation:fade .2s ease both}
+    .feature,.tile,.btn,.navlink,.arrow{transition:opacity .2s ease}
+    .feature:hover,.tile:hover,.btn:hover,.feature:hover .arrow{transform:none}
+    .feature:active,.tile:active,.btn:active,.navlink:active{transform:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    .tile,.note{background:var(--surface); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+  }
+  @media (prefers-contrast: more){
+    :root{--border:rgba(0,0,0,.4); --border-strong:rgba(0,0,0,.6); --text-2:#3a3a3c; --text-3:#48484a}
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    .tile,.note{background:var(--surface); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+    .feature,.tile,.note{border-width:1.5px}
+  }
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark){
+    :root{--border:rgba(255,255,255,.5); --border-strong:rgba(255,255,255,.7); --text-2:#d1d1d6; --text-3:#c7c7cc}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 吸顶导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>考研英语二</span>
+    </a>
+    <nav class="nav-links" aria-label="站内导航">
+      <a class="navlink" href="#practice"><span>交互练习</span></a>
+      <a class="navlink" href="#papers"><span>真题 PDF</span></a>
+      <a class="navlink" href="#extras"><span>备考资料</span></a>
+      <a class="navlink" href="vocab/index.html"><span>词汇</span></a>
+      <a class="navlink" href="../index.html"><span>返回</span></a>
+      <a class="navlink" href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <div class="wrap">
+    <div class="hero rise d1">
+      <span class="badge"><span>2027 考研 · 英语（二）</span></span>
+      <h1>历年真题</h1>
+      <p class="lead">2010–2026 年 17 套全卷交互练习：点选项即判分，逐题给出依据句与中文解析；另存原卷真题 PDF。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#practice">
+          <span>开始交互练习</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#papers"><span>浏览历年真题</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 交互练习 ===== -->
+  <section id="practice" class="wrap rise d2">
+    <div class="sec-head">
+      <h2>交互练习</h2>
+      <span class="sec-sub">按原卷结构还原 · 点选判分 · 逐题中文解析</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="practice/2026-english2-practice.html"><span class="new">最新</span><span class="year">2026</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2025-english2-practice.html"><span class="year">2025</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2024-english2-practice.html"><span class="year">2024</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2023-english2-practice.html"><span class="year">2023</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2022-english2-practice.html"><span class="year">2022</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2021-english2-practice.html"><span class="year">2021</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2020-english2-practice.html"><span class="year">2020</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2019-english2-practice.html"><span class="year">2019</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2018-english2-practice.html"><span class="year">2018</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2017-english2-practice.html"><span class="year">2017</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2016-english2-practice.html"><span class="year">2016</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2015-english2-practice.html"><span class="year">2015</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2014-english2-practice.html"><span class="year">2014</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2013-english2-practice.html"><span class="year">2013</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2012-english2-practice.html"><span class="year">2012</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2011-english2-practice.html"><span class="year">2011</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2010-english2-practice.html"><span class="year">2010</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 原始真题 PDF ===== -->
+  <section id="papers" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>原始真题 PDF</h2>
+      <span class="sec-sub">2010–2026 · 纯试题，无答案解析</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="papers/2026-english2.pdf"><span class="new">最新</span><span class="year">2026</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2025-english2.pdf"><span class="year">2025</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2024-english2.pdf"><span class="year">2024</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2023-english2.pdf"><span class="year">2023</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2022-english2.pdf"><span class="year">2022</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2021-english2.pdf"><span class="year">2021</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2020-english2.pdf"><span class="year">2020</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2019-english2.pdf"><span class="year">2019</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2018-english2.pdf"><span class="year">2018</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2017-english2.pdf"><span class="year">2017</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2016-english2.pdf"><span class="year">2016</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2015-english2.pdf"><span class="year">2015</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2014-english2.pdf"><span class="year">2014</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2013-english2.pdf"><span class="year">2013</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2012-english2.pdf"><span class="year">2012</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2011-english2.pdf"><span class="year">2011</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2010-english2.pdf"><span class="year">2010</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2010-2022-english2-combined.pdf"><span class="year">2010–2022</span><span class="tile-label">逐年合并本</span><span class="tag">PDF</span></a>
+    </div>
+
+    <div class="note rise d4">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>练习页的作答记录保存在各自浏览器本地（localStorage），刷新不丢，但换设备不共享，也不会上传到任何服务器。真题 PDF 为纯试题；2010–2026 各年的答案与解析已内置在对应交互练习页中。</span>
+    </div>
+  </section>
+
+  <!-- ===== 备考资料 ===== -->
+  <section id="extras" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>备考资料</h2>
+      <span class="sec-sub">作文模板 · 阅读救命词 · 网页版 / PDF 双版本</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="extras/writing-template-cards.html"><span class="year">作文</span><span class="tile-label">模板速记卡 · 网页版</span><span class="tag">HTML</span></a>
+      <a class="tile" href="extras/writing-template-cards.pdf"><span class="year">作文</span><span class="tile-label">模板速记卡 · PDF</span><span class="tag">PDF</span></a>
+      <a class="tile" href="extras/reading-lifesaving-words.html"><span class="year">阅读</span><span class="tile-label">救命词表 · 网页版</span><span class="tag">HTML</span></a>
+      <a class="tile" href="extras/reading-lifesaving-words.pdf"><span class="year">阅读</span><span class="tile-label">救命词表 · PDF</span><span class="tag">PDF</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 大纲词汇 ===== -->
+  <section id="vocab" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>大纲词汇</h2>
+      <span class="sec-sub">6551 词 · 释义与音标 · 熟悉度记在浏览器本地</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="vocab/index.html"><span class="year">词汇</span><span class="tile-label">6551 词表 · 网页版</span><span class="tag">HTML</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot-in">
+    <span>guotao-sun / 408 · 由 GitHub Pages 托管</span>
+    <a href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>查看仓库 ↗</span></a>
+  </div>
+</footer>
+
+<script>
+  // 滚动边缘效果：内容滚过导航时加深分离，不用生硬分割线
+  (function(){
+    var nav = document.getElementById('nav');
+    var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
 </script>
 </body>
 </html>
