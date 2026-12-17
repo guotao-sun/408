@@ -25,10 +25,11 @@
     let mk = '';
     if (show && picked) {
       cls += ' lock';
-      const correct = String(picked).indexOf(k) > -1;
+      const mine = String(picked).indexOf(k) > -1;
       const isAns = String((S._map[n] || {}).ans || '').indexOf(k) > -1;
-      if (isAns) { cls += ' correct'; mk = '✓'; }
-      else if (correct) { cls += ' wrong'; mk = '✗'; }
+      if (isAns && mine) { cls += ' correct mine'; mk = '✓'; }
+      else if (isAns) { cls += ' correct missed'; mk = '✓漏'; }
+      else if (mine) { cls += ' wrong'; mk = '✗'; }
       else { cls += ' dim'; }
     } else if (!picked && draft[n] && draft[n].indexOf(k) > -1) {
       cls += ' sel';
@@ -39,8 +40,16 @@
       (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
   }
 
-  function expHtml(q) {
-    return '<div class="exp show"><div><span class="lb">答案解析</span></div>' + paras(q.why) +
+  function expHtml(q, picked, isMulti) {
+    const ok = picked === q.ans;
+    const pt = isMulti ? 2 : 1;
+    const cmp = '<div class="ans-cmp">' +
+      '<span>你的答案 <b class="' + (ok ? 'ok' : 'bad') + '">' + esc(picked || '未答') + '</b></span>' +
+      '<span>正确答案 <b>' + esc(q.ans || '') + '</b></span>' +
+      '<span class="vd ' + (ok ? 'ok' : 'bad') + '">' +
+        (ok ? '答对 +' + pt + ' 分' : '答错 0 分' + (isMulti ? '（多选须全对）' : '')) + '</span>' +
+      '</div>';
+    return '<div class="exp show">' + cmp + '<div><span class="lb">答案解析</span></div>' + paras(q.why) +
       (q.src ? '<div style="margin-top:8px;color:var(--muted);font-size:12px">' + esc(q.src) + '</div>' : '') +
       '<button class="redo" data-redo="' + q.n + '">重做本题</button></div>';
   }
@@ -61,7 +70,7 @@
     return '<div class="q' + cls + '" id="q-' + q.n + '">' +
       '<div class="qh"><span class="qn">' + q.n + '.</span><span class="stem">' + esc(q.stem || '') + '</span>' +
       '<span class="tag">' + tag + '</span></div>' +
-      '<div class="opts">' + opts + '</div>' + extra + (picked ? expHtml(q) : '') + '</div>';
+      '<div class="opts">' + opts + '</div>' + extra + (picked ? expHtml(q, picked, isMulti) : '') + '</div>';
   }
 
   function essayCard(e) {
