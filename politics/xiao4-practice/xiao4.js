@@ -82,7 +82,7 @@
       (e.material && e.material.length ? '<div class="material">' +
         e.material.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' : '') +
       '<div class="asks">' + (e.asks || []).map(a => '<p>' + esc(a) + '</p>').join('') + '</div>' +
-      '<button class="reveal" data-reveal="' + e.n + '">看参考答案要点</button>' +
+      '<button class="reveal" data-reveal="' + e.n + '">看参考答案</button>' +
       '<div class="ansbody" id="ans-' + e.n + '">' + pts + '</div></div>';
   }
 
@@ -169,7 +169,7 @@
       const box = document.getElementById('ans-' + n);
       if (box) {
         box.classList.toggle('show');
-        rev.textContent = box.classList.contains('show') ? '收起参考答案' : '看参考答案要点';
+        rev.textContent = box.classList.contains('show') ? '收起参考答案' : '看参考答案';
       }
     }
   });
