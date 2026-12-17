@@ -118,6 +118,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 /* Responsive */
 @media(max-width:900px){.side-nav,.right-panel{display:none}.content{padding:20px;max-width:100%}.q-opts{grid-template-columns:1fr}}
 @media(max-width:768px){.page{flex-direction:column}.top-bar{padding:0 16px}}
+
+/* 肖四入口 */
+.x4links{display:flex;gap:8px;align-items:center}
+.x4a{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(192,57,43,.25);
+  color:#c0392b;text-decoration:none;background:#fff;transition:all .2s;white-space:nowrap}
+.x4a:hover{background:rgba(192,57,43,.08)}
+.x4a.primary{background:#c0392b;color:#fff;border-color:#c0392b}
+.x4a.primary:hover{background:#a93226}
+@media(max-width:768px){.x4links{display:none}}
 </style>
 </head>
 <body>
@@ -128,6 +137,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   <div class="left">
     <a href="../index.html">← 返回</a>
     <span class="title">考研政治</span>
+  </div>
+  <div class="x4links">
+    <a class="x4a primary" href="xiao4-practice/index.html">肖4 在线刷题</a>
+    <a class="x4a" href="xiao4-papers/">肖4 原卷 PDF</a>
   </div>
 </div>
 
