@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2014 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2014_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2014 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2014 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Thinner isn't always better. A number of studies have ___1___ that normal-weight people are in fact at higher risk of some diseases compared to those who are overweight. And there are health conditions for which being overweight is actually ___2___ . For example, heavier women are less likely to develop calcium deficiency than thin women. ___3___ , among the elderly, being somewhat overweight is often an ___4___ of good health.",
+    "Of even greater ___5___ is the fact that obesity turns out to be very difficult to define. It is often defined ___6___ body mass index, or BMI. BMI ___7___ body mass divided by the square of height. An adult with a BMI of 18 to 25 is often considered to be normal weight. Between 25 and 30 is overweight. And over 30 is considered obese. Obesity, ___8___ , can be divided into moderately obese, severely obese, and very severely obese.",
+    "While such numerical standards seem ___9___ , they are not. Obesity is probably less a matter of weight than body fat. Some people with a high BMI are in fact extremely fit, ___10___ others with a low BMI may be in poor ___11___ . For example, many collegiate and professional football players ___12___ as obese, though their percentage body fat is low. Conversely, someone with a small frame may have high body fat but a ___13___ BMI.",
+    "Today we have a(n) ___14___ to label obesity as a disgrace. The overweight are sometimes ___15___ in the media with their faces covered. Stereotypes ___16___ with obesity include laziness, lack of will power, and lower prospects for success. Teachers, employers, and health professionals have been shown to harbor biases against the obese. ___17___ very young children tend to look down on the overweight, and teasing about body build has long been a problem in schools.",
+    "Negative attitudes toward obesity, ___18___ in health concerns, have stimulated a number of anti-obesity ___19___ . My own hospital system has banned sugary drinks from its facilities. Many employers have instituted weight loss and fitness initiatives. Michelle Obama has launched a high-visibility campaign ___20___ childhood obesity, even claiming that it represents our greatest national security threat."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "denied",
+      "concluded",
+      "doubted",
+      "ensured"
+     ],
+     "ans": "B",
+     "ev": "A number of studies have ___1___ that normal-weight people are in fact at higher risk of some diseases",
+     "why": "研究“得出结论”，concluded that 为研究报道搭配。",
+     "trap": "denied/doubted 否定怀疑反义；ensured 保证（研究不能保证事实）。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "protective",
+      "dangerous",
+      "sufficient",
+      "troublesome"
+     ],
+     "ans": "A",
+     "ev": "there are health conditions for which being overweight is actually ___2___ . For example, heavier women are less likely to develop calcium deficiency",
+     "why": "超重反而“有保护作用”，protective 与下例缺钙风险低同向。",
+     "trap": "dangerous/troublesome 反义；sufficient 足够不修饰健康作用。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "Instead",
+      "However",
+      "Likewise",
+      "Therefore"
+     ],
+     "ans": "C",
+     "ev": "heavier women are less likely to develop calcium deficiency than thin women. ___3___ , among the elderly, being somewhat overweight is often an ___4___ of good health.",
+     "why": "女性例与老人例同向并列→Likewise 同样地。",
+     "trap": "Instead/However 转折、Therefore 因果，均不构成同类举例。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "indicator",
+      "objective",
+      "origin",
+      "example"
+     ],
+     "ans": "A",
+     "ev": "among the elderly, being somewhat overweight is often an ___4___ of good health.",
+     "why": "微胖是健康的“指标/标志”，indicator of health。",
+     "trap": "objective 目标、origin 起源、example 例子（超重不是健康的例子而是表征）。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "impact",
+      "relevance",
+      "assistance",
+      "concern"
+     ],
+     "ans": "D",
+     "ev": "Of even greater ___5___ is the fact that obesity turns out to be very difficult to define.",
+     "why": "of concern = 令人关注的问题，倒装强调“更值得关注的是”。",
+     "trap": "impact/relevance/assistance 不与 of greater … 构成“值得关注”义。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "in terms of",
+      "in case of",
+      "in favor of",
+      "in respects of"
+     ],
+     "ans": "A",
+     "ev": "It is often defined ___6___ body mass index, or BMI.",
+     "why": "“以…来定义”，in terms of 表依据。",
+     "trap": "in case of 万一、in favor of 支持、in respects of 非标准搭配（应为 in respect of）。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "measures",
+      "determines",
+      "equals",
+      "modifies"
+     ],
+     "ans": "C",
+     "ev": "BMI ___7___ body mass divided by the square of height.",
+     "why": "BMI“等于”体重除以身高平方，equals 表数学定义。",
+     "trap": "measures 测量（BMI 是计算值不是测量动作）、determines 决定、modifies 修改，均不合公式义。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "in essence",
+      "in contrast",
+      "in turn",
+      "in part"
+     ],
+     "ans": "C",
+     "ev": "And over 30 is considered obese. Obesity, ___8___ , can be divided into moderately obese, severely obese, and very severely obese.",
+     "why": "肥胖“进而/又”可再分三级，in turn 表递进一层。",
+     "trap": "in essence 本质、in contrast 对比、in part 部分，均不合层层细分逻辑。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "complicated",
+      "conservative",
+      "variable",
+      "straightforward"
+     ],
+     "ans": "D",
+     "ev": "While such numerical standards seem ___9___ , they are not.",
+     "why": "while 让步+they are not→看似“简单明了”实则不然，straightforward。",
+     "trap": "complicated 反义（若看似复杂则 they are not 矛盾）；conservative/variable 与数值标准看似清晰无关。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "so",
+      "while",
+      "since",
+      "unless"
+     ],
+     "ans": "B",
+     "ev": "Some people with a high BMI are in fact extremely fit, ___10___ others with a low BMI may be in poor ___11___ .",
+     "why": "高 BMI 健壮 vs 低 BMI 状态差→对比 while。",
+     "trap": "so/since 因果、unless 条件，均不构成对比。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "shape",
+      "spirit",
+      "balance",
+      "taste"
+     ],
+     "ans": "A",
+     "ev": "others with a low BMI may be in poor ___11___ .",
+     "why": "in poor shape = 身体状况差，与 fit 反义对应。",
+     "trap": "spirit 精神、balance 平衡、taste 品味，均不指体格状态。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "start",
+      "qualify",
+      "retire",
+      "stay"
+     ],
+     "ans": "B",
+     "ev": "many collegiate and professional football players ___12___ as obese, though their percentage body fat is low.",
+     "why": "qualify as = 被归为/够格算作，球员按 BMI 被划为肥胖。",
+     "trap": "start/retire/stay as 均不构成“被归类为”义。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "strange",
+      "changeable",
+      "normal",
+      "constant"
+     ],
+     "ans": "C",
+     "ev": "someone with a small frame may have high body fat but a ___13___ BMI.",
+     "why": "but 转折：体脂高但 BMI“正常”，与上句球员例镜像。",
+     "trap": "strange/changeable/constant 均不构成“高体脂却正常 BMI”的反差。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "option",
+      "reason",
+      "opportunity",
+      "tendency"
+     ],
+     "ans": "D",
+     "ev": "Today we have a(n) ___14___ to label obesity as a disgrace.",
+     "why": "have a tendency to = 倾向于，社会倾向把肥胖污名化。",
+     "trap": "option 选择、reason 理由、opportunity 机会，均不合“普遍倾向”义。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "employed",
+      "pictured",
+      "imitated",
+      "monitored"
+     ],
+     "ans": "B",
+     "ev": "The overweight are sometimes ___15___ in the media with their faces covered.",
+     "why": "媒体“刊登照片”时打码遮脸，pictured 表被拍摄/登图。",
+     "trap": "employed 雇佣、imitated 模仿、monitored 监控，均不合媒体图像语境。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "compared",
+      "combined",
+      "settled",
+      "associated"
+     ],
+     "ans": "D",
+     "ev": "Stereotypes ___16___ with obesity include laziness, lack of will power, and lower prospects for success.",
+     "why": "associated with = 与…相联系的刻板印象，固定搭配。",
+     "trap": "compared with 是比较；combined with 结合、settled with 解决，均不合联想义。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "Even",
+      "Still",
+      "Yet",
+      "Only"
+     ],
+     "ans": "A",
+     "ev": "___17___ very young children tend to look down on the overweight",
+     "why": "“连”幼儿都歧视→递进强调偏见之普遍，Even。",
+     "trap": "Still/Yet 转折、Only 仅仅，均不构成递进。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "despised",
+      "corrected",
+      "ignored",
+      "grounded"
+     ],
+     "ans": "D",
+     "ev": "Negative attitudes toward obesity, ___18___ in health concerns, have stimulated a number of anti-obesity ___19___ .",
+     "why": "grounded in = 植根于，负面态度以健康担忧为根基。",
+     "trap": "despised/ignored 贬义动词不合分词定语逻辑；corrected 纠正反义。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "discussions",
+      "businesses",
+      "policies",
+      "studies"
+     ],
+     "ans": "C",
+     "ev": "My own hospital system has banned sugary drinks from its facilities. Many employers have instituted weight loss and fitness initiatives.",
+     "why": "禁含糖饮料、推健身计划等是“政策/举措”，policies 概括下例。",
+     "trap": "discussions/studies 停留在议论研究；businesses 商业无依据。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "for",
+      "against",
+      "with",
+      "without"
+     ],
+     "ans": "B",
+     "ev": "Michelle Obama has launched a high-visibility campaign ___20___ childhood obesity",
+     "why": "campaign against = 反对…的运动，与 anti-obesity 同向。",
+     "trap": "for 支持反义；with/without 不构成反对义。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "What would you do with $590m? This is now a question for Gloria MacKenzie, an 84-year-old widow who recently emerged from her small, tin-roofed house in Florida to collect the biggest undivided lottery jackpot in history. If she hopes her new-found fortune will yield lasting feelings of fulfillment, she could do worse than read Happy Money by Elizabeth Dunn and Michael Norton.",
+    "These two academics use an array of behavioral research to show that the most rewarding ways to spend money can be counterintuitive. Fantasies of great wealth often involve visions of fancy cars and extravagant homes. Yet satisfaction with these material purchases wears off fairly quickly. What was once exciting and new becomes old-hat; regret creeps in. It is far better to spend money on experiences, say Ms Dunn and Mr Norton, like interesting trips, unique meals or even going to the cinema. These purchases often become more valuable with time – as stories or memories – particularly if they involve feeling more connected to others.",
+    "This slim volume is packed with tips to help wage slaves as well as lottery winners get the most \"happiness bang for your buck.\" It seems most people would be better off if they could shorten their commutes to work, spend more time with friends and family and less of it watching television (something the average American spends a whopping two months a year doing, and is hardly jollier for it). Buying gifts or giving to charity is often more pleasurable than purchasing things for oneself, and luxuries are most enjoyable when they are consumed sparingly. This is apparently the reason McDonald's restricts the availability of its popular McRib – a marketing trick that has turned the pork sandwich into an object of obsession.",
+    "Readers of Happy Money are clearly a privileged lot, anxious about fulfilment, not hunger. Money may not quite buy happiness, but people in wealthier countries are generally happier than those in poor ones. Yet the link between feeling good and spending money on others can be seen among rich and poor people around the world, and scarcity enhances the pleasure of most things for most people. Not everyone will agree with the authors' policy ideas, which range from mandating more holiday time to reducing tax incentives for American homebuyers. But most people will come away from this book believing it was money well spent."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "According to Dunn and Norton, which of the following is the most rewarding purchase?",
+     "o": [
+      "A big house.",
+      "A special tour.",
+      "A stylish car.",
+      "A rich meal."
+     ],
+     "ans": "B",
+     "ev": "It is far better to spend money on experiences, say Ms Dunn and Mr Norton, like interesting trips, unique meals or even going to the cinema.",
+     "why": "体验型消费最值：interesting trips 对应 special tour。",
+     "trap": "A/C 是物质消费、满意度消退快；D rich meal 偷换 unique meals（独特体验而非丰盛）。"
+    },
+    {
+     "n": 22,
+     "stem": "The author's attitude toward Americans' watching TV is ____.",
+     "o": [
+      "critical",
+      "supportive",
+      "sympathetic",
+      "ambiguous"
+     ],
+     "ans": "A",
+     "ev": "less of it watching television (something the average American spends a whopping two months a year doing, and is hardly jollier for it).",
+     "why": "whopping 夸张+hardly jollier 否定收益→批评态度。",
+     "trap": "B/C 正面同情反义；D 含糊与明确贬义措辞矛盾。"
+    },
+    {
+     "n": 23,
+     "stem": "McRib is mentioned in Paragraph 3 to show that ____.",
+     "o": [
+      "consumers are sometimes irrational",
+      "popularity usually comes after quality",
+      "marketing tricks are often effective",
+      "rarity generally increases pleasure"
+     ],
+     "ans": "D",
+     "ev": "luxuries are most enjoyable when they are consumed sparingly. This is apparently the reason McDonald's restricts the availability of its popular McRib",
+     "why": "例子服务于上句论点：稀缺增强愉悦。",
+     "trap": "C 停在“营销 trick 有效”的字面，未点出它证明的论点；A/B 无依据。"
+    },
+    {
+     "n": 24,
+     "stem": "According to the last paragraph, Happy Money ____.",
+     "o": [
+      "has left much room for readers' criticism",
+      "may prove to be a worthwhile purchase",
+      "has predicted a wider income gap in the US",
+      "may give its readers a sense of achievement"
+     ],
+     "ans": "B",
+     "ev": "But most people will come away from this book believing it was money well spent.",
+     "why": "money well spent = 买得值。",
+     "trap": "A 偷换：政策观点有人不同意≠书留下大量批评空间；C 收入差距无依据；D 成就感无依据。"
+    },
+    {
+     "n": 25,
+     "stem": "This text mainly discusses how to ____.",
+     "o": [
+      "balance feeling good and spending money",
+      "spend large sums of money won in lotteries",
+      "obtain lasting satisfaction from money spent",
+      "become more reasonable in spending on luxuries"
+     ],
+     "ans": "C",
+     "ev": "If she hopes her new-found fortune will yield lasting feelings of fulfillment, she could do worse than read Happy Money",
+     "why": "全文主线=怎样花钱获得持久满足（体验、利他、稀缺）。",
+     "trap": "A balance 无依据；B 彩票只是引子；D 奢侈品只覆盖一句。注：个别机构给 A，本页按 C 并在此标出分歧。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "An article in Scientific American has pointed out that empirical research says that, actually, you think you're more beautiful than you are. We have a deep-seated need to feel good about ourselves and we naturally employ a number of self-enhancing strategies to achieve this. Social psychologists have amassed oceans of research into what they call the \"above average effect\", or \"illusory superiority\", and shown that, for example, 70% of us rate ourselves as above average in leadership, 93% in driving and 85% at getting on well with others – all obviously statistical impossibilities.",
+    "We rose-tint our memories and put ourselves into self-affirming situations. We become defensive when criticised, and apply negative stereotypes to others to boost our own esteem. We stalk around thinking we're hot stuff.",
+    "Psychologist and behavioural scientist Nicholas Epley oversaw a key study into self-enhancement and attractiveness. Rather than have people simply rate their beauty compared with others, he asked them to identify an original photograph of themselves from a lineup including versions that had been altered to appear more and less attractive. Visual recognition, reads the study, is \"an automatic psychological process, occurring rapidly and intuitively with little or no apparent conscious deliberation\". If the subjects quickly chose a falsely flattering image – which most did – they genuinely believed it was really how they looked.",
+    "Epley found no significant gender difference in responses. Nor was there any evidence that those who self-enhanced the most (that is, the participants who thought the most positively doctored pictures were real) were doing so to make up for profound insecurities. In fact, those who thought that the images higher up the attractiveness scale were real directly corresponded with those who showed other markers for having higher self-esteem. \"I don't think the findings that we have are any evidence of personal delusion,\" says Epley. \"It's a reflection simply of people generally thinking well of themselves.\" If you are depressed, you won't be self-enhancing.",
+    "Knowing the results of Epley's study, it makes sense that many people hate photographs of themselves viscerally – on one level, they don't even recognise the person in the picture as themselves. Facebook, therefore, is a self-enhancer's paradise, where people can share only the most flattering photos, the cream of their wit, style, beauty, intellect and lifestyles. It's not that people's profiles are dishonest, says Catalina Toma of Wisconsin-Madison University, \"but they portray an idealised version of themselves.\""
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "According to the first paragraph, social psychologists have found that ____.",
+     "o": [
+      "our self-ratings are unrealistically high",
+      "illusory superiority is a baseless effect",
+      "our need for leadership is unnatural",
+      "self-enhancing strategies are ineffective"
+     ],
+     "ans": "A",
+     "ev": "70% of us rate ourselves as above average in leadership, 93% in driving and 85% at getting on well with others – all obviously statistical impossibilities.",
+     "why": "统计上不可能的自评→自我评价不切实际地高。",
+     "trap": "B 反：效应真实存在只是评价虚幻；C 领导力需求无依据；D 反：策略有效（达到自我感觉良好）。"
+    },
+    {
+     "n": 27,
+     "stem": "Visual recognition is believed to be people's ____.",
+     "o": [
+      "rapid matching",
+      "conscious choice",
+      "intuitive response",
+      "automatic self-defence"
+     ],
+     "ans": "C",
+     "ev": "an automatic psychological process, occurring rapidly and intuitively with little or no apparent conscious deliberation",
+     "why": "rapidly and intuitively + 无意识 deliberation→直觉反应。",
+     "trap": "A rapid matching 只抓 rapid 漏 intuitive；B 反：little conscious deliberation；D self-defence 无依据。"
+    },
+    {
+     "n": 28,
+     "stem": "Epley found that people with higher self-esteem tended to ____.",
+     "o": [
+      "underestimate their insecurities",
+      "believe in their attractiveness",
+      "cover up their depressions",
+      "oversimplify their illusions"
+     ],
+     "ans": "B",
+     "ev": "those who thought that the images higher up the attractiveness scale were real directly corresponded with those who showed other markers for having higher self-esteem.",
+     "why": "高自尊者把更美化的照片当真实→相信自己的吸引力。",
+     "trap": "A 反：不安全感补偿说被否定；C 抑郁者不会 self-enhancing；D 无依据。"
+    },
+    {
+     "n": 29,
+     "stem": "The word \"viscerally\" (Line 2, Para. 5) is closest in meaning to ____.",
+     "o": [
+      "instinctively",
+      "occasionally",
+      "particularly",
+      "aggressively"
+     ],
+     "ans": "A",
+     "ev": "many people hate photographs of themselves viscerally – on one level, they don't even recognise the person in the picture as themselves.",
+     "why": "破折号解释：本能地认不出自己→发自本能地讨厌，instinctively。",
+     "trap": "B 偶尔、C 尤其、D 攻击性地，均不表本能反应。"
+    },
+    {
+     "n": 30,
+     "stem": "It can be inferred that Facebook is a self-enhancer's paradise because people can ____.",
+     "o": [
+      "present their dishonest profiles",
+      "define their traditional lifestyles",
+      "share their intellectual pursuits",
+      "withhold their unflattering sides"
+     ],
+     "ans": "D",
+     "ev": "where people can share only the most flattering photos, the cream of their wit, style, beauty, intellect and lifestyles. ... \"but they portray an idealised version of themselves.\"",
+     "why": "只分享最美化的一面→隐藏不美的一面。",
+     "trap": "A 反：原文说 not dishonest；B traditional 无依据；C 只抓 intellect 一词以偏概全。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "The concept of man versus machine is at least as old as the industrial revolution, but this phenomenon tends to be most acutely felt during economic downturns and fragile recoveries. And yet, it would be a mistake to think we are right now simply experiencing the painful side of a boom and bust cycle. Certain jobs have gone away for good, outmoded by machines. Since technology has such an insatiable appetite for eating up human jobs, this phenomenon will continue to restructure our economy in ways we cannot immediately foresee.",
+    "When there is rapid improvement in the price and performance of technology, jobs that were once thought to be immune from automation suddenly become threatened. This argument has attracted a lot of attention, via the success of the book Race Against the Machine, by Erik Brynjolfsson and Andrew McAfee, who both hail from MIT's Center for Digital Business.",
+    "This is a powerful argument, and a scary one. And yet, John Hagel, author of The Power of Pull and other books, says Brynjolfsson and McAfee miss the reason why these jobs are so vulnerable to technology in the first place.",
+    "Hagel says we have designed jobs in the U.S. that tend to be \"tightly scripted\" and \"highly standardized\" ones that leave no room for \"individual initiative or creativity\". In short, these are the types of jobs that machines can perform much better at than human beings. That is how we have put a giant target sign on the backs of American workers, Hagel says.",
+    "It's time to reinvent the formula for how work is conducted, since we are still relying on a very 20th century notion of work, Hagel says. In our rapidly changing economy, we more than ever need people in the workplace who can take initiative and exercise their imagination \"to respond to unexpected events\". That is not something machines are good at. They are designed to perform very predictable activities.",
+    "As Hagel notes, Brynjolfsson and McAfee indeed touched on this point in their book. We need to reframe race against the machine as race with the machine. In other words, we need to look at the ways in which machines can augment human labor rather than replace it. So then the problem is not really about technology, but rather, \"how do we innovate our institutions and our work practices?\""
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "According to the first paragraph, economic downturns would ____.",
+     "o": [
+      "ease the competition of man vs. machine",
+      "highlight machines' threat to human jobs",
+      "provoke a painful technological revolution",
+      "outmode our current economic structure"
+     ],
+     "ans": "B",
+     "ev": "this phenomenon tends to be most acutely felt during economic downturns and fragile recoveries.",
+     "why": "人机矛盾在下行期感受最强烈→凸显机器对岗位的威胁。",
+     "trap": "A 反义；C 技术革命无依据；D 偷换：被 outmode 的是 jobs 不是经济结构。"
+    },
+    {
+     "n": 32,
+     "stem": "The authors of Race Against the Machine argue that ____.",
+     "o": [
+      "technology is diminishing man's job opportunities",
+      "automation is accelerating technological development",
+      "certain jobs will remain intact after automation",
+      "man will finally win the race against machine"
+     ],
+     "ans": "A",
+     "ev": "jobs that were once thought to be immune from automation suddenly become threatened. This argument has attracted a lot of attention, via the success of the book Race Against the Machine",
+     "why": "该书论点=原以为免疫的岗位也受自动化威胁→技术压缩就业机会。",
+     "trap": "B 因果倒置；C 反：immune 只是曾经以为；D 最终获胜无依据。"
+    },
+    {
+     "n": 33,
+     "stem": "Hagel argues that jobs in the U.S. are often ____.",
+     "o": [
+      "performed by innovative minds",
+      "scripted with an individual style",
+      "standardized without a clear target",
+      "designed against human creativity"
+     ],
+     "ans": "D",
+     "ev": "we have designed jobs in the U.S. that tend to be \"tightly scripted\" and \"highly standardized\" ones that leave no room for \"individual initiative or creativity\".",
+     "why": "岗位设计不留主动性/创造力空间→与人类创造力相悖。",
+     "trap": "A/B 反义；C 偷换：target sign 是“背上画靶子”比喻，不是没有目标。"
+    },
+    {
+     "n": 34,
+     "stem": "According to the last paragraph, Brynjolfsson and McAfee discussed ____.",
+     "o": [
+      "the predictability of machine behavior in practice",
+      "the formula for how work is conducted efficiently",
+      "the ways machines replace human labor in modern times",
+      "the necessity of human involvement in the workplace"
+     ],
+     "ans": "D",
+     "ev": "Brynjolfsson and McAfee indeed touched on this point in their book. We need to reframe race against the machine as race with the machine. ... machines can augment human labor rather than replace it.",
+     "why": "this point 指上段“职场需要能主动应对意外的人”→他们也论及人类参与的必要性。",
+     "trap": "A 是机器特点非两人论点；B efficiently 无依据；C 反：augment rather than replace。"
+    },
+    {
+     "n": 35,
+     "stem": "Which of the following could be the most appropriate title for the text?",
+     "o": [
+      "How to Innovate Our Work Practices?",
+      "Machines Will Replace Human Labor",
+      "Can We Win the Race Against Machines?",
+      "Economic Downturns Stimulate Innovations"
+     ],
+     "ans": "C",
+     "ev": "We need to reframe race against the machine as race with the machine.",
+     "why": "全文围绕 race against/with machine 的争论与出路→能否赢下与机器的竞赛。",
+     "trap": "A 只覆盖末句建议；B 只覆盖一方论点；D 下行期只是背景。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "When the government talks about infrastructure contributing to the economy the focus is usually on roads, railways, broadband and energy. Housing is seldom mentioned.",
+    "Why is that? To some extent the housing sector must shoulder the blame. We have not been good at communicating the real value that housing can contribute to economic growth. Then there is the scale of the typical housing project. It is hard to shove for attention among multibillion-pound infrastructure projects, so it is inevitable that the attention is focused elsewhere. But perhaps the most significant reason is that the issue has always been so politically charged.",
+    "Nevertheless, the affordable housing situation is desperate. Waiting lists increase all the time and we are simply not building enough new homes.",
+    "The comprehensive spending review offers an opportunity for the government to help rectify this. It needs to put historical prejudices to one side and take some steps to address our urgent housing need.",
+    "There are some indications that it is preparing to do just that. The communities minister, Don Foster, has hinted that George Osborne, Chancellor of the Exchequer, may introduce more flexibility to the current cap on the amount that local authorities can borrow against their housing stock debt. Evidence shows that 60,000 extra new homes could be built over the next five years if the cap were lifted, increasing GDP by 0.6%.",
+    "Ministers should also look at creating greater certainty in the rental environment, which would have a significant impact on the ability of registered providers to fund new developments from revenues.",
+    "But it is not just down to the government. While these measures would be welcome in the short term, we must face up to the fact that the existing £4.5bn programme of grants to fund new affordable housing, set to expire in 2015, is unlikely to be extended beyond then. The Labour party has recently announced that it will retain a large part of the coalition's spending plans if it returns to power. The housing sector needs to accept that we are very unlikely to ever return to the era of large-scale public grants. We need to adjust to this changing climate.",
+    "While the government's commitment to long-term funding may have changed, the very pressing need for more affordable housing is real and is not going away."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "The author believes that the housing sector ____.",
+     "o": [
+      "has attracted much attention",
+      "involves certain political factors",
+      "shoulders too much responsibility",
+      "has lost its real value in economy"
+     ],
+     "ans": "B",
+     "ev": "But perhaps the most significant reason is that the issue has always been so politically charged.",
+     "why": "住房议题高度政治化→涉及政治因素。",
+     "trap": "A 反：seldom mentioned；C 偷换 shoulder the blame 是“担责”不是责任过多；D 反：real value 仍在只是没传播好。"
+    },
+    {
+     "n": 37,
+     "stem": "It can be learned that affordable housing has ____.",
+     "o": [
+      "increased its home supply",
+      "offered spending opportunities",
+      "suffered government biases",
+      "disappointed the government"
+     ],
+     "ans": "C",
+     "ev": "It needs to put historical prejudices to one side and take some steps to address our urgent housing need.",
+     "why": "要求政府放下历史偏见→可支付住房曾受政府偏见之苦。",
+     "trap": "A 反：not building enough；B 偷换：spending review 是机会不是住房提供机会；D 主客倒置。"
+    },
+    {
+     "n": 38,
+     "stem": "According to Paragraph 5, George Osborne may ____.",
+     "o": [
+      "allow greater government debt for housing",
+      "stop local authorities from building homes",
+      "prepare to reduce housing stock debt",
+      "release a lifted GDP growth forecast"
+     ],
+     "ans": "A",
+     "ev": "may introduce more flexibility to the current cap on the amount that local authorities can borrow against their housing stock debt.",
+     "why": "放宽地方举债上限→允许更多住房债务。",
+     "trap": "B 反：放宽是为多建房；C 反：不是减债而是放宽借债；D 偷换：GDP 0.6% 是证据推算不是发布预测。"
+    },
+    {
+     "n": 39,
+     "stem": "It can be inferred that a stable rental environment would ____.",
+     "o": [
+      "lower the costs of registered providers",
+      "lessen the impact of government interference",
+      "contribute to funding new developments",
+      "relieve the ministers of responsibilities"
+     ],
+     "ans": "C",
+     "ev": "creating greater certainty in the rental environment, which would have a significant impact on the ability of registered providers to fund new developments from revenues.",
+     "why": "租赁环境稳定→注册供应商有能力用收益资助新项目。",
+     "trap": "A 成本降低无依据；B 政府干预无依据；D 部长免责无依据。"
+    },
+    {
+     "n": 40,
+     "stem": "The author believes that after 2015, the government may ____.",
+     "o": [
+      "implement more policies to support housing",
+      "review the need for large-scale public grants",
+      "renew the affordable housing grants programme",
+      "stop generous funding to the housing sector"
+     ],
+     "ans": "D",
+     "ev": "the existing £4.5bn programme of grants to fund new affordable housing, set to expire in 2015, is unlikely to be extended beyond then. ... we are very unlikely to ever return to the era of large-scale public grants.",
+     "why": "拨款计划到期不续、大规模公共资助时代不再→停止慷慨资助。",
+     "trap": "A/C 与 unlikely to be extended 矛盾；B review 无依据（是接受现实不是审查需求）。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "originates from a long walk that the artist took."
+    ],
+    [
+     "B",
+     "illustrates a kind of landscape-orientated light conceptual art."
+    ],
+    [
+     "C",
+     "reminds people of the English landscape painting tradition."
+    ],
+    [
+     "D",
+     "represents the elegance of the British land art."
+    ],
+    [
+     "E",
+     "depicts the ordinary side of the British land art."
+    ],
+    [
+     "F",
+     "embodies a romantic escape into the Scottish outdoors."
+    ],
+    [
+     "G",
+     "contains images from different parts of the same photograph."
+    ]
+   ],
+   "paras": [
+    "Emerging in the late Sixties and reaching a peak in the Seventies, Land Art was one of a range of new forms, including Body Art, Performance Art, Action Art and Installation Art, which pushed art beyond the traditional confines of the studio and gallery. Rather than portraying landscape, land artists used the physical substance of the land itself as their medium.",
+    "The British land art, typified by Richard Long's piece, was not only more domestically scaled, but a lot quirkier than its American counterpart. Indeed, while you might assume that an exhibition of Land Art would consist only of records of works rather than the works themselves, Long's photograph of his work is the work. Since his \"action\" is in the past, the photograph is its sole embodiment.",
+    "That might seem rather an obscure point, but it sets the tone for an exhibition that contains a lot of black-and-white photographs and relatively few natural objects.",
+    "Long is Britain's best-known Land Artist and his Stone Circle, a perfect ring of purplish rocks from Portishead beach laid out on the gallery floor, represents the elegant, rarefied side of the form. The Boyle Family, on the other hand, stand for its dirty, urban aspect. Comprising artists Mark Boyle and Joan Hills and their children, they recreated random sections of the British landscape on gallery walls. Their Olaf Street Study, a square of brick-strewn waste ground, is one of the few works here to embrace the commonplaceness that characterises most of our experience of the landscape most of the time.",
+    "Parks feature, particularly in the earlier works, such as John Hilliard's very funny Across the Park, in which a long-haired stroller is variously smiled at by a pretty girl and unwittingly assaulted in a sequence of images that turn out to be different parts of the same photograph.",
+    "Generally however British land artists preferred to get away from towns, gravitating towards landscapes that are traditionally considered beautiful such as the Lake District or the Wiltshire Downs. While it probably wasn't apparent at the time, much of this work is permeated by a spirit of romantic escapism that the likes of Wordsworth would have readily understood. Derek Jarman's yellow-tinted film Towards Avebury, a collection of long, mostly still shots of the Wiltshire landscape, evokes a tradition of English landscape painting stretching from Samuel Palmer to Paul Nash.",
+    "In the case of Hamish Fulton, you can't help feeling that the Scottish artist has simply found a way of making his love of walking pay. A typical work, such as Seven Days, consists of a single beautiful black-and-white photograph taken on an epic walk, with the mileage and number of days taken listed beneath. British Land Art as shown in this well selected, but relatively modestly scaled exhibition wasn't about imposing on the landscape, more a kind of landscape-orientated light conceptual art created passing through. It had its origins in the great outdoors, but the results were as gallery-bound as the paintings of Turner and Constable."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Stone Circle",
+     "o": [],
+     "para": [],
+     "ans": "D",
+     "ev": "his Stone Circle, a perfect ring of purplish rocks from Portishead beach laid out on the gallery floor, represents the elegant, rarefied side of the form.",
+     "why": "原句直接对应 D：优雅一面。",
+     "trap": "E 的 ordinary 是 Boyle Family 的 Olaf Street Study。"
+    },
+    {
+     "n": 42,
+     "stem": "Olaf Street Study",
+     "o": [],
+     "para": [],
+     "ans": "E",
+     "ev": "Their Olaf Street Study, a square of brick-strewn waste ground, is one of the few works here to embrace the commonplaceness",
+     "why": "commonplaceness = 平凡普通一面→E。",
+     "trap": "D 优雅是 Stone Circle；B 是展览整体定性。"
+    },
+    {
+     "n": 43,
+     "stem": "Across the Park",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "a sequence of images that turn out to be different parts of the same photograph.",
+     "why": "原句直接对应 G。",
+     "trap": "F 的浪漫逃避是 Wiltshire 一类作品，不是这件幽默作品。"
+    },
+    {
+     "n": 44,
+     "stem": "Towards Avebury",
+     "o": [],
+     "para": [],
+     "ans": "C",
+     "ev": "Derek Jarman's yellow-tinted film Towards Avebury ... evokes a tradition of English landscape painting stretching from Samuel Palmer to Paul Nash.",
+     "why": "唤起英国风景画传统→C。",
+     "trap": "F 偷换：romantic escapism 是整体氛围且 Wiltshire 在英格兰不是苏格兰。"
+    },
+    {
+     "n": 45,
+     "stem": "Seven Days",
+     "o": [],
+     "para": [],
+     "ans": "A",
+     "ev": "A typical work, such as Seven Days, consists of a single beautiful black-and-white photograph taken on an epic walk, with the mileage and number of days taken listed beneath.",
+     "why": "源于一次长途步行→A。",
+     "trap": "B 是展览整体的 light conceptual art 定性，不是 Seven Days 的对应信息。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "Most people would define optimism as being endlessly happy, with a glass that's perpetually half full. But that's exactly the kind of false cheerfulness that positive psychologists wouldn't recommend. \"Healthy optimism means being in touch with reality,\" says Tal Ben-Shahar, a Harvard professor. According to Ben-Shahar, realistic optimists are those who make the best of things that happen, but not those who believe everything happens for the best.",
+    "Ben-Shahar uses three optimistic exercises. When he feels down – say, after giving a bad lecture – he grants himself permission to be human. He reminds himself that not every lecture can be a Nobel winner; some will be less effective than others. Next is reconstruction. He analyzes the weak lecture, learning lessons for the future about what works and what doesn't. Finally, there is perspective, which involves acknowledging that in the grand scheme of life, one lecture really doesn't matter."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>大多数人会把乐观定义为永远快乐，看待杯子永远是半满的。但这恰恰是积极心理学家不推荐的那种虚假的欢快。哈佛教授 Tal Ben-Shahar 说：“健康的乐观意味着与现实保持接触。”在他看来，现实的乐观主义者是那些把发生的事尽力做到最好的人，而不是那些相信一切发生都是最好安排的人。</p><p>Ben-Shahar 采用三种乐观练习。情绪低落时——比如讲砸了一堂课——他允许自己做个普通人。他提醒自己：不是每堂课都能达到诺奖水准，总有些课效果差些。其次是重构：他分析这堂失败的课，为将来总结什么有效、什么无效。最后是视角：承认放在人生的宏大格局里，一堂课真的不算什么。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose you are going to study abroad and share an apartment with John, a local student. Write him an email to</p><p class=\"ind2\">1) tell him about your living habits, and</p><p class=\"ind2\">2) ask for advice about living there.</p><p class=\"ind\">Do not use your own name. Use “Li Ming” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear John,</p><p>I am Li Ming, your future flatmate. I am writing to tell you something about my living habits and to ask for your advice. I keep regular hours: I get up around seven, sleep before eleven, and prefer a quiet environment for study. I am tidy, enjoy cooking Chinese food, and would be happy to share meals with you.</p><p>Since I am new to the city, could you give me some advice on daily life there — such as shopping, transport and the climate? Any tips on getting along with local customs would also be appreciated.</p><p>Looking forward to meeting you.</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the following chart. In your writing, you should</p><p class=\"ind2\">1) interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">20年间中国城镇人口与乡村人口变化图（百万）</div><div class=\"bar-row\"><span class=\"bar-label\">1990 城镇</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:30%\"></span></span><span class=\"bar-val\">300</span></div><div class=\"bar-row\"><span class=\"bar-label\">1990 乡村</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:83.4%\"></span></span><span class=\"bar-val\">834</span></div><div class=\"bar-row\"><span class=\"bar-label\">2000 城镇</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:45.8%\"></span></span><span class=\"bar-val\">458</span></div><div class=\"bar-row\"><span class=\"bar-label\">2000 乡村</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:80.7%\"></span></span><span class=\"bar-val\">807</span></div><div class=\"bar-row\"><span class=\"bar-label\">2010 城镇</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:66.6%\"></span></span><span class=\"bar-val\">666</span></div><div class=\"bar-row\"><span class=\"bar-label\">2010 乡村</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:67.4%\"></span></span><span class=\"bar-val\">674</span></div><div class=\"chart-note\">柱长按 0–1000 百万同一比例绘制。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The bar chart above illustrates the changes in China's urban and rural population over two decades, from 1990 to 2010. As is clearly shown, the urban population climbed steadily from 300 million to 458 million and then to 666 million, while the rural population fell from 834 million to 807 million and further to 674 million, nearly equal to the urban figure by 2010.</p><p>Several factors may account for this shift. For one thing, rapid industrialization and urban expansion created abundant jobs and better public services in cities, attracting rural migrants. For another, agricultural modernization released surplus labor, pushing people to seek opportunities in towns. The narrowing gap therefore reflects a historic transformation of China's economic structure.</p><p>In my view, urbanization brings prosperity but also challenges such as housing pressure and left-behind families. Governments should improve urban public services while revitalizing rural areas, so that the shift benefits both city and countryside.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2014_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2014 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2014_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

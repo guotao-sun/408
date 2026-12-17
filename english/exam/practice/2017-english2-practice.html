@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2017 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2017_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2017 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2017 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "People have speculated for centuries about a future without work. Today is no different, with academics, writers, and activists once again ___1___ that technology is replacing human workers. Some imagine that the coming work-free world will be defined by ___2___ : A few wealthy people will own all the capital, and the masses will struggle in an impoverished wasteland.",
+    "A different and not mutually exclusive ___3___ holds that the future will be a wasteland of a different sort, one ___4___ by purposelessness: Without jobs to give their lives ___5___ , people will simply become lazy and depressed. ___6___ , today's unemployed don't seem to be having a great time. One Gallup poll found that 20 percent of Americans who have been unemployed for at least a year report having depression, double the rate for ___7___ Americans. Also, some research suggests that the ___8___ for rising rates of mortality, mental-health problems, and addiction ___9___ poorly-educated, middle-aged people is a shortage of well-paid jobs. Perhaps this is why many ___10___ the agonizing dullness of a jobless future.",
+    "But it doesn't ___11___ follow from findings like these that a world without work would be filled with unease. Such visions are based on the ___12___ of being unemployed in a society built on the concept of employment. In the ___13___ of work, a society designed with other ends in mind could ___14___ strikingly different circumstances for the future of labor and leisure. Today, the ___15___ of work may be a bit overblown. \"Many jobs are boring, degrading, unhealthy, and a waste of human potential,\" says John Danaher, a lecturer at the National University of Ireland in Galway.",
+    "These days, because leisure time is relatively ___16___ for most workers, people use their free time to counterbalance the intellectual and emotional ___17___ of their jobs. \"When I come home from a hard day's work, I often feel ___18___ ,\" Danaher says, adding, \"In a world in which I don't have to work, I might feel rather different\" – perhaps different enough to throw himself ___19___ a hobby or a passion project with the intensity usually reserved for ___20___ matters."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "boasting",
+      "denying",
+      "warning",
+      "ensuring"
+     ],
+     "ans": "C",
+     "ev": "academics, writers, and activists once again ___1___ that technology is replacing human workers.",
+     "why": "技术替代人类是忧讯→warning 警告。",
+     "trap": "boasting 吹嘘、denying 否认反义、ensuring 保证（不能保证预言）。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "inequality",
+      "instability",
+      "unreliability",
+      "uncertainty"
+     ],
+     "ans": "A",
+     "ev": "A few wealthy people will own all the capital, and the masses will struggle in an impoverished wasteland.",
+     "why": "冒号后贫富两极→不平等 inequality。",
+     "trap": "instability/unreliability/uncertainty 均不概括贫富分化。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "policy",
+      "guideline",
+      "resolution",
+      "prediction"
+     ],
+     "ans": "D",
+     "ev": "A different and not mutually exclusive ___3___ holds that the future will be a wasteland of a different sort",
+     "why": "与首段 Some imagine 并列→另一种“预测”，prediction。",
+     "trap": "policy 政策、guideline 指南、resolution 决议，均非对未来的推测。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "characterized",
+      "divided",
+      "balanced",
+      "measured"
+     ],
+     "ans": "A",
+     "ev": "one ___4___ by purposelessness",
+     "why": "characterized by = 以…为特征，与 defined by 呼应。",
+     "trap": "divided/balanced/measured by 均不表特征定义。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "wisdom",
+      "meaning",
+      "glory",
+      "freedom"
+     ],
+     "ans": "B",
+     "ev": "Without jobs to give their lives ___5___ , people will simply become lazy and depressed.",
+     "why": "purposelessness 复现→工作给生活“意义”，meaning。",
+     "trap": "wisdom 智慧、glory 荣耀、freedom 自由（无工作反而更自由，反义）。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "Instead",
+      "Indeed",
+      "Thus",
+      "Nevertheless"
+     ],
+     "ans": "B",
+     "ev": "___6___ , today's unemployed don't seem to be having a great time.",
+     "why": "用现实失业者佐证预测→Indeed 的确。",
+     "trap": "Instead/Nevertheless 转折反义；Thus 因果（此处是举证非推论）。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "rich",
+      "urban",
+      "working",
+      "educated"
+     ],
+     "ans": "C",
+     "ev": "20 percent of Americans who have been unemployed for at least a year report having depression, double the rate for ___7___ Americans.",
+     "why": "失业者 vs “在职者”对比，working Americans。",
+     "trap": "rich/urban/educated 均非失业的反面群体。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "explanation",
+      "requirement",
+      "compensation",
+      "substitute"
+     ],
+     "ans": "A",
+     "ev": "the ___8___ for rising rates of mortality, mental-health problems, and addiction ... is a shortage of well-paid jobs.",
+     "why": "高薪岗位短缺是死亡率等上升的“解释”，explanation for。",
+     "trap": "requirement 要求、compensation 补偿、substitute 替代，均不合因果解释。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "under",
+      "beyond",
+      "alongside",
+      "among"
+     ],
+     "ans": "D",
+     "ev": "rising rates of mortality, mental-health problems, and addiction ___9___ poorly-educated, middle-aged people",
+     "why": "“在…人群中”上升，among 表群体内。",
+     "trap": "under/beyond/alongside 均不表群体范围内。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "leave behind",
+      "make up",
+      "worry about",
+      "set aside"
+     ],
+     "ans": "C",
+     "ev": "Perhaps this is why many ___10___ the agonizing dullness of a jobless future.",
+     "why": "前述证据使人“担忧”无工作的苦闷，worry about。",
+     "trap": "leave behind 留下、make up 编造、set aside 搁置，均不合担忧义。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "statistically",
+      "occasionally",
+      "necessarily",
+      "economically"
+     ],
+     "ans": "C",
+     "ev": "But it doesn't ___11___ follow from findings like these that a world without work would be filled with unease.",
+     "why": "doesn't necessarily follow = 未必由此推出，转折反驳。",
+     "trap": "statistically/occasionally/economically 均不构成“必然推论”的否定。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "chances",
+      "downsides",
+      "benefits",
+      "principles"
+     ],
+     "ans": "B",
+     "ev": "Such visions are based on the ___12___ of being unemployed in a society built on the concept of employment.",
+     "why": "悲观图景基于就业社会里失业的“弊端”，downsides。",
+     "trap": "chances/benefits 正面反义；principles 原则无依据。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "absence",
+      "height",
+      "face",
+      "course"
+     ],
+     "ans": "A",
+     "ev": "In the ___13___ of work, a society designed with other ends in mind could ___14___ strikingly different circumstances",
+     "why": "in the absence of = 在没有…的情况下，呼应 work-free。",
+     "trap": "in the height/face/course of 均不表“无工作”前提。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "disturb",
+      "restore",
+      "exclude",
+      "yield"
+     ],
+     "ans": "D",
+     "ev": "could ___14___ strikingly different circumstances for the future of labor and leisure.",
+     "why": "yield = 产生/带来，新社会带来不同境况。",
+     "trap": "disturb 扰乱、restore 恢复（暗示回到旧状）、exclude 排除，均不合“产生新境况”。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "model",
+      "practice",
+      "virtue",
+      "hardship"
+     ],
+     "ans": "C",
+     "ev": "Today, the ___15___ of work may be a bit overblown. \"Many jobs are boring, degrading, unhealthy, and a waste of human potential\"",
+     "why": "引文贬工作→工作的“美德/好处”被夸大，virtue。",
+     "trap": "model/practice 无褒义可夸；hardship 苦难被夸大与引文方向反。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "tricky",
+      "lengthy",
+      "mysterious",
+      "scarce"
+     ],
+     "ans": "D",
+     "ev": "because leisure time is relatively ___16___ for most workers, people use their free time to counterbalance",
+     "why": "闲暇“稀缺”才需补偿工作消耗，scarce。",
+     "trap": "tricky 棘手、lengthy 冗长（反义）、mysterious 神秘，均不合。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "demands",
+      "standards",
+      "qualities",
+      "threats"
+     ],
+     "ans": "A",
+     "ev": "counterbalance the intellectual and emotional ___17___ of their jobs.",
+     "why": "工作对智力情绪的“消耗/要求”，demands 与 counterbalance 搭配。",
+     "trap": "standards/qualities 不需补偿；threats 威胁过强。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "ignored",
+      "tired",
+      "confused",
+      "starved"
+     ],
+     "ans": "B",
+     "ev": "When I come home from a hard day's work, I often feel ___18___",
+     "why": "hard day's work→tired 疲惫。",
+     "trap": "ignored/confused/starved 均非劳累的直接感受。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "off",
+      "against",
+      "behind",
+      "into"
+     ],
+     "ans": "D",
+     "ev": "throw himself ___19___ a hobby or a passion project",
+     "why": "throw oneself into = 投身于，固定搭配。",
+     "trap": "off/against/behind 均不构成投身义。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "technological",
+      "professional",
+      "educational",
+      "interpersonal"
+     ],
+     "ans": "B",
+     "ev": "with the intensity usually reserved for ___20___ matters.",
+     "why": "通常只留给“职业”事务的强度→professional 与工作对照。",
+     "trap": "technological/educational/interpersonal 均非工作强度的惯常归属。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "Every Saturday morning, at 9 am, more than 50,000 runners set off to run 5km around their local park. The Parkrun phenomenon began with a dozen friends and has inspired 400 events in the UK and more abroad. Events are free, staffed by thousands of volunteers. Runners range from four years old to grandparents; their times range from Andrew Baddeley's world record 13 minutes 48 seconds up to an hour.",
+    "Parkrun is succeeding where London's Olympic \"legacy\" is failing. Ten years ago on Monday, it was announced that the Games of the 30th Olympiad would be in London. Planning documents pledged that the great legacy of the Games would be to lever a nation of sport lovers away from their couches. The population would be fitter, healthier and produce more winners. It has not happened. The number of adults doing weekly sport did rise, by nearly 2 million in the run-up to 2012 – but the general population was growing faster. Worse, the numbers are now falling at an accelerating rate. The opposition claims primary school pupils doing at least two hours of sport a week have nearly halved. Obesity has risen among adults and children. Official retrospections continue as to why London 2012 failed to \"inspire a generation.\" The success of Parkrun offers answers.",
+    "Parkun is not a race but a time trial: Your only competitor is the clock. The ethos welcomes anybody. There is as much joy over a puffed-out first-timer being clapped over the line as there is about top talent shining. The Olympic bidders, by contrast, wanted to get more people doing sport and to produce more elite athletes. The dual aim was mixed up: The stress on success over taking part was intimidating for newcomers.",
+    "Indeed, there is something a little absurd in the state getting involved in the planning of such a fundamentally \"grassroots\" concept as community sports associations. If there is a role for government, it should really be getting involved in providing common goods – making sure there is space for playing fields and the money to pave tennis and netball courts, and encouraging the provision of all these activities in schools. But successive governments have presided over selling green spaces, squeezing money from local authorities and declining attention on sport in education. Instead of wordy, worthy strategies, future governments need to do more to provide the conditions for sport to thrive. Or at least not make them worse."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "According to Paragraph 1, Parkrun has ____.",
+     "o": [
+      "gained great popularity",
+      "created many jobs",
+      "strengthened community ties",
+      "become an official festival"
+     ],
+     "ans": "A",
+     "ev": "more than 50,000 runners set off ... has inspired 400 events in the UK and more abroad.",
+     "why": "人数与赛事规模→大受欢迎。",
+     "trap": "B 反：volunteers 免费；C 社区纽带无依据；D 官方节日无依据。"
+    },
+    {
+     "n": 22,
+     "stem": "The author believes that London's Olympic \"legacy\" has failed to ____.",
+     "o": [
+      "boost population growth",
+      "promote sport participation",
+      "improve the city's image",
+      "increase sport hours in schools"
+     ],
+     "ans": "B",
+     "ev": "the great legacy of the Games would be to lever a nation of sport lovers away from their couches. ... It has not happened.",
+     "why": "承诺让全民运动却未兑现→未能促进体育参与。",
+     "trap": "A 人口增长是干扰比较项；C 城市形象无依据；D 学校运动时长是反对党数据非 legacy 承诺核心。"
+    },
+    {
+     "n": 23,
+     "stem": "Parkrun is different from Olympic games in that it ____.",
+     "o": [
+      "aims at discovering talents",
+      "focuses on mass competition",
+      "does not emphasize elitism",
+      "does not attract first-timers"
+     ],
+     "ans": "C",
+     "ev": "Your only competitor is the clock. The ethos welcomes anybody. ... The stress on success over taking part was intimidating for newcomers.",
+     "why": "只与计时赛、欢迎任何人→不强调精英主义。",
+     "trap": "A 反：不选拔人才；B 反：not a race；D 反：first-timer 被鼓掌欢迎。"
+    },
+    {
+     "n": 24,
+     "stem": "With regard to mass sports, the author holds that governments should ____.",
+     "o": [
+      "organize \"grassroots\" sports events",
+      "supervise local sports associations",
+      "increase funds for sports clubs",
+      "invest in public sports facilities"
+     ],
+     "ans": "D",
+     "ev": "it should really be getting involved in providing common goods – making sure there is space for playing fields and the money to pave tennis and netball courts",
+     "why": "提供场地与铺装资金→投资公共体育设施。",
+     "trap": "A 反：国家介入 grassroots 规划 absurd；B 监督无依据；C 俱乐部资金偷换公共场地。"
+    },
+    {
+     "n": 25,
+     "stem": "The author's attitude to what UK governments have done for sports is ____.",
+     "o": [
+      "tolerant",
+      "critical",
+      "uncertain",
+      "sympathetic"
+     ],
+     "ans": "B",
+     "ev": "successive governments have presided over selling green spaces, squeezing money from local authorities and declining attention on sport in education.",
+     "why": "卖绿地、挤资金、降关注→批评态度。",
+     "trap": "A/D 容忍同情反义；C 不确定与明确贬义措辞矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "With so much focus on children's use of screens, it's easy for parents to forget about their own screen use. \"Tech is designed to really suck you in,\" says Jenny Radesky in her study of digital play, \"and digital products are there to promote maximal engagement. It makes it hard to disengage, and leads to a lot of bleed-over into the family routine.\"",
+    "Radesky has studied the use of mobile phones and tablets at mealtimes by giving mother-child pairs a food-testing exercise. She found that mothers who used devices during the exercise started 20 per cent fewer verbal and 39 per cent fewer nonverbal interactions with their children. During a separate observation, she saw that phones became a source of tension in the family. Parents would be looking at their emails while the children would be making excited bids for their attention.",
+    "Infants are wired to look at parents' faces to try to understand their world, and if those faces are blank and unresponsive – as they often are when absorbed in a device – it can be extremely disconcerting for the children. Radesky cites the \"still face experiment\" devised by developmental psychologist Ed Tronick in the 1970s. In it, a mother is asked to interact with her child in a normal way before putting on a blank expression and not giving them any visual social feedback: The child becomes increasingly distressed as she tries to capture her mother's attention. \"Parents don't have to be exquisitely present at all times, but there needs to be a balance and parents need to be responsive and sensitive to a child's verbal or nonverbal expressions of an emotional need,\" says Radesky.",
+    "On the other hand, Tronick himself is concerned that the worries about kids' use of screens are born out of an \"oppressive ideology that demands that parents should always be interacting\" with their children: \"It's based on a somewhat fantasised, very white, very upper-middle-class ideology that says if you're failing to expose your child to 30,000 words you are neglecting them.\" Tronick believes that just because a child isn't learning from the screen doesn't mean there's no value to it – particularly if it gives parents time to have a shower, do housework or simply have a break from their child. Parents, he says, can get a lot out of using their devices to speak to a friend or get some work out of the way. This can make them feel happier, which lets them be more available to their child the rest of the time."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "According to Jenny Radesky, digital products are designed to ____.",
+     "o": [
+      "simplify routine matters",
+      "absorb user attention",
+      "better interpersonal relations",
+      "increase work efficiency"
+     ],
+     "ans": "B",
+     "ev": "Tech is designed to really suck you in ... digital products are there to promote maximal engagement.",
+     "why": "suck you in/maximal engagement→吸引用户注意力。",
+     "trap": "A/C/D 均与“难以脱身”的设计目的相反或无关。"
+    },
+    {
+     "n": 27,
+     "stem": "Radesky's food-testing exercise shows that mothers' use of devices ____.",
+     "o": [
+      "takes away babies' appetite",
+      "distracts children's attention",
+      "slows down babies' verbal development",
+      "reduces mother-child communication"
+     ],
+     "ans": "D",
+     "ev": "mothers who used devices during the exercise started 20 per cent fewer verbal and 39 per cent fewer nonverbal interactions with their children.",
+     "why": "言语/非言语互动减少→母子交流减少。",
+     "trap": "A 食欲无依据（food-testing 只是任务载体）；B 偷换对象（分心的是母亲）；C 言语发展无依据。"
+    },
+    {
+     "n": 28,
+     "stem": "Radesky cites the \"still face experiment\" to show that ____.",
+     "o": [
+      "it is easy for children to get used to blank expressions",
+      "verbal expressions are unnecessary for emotional exchange",
+      "children are insensitive to changes in their parents' mood",
+      "parents need to respond to children's emotional needs"
+     ],
+     "ans": "D",
+     "ev": "The child becomes increasingly distressed as she tries to capture her mother's attention. ... parents need to be responsive and sensitive to a child's verbal or nonverbal expressions of an emotional need",
+     "why": "无回应使婴儿痛苦→父母须回应情绪需求。",
+     "trap": "A 反：distressed 不是习惯；B 反：非言语反馈也关键；C 反：婴儿极敏感。"
+    },
+    {
+     "n": 29,
+     "stem": "The oppressive ideology mentioned by Tronick requires parents to ____.",
+     "o": [
+      "protect kids from exposure to wild fantasies",
+      "teach their kids at least 30,000 words a year",
+      "ensure constant interaction with their children",
+      "remain concerned about kids' use of screens"
+     ],
+     "ans": "C",
+     "ev": "an \"oppressive ideology that demands that parents should always be interacting\" with their children",
+     "why": "always be interacting→持续互动。",
+     "trap": "A 偷换 fantasised 修饰 ideology；B 30,000 words 是暴露量非教学量且 a year 无依据；D 担忧屏幕是该意识形态产物非要求。"
+    },
+    {
+     "n": 30,
+     "stem": "According to Tronick, kids' use of screens may ____.",
+     "o": [
+      "give their parents some free time",
+      "make their parents more creative",
+      "help them with their homework",
+      "help them become more attentive"
+     ],
+     "ans": "A",
+     "ev": "particularly if it gives parents time to have a shower, do housework or simply have a break from their child.",
+     "why": "屏幕给父母喘息时间→free time。",
+     "trap": "B 创造力无依据；C 作业无依据（isn't learning from the screen）；D 专注无依据。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "Today, widespread social pressure to immediately go to college in conjunction with increasingly high expectations in a fast-moving world often causes students to completely overlook the possibility of taking a gap year. After all, if everyone you know is going to college in the fall, it seems silly to stay back a year, doesn't it? And after going to school for 12 years, it doesn't feel natural to spend a year doing something that isn't academic.",
+    "But while this may be true, it's not a good enough reason to condemn gap years. There's always a constant fear of falling behind everyone else on the socially perpetuated \"race to the finish line,\" whether that be toward graduate school, medical school or a lucrative career. But despite common misconceptions, a gap year does not hinder the success of academic pursuits – in fact, it probably enhances it.",
+    "Studies from the United States and Australia show that students who take a gap year are generally better prepared for and perform better in college than those who do not. Rather than pulling students back, a gap year pushes them ahead by preparing them for independence, new responsibilities and environmental changes – all things that first-year students often struggle with the most. Gap year experiences can lessen the blow when it comes to adjusting to college and being thrown into a brand new environment, making it easier to focus on academics and activities rather than acclimation blunders.",
+    "If you're not convinced of the inherent value in taking a year off to explore interests, then consider its financial impact on future academic choices. According to the National Center for Education Statistics, nearly 80 percent of college students end up changing their majors at least once. This isn't surprising, considering the basic mandatory high school curriculum leaves students with a poor understanding of the vast academic possibilities that await them in college. Many students find themselves listing one major on their college applications, but switching to another after taking college classes. It's not necessarily a bad thing, but depending on the school, it can be costly to make up credits after switching too late in the game. At Boston College, for example, you would have to complete an extra year were you to switch to the nursing school from another department. Taking a gap year to figure things out initially can help prevent stress and save money later on."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "One of the reasons for high-school graduates not taking a gap year is that ____.",
+     "o": [
+      "they think it academically misleading",
+      "they have a lot of fun to expect in college",
+      "it feels strange to do differently from others",
+      "it seems worthless to take off-campus courses"
+     ],
+     "ans": "C",
+     "ev": "if everyone you know is going to college in the fall, it seems silly to stay back a year ... it doesn't feel natural to spend a year doing something that isn't academic.",
+     "why": "与别人不同显得傻/不自然→从众压力。",
+     "trap": "A 学术误导无依据；B 大学乐趣无依据；D 校外课程无依据。"
+    },
+    {
+     "n": 32,
+     "stem": "Studies from the US and Australia imply that taking a gap year helps ____.",
+     "o": [
+      "keep students from being unrealistic",
+      "lower risks in choosing careers",
+      "ease freshmen's financial burdens",
+      "relieve freshmen of pressures"
+     ],
+     "ans": "D",
+     "ev": "a gap year pushes them ahead by preparing them for independence, new responsibilities and environmental changes – all things that first-year students often struggle with the most. ... lessen the blow",
+     "why": "缓冲新生最挣扎的适应问题→减轻新生压力。",
+     "trap": "A 不现实无依据；B 职业风险无依据；C 经济负担是第四段另一论点。"
+    },
+    {
+     "n": 33,
+     "stem": "The word \"acclimation\" (Para. 3) is closest in meaning to ____.",
+     "o": [
+      "adaptation",
+      "application",
+      "motivation",
+      "competition"
+     ],
+     "ans": "A",
+     "ev": "making it easier to focus on academics and activities rather than acclimation blunders.",
+     "why": "上文 adjusting to college/brand new environment 复现→适应 adaptation。",
+     "trap": "application 申请、motivation 动机、competition 竞争，均不合适应语境。"
+    },
+    {
+     "n": 34,
+     "stem": "A gap year may save money for students by helping them ____.",
+     "o": [
+      "avoid academic failures",
+      "establish long-term goals",
+      "switch to another college",
+      "decide on the right major"
+     ],
+     "ans": "D",
+     "ev": "it can be costly to make up credits after switching too late ... Taking a gap year to figure things out initially can help prevent stress and save money later on.",
+     "why": "先想清楚专业→避免晚转专业补学分的钱。",
+     "trap": "A 学业失败无依据；B 长期目标过泛；C 转学校偷换转专业。"
+    },
+    {
+     "n": 35,
+     "stem": "The most suitable title for this text would be ____.",
+     "o": [
+      "In Favor of the Gap Year",
+      "The ABCs of the Gap Year",
+      "The Gap Year Comes Back",
+      "The Gap Year: A Dilemma"
+     ],
+     "ans": "A",
+     "ev": "a gap year does not hinder the success of academic pursuits – in fact, it probably enhances it.",
+     "why": "全文论证间隔年有益→支持间隔年。",
+     "trap": "B 入门介绍不符论证体；C 回归无依据；D 两难反（作者立场明确支持）。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "Though often viewed as a problem for western states, the growing frequency of wildfires is a national concern because of its impact on federal tax dollars, says Professor Max Moritz, a specialist in fire ecology and management.",
+    "In 2015, the US Forest Service for the first time spent more than half of its $5.5 billion annual budget fighting fires – nearly double the percentage it spent on such efforts 20 years ago. In effect, fewer federal funds today are going towards the agency's other work – such as forest conservation, watershed and cultural resources management, and infrastructure upkeep – that affect the lives of all Americans.",
+    "Another nationwide concern is whether public funds from other agencies are going into construction in fire-prone districts. As Moritz puts it, how often are federal dollars building homes that are likely to be lost to a wildfire?",
+    "\"It's already a huge problem from a public expenditure perspective for the whole country,\" he says. \"We need to take a magnifying glass to that. Like, 'Wait a minute, is this OK?' Do we want instead to redirect those funds to concentrate on lower-hazard parts of the landscape?\"",
+    "Such a view would require a corresponding shift in the way US society today views fire, researchers say.",
+    "For one thing, conversations about wildfires need to be more inclusive. Over the past decade, the focus has been on climate change – how the warming of the Earth from greenhouse gases is leading to conditions that worsen fires.",
+    "While climate is a key element, Moritz says, it shouldn't come at the expense of the rest of the equation.",
+    "\"The human systems and the landscapes we live on are linked, and the interactions go both ways,\" he says. Failing to recognize that, he notes, leads to \"an overly simplified view of what the solutions might be. Our perception of the problem and of what the solution is becomes very limited.\"",
+    "At the same time, people continue to treat fire as an event that needs to be wholly controlled and unleashed only out of necessity, says Professor Balch at the University of Colorado. But acknowledging fire's inevitable presence in human life is an attitude crucial to developing the laws, policies, and practices that make it as safe as possible, she says.",
+    "\"We've disconnected ourselves from living with fire,\" Balch says. \"It is really important to understand and try and tease out what is the human connection with fire today.\""
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "More frequent wildfires have become a national concern because in 2015 they ____.",
+     "o": [
+      "exhausted unprecedented management efforts",
+      "consumed a record-high percentage of budget",
+      "severely damaged the ecology of western states",
+      "caused a huge rise of infrastructure expenditure"
+     ],
+     "ans": "B",
+     "ev": "In 2015, the US Forest Service for the first time spent more than half of its $5.5 billion annual budget fighting fires – nearly double the percentage it spent on such efforts 20 years ago.",
+     "why": "首次过半、比例翻倍→创纪录的预算占比。",
+     "trap": "A 管理努力无依据；C 西部生态是旧视角非 national 原因；D 基建支出是被挤占方非上升。"
+    },
+    {
+     "n": 37,
+     "stem": "Moritz calls for the use of \"a magnifying glass\" to ____.",
+     "o": [
+      "raise more funds for fire-prone areas",
+      "avoid the redirection of federal money",
+      "find wildfire-free parts of the landscape",
+      "guarantee safer spending of public funds"
+     ],
+     "ans": "D",
+     "ev": "We need to take a magnifying glass to that. Like, 'Wait a minute, is this OK?' Do we want instead to redirect those funds to concentrate on lower-hazard parts of the landscape?",
+     "why": "放大镜审视公共支出是否妥当→保证公共资金花得更安全。",
+     "trap": "A 反：质疑而非加钱；B 反：他主张 redirect；C wildfire-free 过强（lower-hazard）。"
+    },
+    {
+     "n": 38,
+     "stem": "While admitting that climate is a key element, Moritz notes that ____.",
+     "o": [
+      "public debates have not settled yet",
+      "fire-fighting conditions are improving",
+      "other factors should not be overlooked",
+      "a shift in the view of fire has taken place"
+     ],
+     "ans": "C",
+     "ev": "While climate is a key element, Moritz says, it shouldn't come at the expense of the rest of the equation.",
+     "why": "不应以牺牲其余因素为代价→其他因素不可忽视。",
+     "trap": "A 辩论未决无依据；B 灭火条件改善无依据；D 反：shift 是要求而非已发生。"
+    },
+    {
+     "n": 39,
+     "stem": "The overly simplified view Moritz mentions is a result of failing to ____.",
+     "o": [
+      "discover the fundamental makeup of nature",
+      "explore the mechanism of the human systems",
+      "maximize the role of landscape in human life",
+      "understand the interrelations of man and nature"
+     ],
+     "ans": "D",
+     "ev": "The human systems and the landscapes we live on are linked, and the interactions go both ways ... Failing to recognize that ... leads to \"an overly simplified view\"",
+     "why": "人类系统与景观双向互动→未能理解人与自然互关。",
+     "trap": "A 自然构成无依据；B 只抓 human systems 一面；C 最大化景观作用无依据。"
+    },
+    {
+     "n": 40,
+     "stem": "Professor Balch points out that fire is something man should ____.",
+     "o": [
+      "do away with",
+      "come to terms with",
+      "pay a price for",
+      "keep away from"
+     ],
+     "ans": "B",
+     "ev": "acknowledging fire's inevitable presence in human life is an attitude crucial ... \"We've disconnected ourselves from living with fire\"",
+     "why": "承认火不可避免、学会与火共存→come to terms with 接受/妥协共处。",
+     "trap": "A 消灭反义；C 付出代价无依据；D 远离反（living with fire）。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "says that he switched to electrical engineering because he loves working with tools."
+    ],
+    [
+     "B",
+     "points out that there are enough people to fill the jobs that don't need much skill."
+    ],
+    [
+     "C",
+     "points out that the US doesn't manufacture anything anymore."
+    ],
+    [
+     "D",
+     "believes that it is important to keep a close eye on the age of his workers."
+    ],
+    [
+     "E",
+     "says that for factory owners, workers are harder to find because of stiff competition."
+    ],
+    [
+     "F",
+     "points out that a work/life balance can attract young people into manufacturing."
+    ],
+    [
+     "G",
+     "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
+    ]
+   ],
+   "paras": [
+    "The decline in American manufacturing is a common refrain, particularly from Donald Trump. \"We don't make anything anymore,\" he told Fox News, while defending his own made-in-Mexico clothing line.",
+    "Without question, manufacturing has taken a significant hit during recent decades, and further trade deals raise questions about whether new shocks could hit manufacturing.",
+    "But there is also a different way to look at the data.",
+    "Across the country, factory owners are now grappling with a new challenge: Instead of having too many workers, they may end up with too few. Despite trade competition and outsourcing, American manufacturing still needs to replace tens of thousands of retiring boomers every year. Millennials may not be that interested in taking their place. Other industries are recruiting them with similar or better pay.",
+    "For factory owners, it all adds up to stiff competition for workers – and upward pressure on wages. \"They're harder to find and they have job offers,\" says Jay Dunwell, president of Wolverine Coil Spring, a family-owned firm, \"They may be coming [into the workforce], but they've been plucked by other industries that are also doing as well as manufacturing.\" Mr. Dunwell has begun bringing high school juniors to the factory so they can get exposed to its culture.",
+    "At RoMan Manufacturing, a maker of electrical transformers and welding equipment that his father cofounded in 1980, Robert Roth keeps a close eye on the age of his nearly 200 workers. Five are retiring this year. Mr. Roth has three community-college students enrolled in a work-placement program, with a starting wage of $13 an hour that rises to $17 after two years.",
+    "At a worktable inside the transformer plant, young Jason Stenquist looks flustered by the copper coils he's trying to assemble and the arrival of two visitors. It's his first week on the job. Asked about his choice of career, he says at high school he considered medical school before switching to electrical engineering. \"I love working with tools. I love creating,\" he says.",
+    "But to win over these young workers, manufacturers have to clear another major hurdle: parents, who lived through the worst US economic downturn since the Great Depression, telling them to avoid the factory. Millennials \"remember their father and mother both were laid off. They blame it on the manufacturing recession,\" says Birgit Klohs, chief executive of The Right Place, a business development agency for western Michigan.",
+    "These concerns aren't misplaced: Employment in manufacturing has fallen from 17 million in 1970 to 12 million in 2015. When the recovery began, worker shortages first appeared in the high-skilled trades. Now shortages are appearing at the mid-skill levels.",
+    "\"The gap is between the jobs that take no skills and those that require a lot of skill,\" says Rob Spohr, a business professor at Montcalm Community College. \"There're enough people to fill the jobs at McDonalds and other places where you don't need to have much skill. It's that gap in between, and that's where the problem is.\"",
+    "Julie Parks of Grand Rapids Community College points to another key to luring Millennials into manufacturing: a work/life balance. While their parents were content to work long hours, young people value flexibility. \"Overtime is not attractive to this generation. They really want to live their lives,\" she says."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Jay Dunwell",
+     "o": [],
+     "para": [],
+     "ans": "E",
+     "ev": "\"They're harder to find and they have job offers,\" says Jay Dunwell ... they've been plucked by other industries",
+     "why": "Dunwell 说工人难找、被其他行业抢走→E 竞争激烈。",
+     "trap": "D 盯年龄是 Robert Roth 的做法，不是 Dunwell。"
+    },
+    {
+     "n": 42,
+     "stem": "Jason Stenquist",
+     "o": [],
+     "para": [],
+     "ans": "A",
+     "ev": "he says at high school he considered medical school before switching to electrical engineering. \"I love working with tools. I love creating,\" he says.",
+     "why": "原句直接对应 A。",
+     "trap": "C 是 Trump 的话；G 是 Klohs 转述千禧一代。"
+    },
+    {
+     "n": 43,
+     "stem": "Birgit Klohs",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "Millennials \"remember their father and mother both were laid off. They blame it on the manufacturing recession,\" says Birgit Klohs",
+     "why": "Klohs 转述：父母下岗归咎制造业衰退→G。",
+     "trap": "E 是 Dunwell；B 是 Spohr。"
+    },
+    {
+     "n": 44,
+     "stem": "Rob Spohr",
+     "o": [],
+     "para": [],
+     "ans": "B",
+     "ev": "\"There're enough people to fill the jobs at McDonalds and other places where you don't need to have much skill.\" ... says Rob Spohr",
+     "why": "原句直接对应 B。",
+     "trap": "F 是 Parks 的工作生活平衡。"
+    },
+    {
+     "n": 45,
+     "stem": "Julie Parks",
+     "o": [],
+     "para": [],
+     "ans": "F",
+     "ev": "Julie Parks ... points to another key to luring Millennials into manufacturing: a work/life balance.",
+     "why": "原句直接对应 F。",
+     "trap": "D 是 Roth；C 是 Trump（干扰项）。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "My dream has always been to work somewhere in an area between fashion and publishing. Two years before graduating from secondary school, I took a sewing and design course thinking that I would move on to a fashion design course. However, during that course I realized I was not good enough in this area to compete with other creative personalities in the future, so I decided that it was not the right path for me. Before applying for university I told everyone that I would study journalism, because writing was, and still is, one of my favourite activities. But, to be honest, I said it, because I thought that fashion and I together were just a dream – I knew that no one could imagine me in the fashion industry at all! So I decided to look for some fashion-related courses that included writing. This is when I noticed the course \"Fashion Media & Promotion.\""
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>我的梦想一直是在时尚与出版之间的某个领域工作。中学毕业前两年，我修了一门缝纫与设计课，想着之后接着读时装设计课程。然而在那门课上我意识到，自己在这个领域不够出色，将来无法与其他有创造力的人竞争，于是认定这条路不适合我。申请大学前我告诉所有人我要学新闻，因为写作过去是、现在仍是我最喜爱的活动之一。但说实话，我那样说，是因为我觉得时尚与我结合只是一个梦——我知道根本没人能想象我身处时尚行业！于是我决定找一些包含写作的时尚相关课程。就在这时，我注意到了“时尚媒体与推广”这门课程。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose you are invited by Professor Williams to give a presentation about Chinese culture to a group of international students. Write a reply to</p><p class=\"ind2\">1) accept the invitation, and</p><p class=\"ind2\">2) introduce the key points of your presentation.</p><p class=\"ind\">You should write about 100 words on the ANSWER SHEET.</p><p class=\"ind\">Do not use your own name. Use “Li Ming” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Professor Williams,</p><p>I am honored to accept your invitation to give a presentation on Chinese culture to the international students.</p><p>My presentation will cover three key points. First, traditional festivals such as the Spring Festival and the Mid-Autumn Festival, with their customs and family values. Second, Chinese calligraphy and painting, showing the aesthetic spirit behind the brushwork. Third, everyday etiquette and food culture, helping students understand modern Chinese life. I will also leave time for questions and a short calligraphy demonstration.</p><p>Thank you again for this opportunity. I look forward to the event.</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the chart below. In your writing, you should</p><p class=\"ind2\">1) interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">2013-2015年我国博物馆数量和参观人数</div><svg class=\"line-svg\" viewBox=\"0 0 640 430\" role=\"img\"><g stroke=\"currentColor\" stroke-opacity=\".25\" stroke-width=\"1\"><line x1=\"70\" y1=\"360\" x2=\"610\" y2=\"360\"/><line x1=\"70\" y1=\"296\" x2=\"610\" y2=\"296\"/><line x1=\"70\" y1=\"232\" x2=\"610\" y2=\"232\"/><line x1=\"70\" y1=\"168\" x2=\"610\" y2=\"168\"/><line x1=\"70\" y1=\"104\" x2=\"610\" y2=\"104\"/><line x1=\"70\" y1=\"40\" x2=\"610\" y2=\"40\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"end\"><text x=\"62\" y=\"364\">0</text><text x=\"62\" y=\"300\">2,000</text><text x=\"62\" y=\"236\">4,000</text><text x=\"62\" y=\"172\">6,000</text><text x=\"62\" y=\"108\">8,000</text><text x=\"62\" y=\"44\">10,000</text></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"90\" y=\"380\">2013</text><text x=\"340\" y=\"380\">2014</text><text x=\"590\" y=\"380\">2015</text><text x=\"340\" y=\"400\">年份</text><text x=\"24\" y=\"200\" transform=\"rotate(-90 24 200)\">数量</text></g><polyline points=\"90,229 340,203 590,200\" fill=\"none\" stroke=\"#2f6fd0\" stroke-width=\"2.5\"/><polyline points=\"90,162 340,133 590,110\" fill=\"none\" stroke=\"#d03434\" stroke-width=\"2.5\"/><g fill=\"#2f6fd0\"><rect x=\"85\" y=\"224\" width=\"10\" height=\"10\" transform=\"rotate(45 90 229)\"/><rect x=\"335\" y=\"198\" width=\"10\" height=\"10\" transform=\"rotate(45 340 203)\"/><rect x=\"585\" y=\"195\" width=\"10\" height=\"10\" transform=\"rotate(45 590 200)\"/></g><g fill=\"#d03434\"><rect x=\"85\" y=\"157\" width=\"10\" height=\"10\"/><rect x=\"335\" y=\"128\" width=\"10\" height=\"10\"/><rect x=\"585\" y=\"105\" width=\"10\" height=\"10\"/></g><g font-size=\"12\" fill=\"currentColor\"><rect x=\"180\" y=\"14\" width=\"10\" height=\"10\" transform=\"rotate(45 185 19)\" fill=\"#2f6fd0\"/><text x=\"200\" y=\"24\">博物馆数量（家）</text><rect x=\"360\" y=\"14\" width=\"10\" height=\"10\" fill=\"#d03434\"/><text x=\"378\" y=\"24\">参观人数（十万人次）</text></g></svg><div class=\"chart-note\">折线按原图坐标近似还原：博物馆数量约 4,100→4,900→5,000 家；参观人数约 6,200→7,100→7,800（十万人次）。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The line chart above illustrates the changes in the number of museums and museum visits in China from 2013 to 2015. As is clearly shown, the number of museums rose steadily from about 4,100 to nearly 5,000, while visits climbed from roughly 620 million to about 780 million over the same period.</p><p>Several factors may account for this trend. For one thing, with rising incomes, people increasingly pursue cultural and spiritual enjoyment rather than material consumption alone. For another, governments have invested heavily in public cultural facilities, and free admission policies have made museums accessible to ordinary families and school groups.</p><p>In my view, this boom reflects a welcome awakening of cultural awareness. To sustain it, museums should improve exhibition quality and public education programs, so that visiting museums becomes a lasting habit rather than a passing fashion.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2017_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2017 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2017_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

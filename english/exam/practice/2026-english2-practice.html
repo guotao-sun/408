@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2026_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2026 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2026 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Most of us strive for self-respect — to see ourselves in a positive light, to be ___1___ of who we are. Any comments or experiences that undermine those feelings of self-worth can be uncomfortable and it's only ___2___ to want to avoid them. But the thing is, ___3___ your self-worth really is being undermined is, to a large degree, subjective. Much of it comes down to your ___4___ of what someone said or did.",
+    "When you take things personally, you're interpreting these situations as saying something significant and negative about you as a person. Say your boss picks holes in your sales report, and you come away feeling like this means she thinks you're a ___5___ member of staff. Or, two of your friends cancel your ___6___ get-together at the pub and you interpret this as meaning they're bored of you. Psychologists have a ___7___ for this way of thinking: personalisation.",
+    "But the ___8___ is that your boss might view you very highly. It's just you made some ___9___ in the report and she wanted to point these out so that you do better next time. ___10___ , in the case of your friends cancelling, perhaps they both felt unwell that weekend or they just ___11___ their minds.",
+    "In both ___12___ — and others that we all experience — there's another ___13___ at work that psychologists call mind reading. This is when you assume to know what other people are thinking about you, when you can't really know without ___14___ them directly.",
+    "One simple way to avoid ___15___ personalisation and mind reading is to challenge your negative assumptions of what's ___16___ . When you find yourself taking a situation personally, try to think of other interpretations that are less focused on you — especially in the sense of saying anything deep or ___17___ about you.",
+    "When you do this, it might help to try to put yourself in other people's shoes. The fact your boss took the time to give you ___18___ at all means they care enough to want to help you ___19___ . When it comes to your friends — maybe it's because your friendship is so ___20___ that they felt able to cancel at late notice."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "afraid",
+      "critical",
+      "proud",
+      "tolerant"
+     ],
+     "ans": "C",
+     "ev": "to see ourselves in a positive light, to be ___1___ of who we are.",
+     "why": "与 positive light 并列→为自己自豪 proud of。",
+     "trap": "afraid/critical 反向；tolerant 容忍（低于自尊语义）。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "risky",
+      "natural",
+      "admirable",
+      "foolish"
+     ],
+     "ans": "B",
+     "ev": "can be uncomfortable and it's only ___2___ to want to avoid them.",
+     "why": "不舒服想回避是“人之常情”→natural。",
+     "trap": "risky/foolish 贬义反向；admirable 赞赏过度。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "whether",
+      "where",
+      "why",
+      "how"
+     ],
+     "ans": "A",
+     "ev": "___3___ your self-worth really is being undermined is, to a large degree, subjective.",
+     "why": "“是否”真被贬低很大程度是主观的→whether 主语从句。",
+     "trap": "where/why/how 均不合“真假存疑”的语义。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "citation",
+      "imitation",
+      "perception",
+      "introduction"
+     ],
+     "ans": "C",
+     "ev": "Much of it comes down to your ___4___ of what someone said or did.",
+     "why": "取决于你如何“解读/感知”→perception，呼应下段 interpreting。",
+     "trap": "citation 引用、imitation 模仿、introduction 介绍均无依据。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "poor",
+      "loyal",
+      "creative",
+      "shy"
+     ],
+     "ans": "A",
+     "ev": "she thinks you're a ___5___ member of staff.",
+     "why": "被挑毛病→自认“差劲”员工，负面解读 poor。",
+     "trap": "loyal/creative/shy 均非 significant and negative 的落点。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "sponsored",
+      "crowded",
+      "disputed",
+      "planned"
+     ],
+     "ans": "D",
+     "ev": "two of your friends cancel your ___6___ get-together at the pub",
+     "why": "能取消的是“约好的”聚会→planned。",
+     "trap": "sponsored/crowded/disputed 均不合取消语境。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "method",
+      "term",
+      "design",
+      "goal"
+     ],
+     "ans": "B",
+     "ev": "Psychologists have a ___7___ for this way of thinking: personalisation.",
+     "why": "冒号后是术语名→term 术语。",
+     "trap": "method/design/goal 均不接“命名”逻辑。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "evidence",
+      "theory",
+      "condition",
+      "reality"
+     ],
+     "ans": "D",
+     "ev": "But the ___8___ is that your boss might view you very highly.",
+     "why": "与你的负面解读对照→“实情”是老板看重你，reality。",
+     "trap": "evidence/theory/condition 均不构成“想象 vs 现实”对照。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "complaints",
+      "choices",
+      "mistakes",
+      "suggestions"
+     ],
+     "ans": "C",
+     "ev": "you made some ___9___ in the report and she wanted to point these out so that you do better next time.",
+     "why": "被挑出以便下次更好→报告里有“错误”，mistakes。",
+     "trap": "complaints/choices/suggestions 均不合 picks holes 的对象。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "Similarly",
+      "Relatively",
+      "Accordingly",
+      "Contrarily"
+     ],
+     "ans": "A",
+     "ev": "___10___ , in the case of your friends cancelling, perhaps they both felt unwell",
+     "why": "老板例子→朋友例子同理另解→Similarly。",
+     "trap": "Relatively/Accordingly/Contrarily 均不合平行举例。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "opened",
+      "changed",
+      "trained",
+      "cleared"
+     ],
+     "ans": "B",
+     "ev": "or they just ___11___ their minds.",
+     "why": "change one's mind = 改变主意，固定搭配。",
+     "trap": "opened/trained/cleared 均不构成该习语。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "quotations",
+      "experiments",
+      "questions",
+      "examples"
+     ],
+     "ans": "D",
+     "ev": "In both ___12___ — and others that we all experience —",
+     "why": "老板与朋友两“例”→examples。",
+     "trap": "quotations/experiments/questions 均非上文事例。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "process",
+      "objective",
+      "outcome",
+      "background"
+     ],
+     "ans": "A",
+     "ev": "there's another ___13___ at work that psychologists call mind reading.",
+     "why": "心理“过程”在起作用→process，与 personalisation 同类。",
+     "trap": "objective/outcome/background 均不合“思维机制”。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "blaming",
+      "warning",
+      "teaching",
+      "asking"
+     ],
+     "ans": "D",
+     "ev": "you can't really know without ___14___ them directly.",
+     "why": "不直接“问”就无从知道→asking。",
+     "trap": "blaming/warning/teaching 均非获知他人想法的途径。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "arguing about",
+      "accounting for",
+      "engaging in",
+      "interfering with"
+     ],
+     "ans": "C",
+     "ev": "One simple way to avoid ___15___ personalisation and mind reading",
+     "why": "避免“陷入”这两种思维→engaging in。",
+     "trap": "arguing about 争论、accounting for 解释、interfering with 干扰，均不合。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "happened",
+      "continued",
+      "returned",
+      "disappeared"
+     ],
+     "ans": "A",
+     "ev": "challenge your negative assumptions of what's ___16___ .",
+     "why": "挑战对所“发生”之事的负面假设→happened。",
+     "trap": "continued/returned/disappeared 均无语境支持。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "casual",
+      "obvious",
+      "familiar",
+      "fundamental"
+     ],
+     "ans": "D",
+     "ev": "saying anything deep or ___17___ about you.",
+     "why": "与 deep 并列→“根本性”评价，fundamental。",
+     "trap": "casual 随意反向；obvious/familiar 不与 deep 构成同义递进。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "reward",
+      "feedback",
+      "trust",
+      "proof"
+     ],
+     "ans": "B",
+     "ev": "your boss took the time to give you ___18___ at all means they care enough",
+     "why": "挑报告毛病即给“反馈”→feedback。",
+     "trap": "reward/trust/proof 均非 picks holes 的善意重释。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "innovate",
+      "concentrate",
+      "improve",
+      "relax"
+     ],
+     "ans": "C",
+     "ev": "they care enough to want to help you ___19___ .",
+     "why": "呼应 do better next time→帮你“进步”，improve。",
+     "trap": "innovate/concentrate/relax 均无上下文支持。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "strange",
+      "strong",
+      "vulnerable",
+      "valuable"
+     ],
+     "ans": "B",
+     "ev": "maybe it's because your friendship is so ___20___ that they felt able to cancel at late notice.",
+     "why": "敢临时取消恰因关系“够铁”→strong。",
+     "trap": "strange/vulnerable 反向；valuable 珍贵但不解释“敢取消”。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "Ask people about public libraries and a certain image springs to mind: dusty, old-fashioned, the sort of place you enjoyed as a child but, rather like a British seaside town, would you go there now? And anyway — aren't they all closing?",
+    "The reality is startlingly different, as I discovered when the culture department commissioned me to conduct an independent review of English public libraries, published yesterday. As I visited libraries up and down the country, I was surprised to learn there are more than twice the number of libraries (2,892) as there are branches of McDonald's.",
+    "Enter any one of them and you will find a hive of activity. While books are, and should always be, at the heart of any library, a multitude of other services are offered: employment advice, language classes or digital access and support.",
+    "There are libraries with business and intellectual property centres, which can help business owners and entrepreneurs. Many have nurses on site to carry out basic health checks, with a link to the GP's surgery. There are libraries where young people can borrow a Fifa-standard football free.",
+    "In return for all of this, you'll be asked for precisely nothing. There will be no charge and you will never be asked to justify or explain yourself; you will simply be welcomed in, offered help if you need it, and left alone if you do not. There is no other institution, public or private, that can say the same. Yet still our libraries are often overlooked and underappreciated. There is an overall decline in visits and many are struggling as local authorities come under continued financial pressure.",
+    "The number of libraries that have closed since 2010 is disputed. An annual survey by the Chartered Institute of Public Finance and Accountancy puts it at nearly 800 across the UK; official statistics held by the Arts Council record 230 in England. It is, of course, 230 libraries too many. So if we are to protect our libraries for future generations, we must raise awareness of them and the work they do.",
+    "The review recommends a national branding campaign to give libraries a stronger physical presence, the reintroduction of a scheme to enable members to use their card in any library in the country, and automatic memberships for children. If we don't use them, we will end up losing them. And for those who haven't been to a library for some time, they may be surprised by what they find."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "What was the author commissioned to do about English public libraries?",
+     "o": [
+      "Document their valuable traditions.",
+      "Make a plan for their expansions.",
+      "Obtain reader opinions on them.",
+      "Look into their current situation."
+     ],
+     "ans": "D",
+     "ev": "the culture department commissioned me to conduct an independent review of English public libraries ... As I visited libraries up and down the country",
+     "why": "独立评估、实地走访→调查现状。",
+     "trap": "A 记录传统、B 扩张计划、C 征集读者意见均无依据。"
+    },
+    {
+     "n": 22,
+     "stem": "According to Paragraphs 3&4, the author finds that libraries ____.",
+     "o": [
+      "boast desirable book collections.",
+      "keep detailed visitor records.",
+      "perform diversified functions.",
+      "attract mostly young readers."
+     ],
+     "ans": "C",
+     "ev": "a multitude of other services are offered: employment advice, language classes or digital access and support ... business and intellectual property centres ... nurses on site ... borrow a Fifa-standard football free.",
+     "why": "就业、语言、健康、创业、借球→功能多元。",
+     "trap": "A 藏书是核心但非这两段发现；B 访客记录、D 主要吸引年轻人均无依据。"
+    },
+    {
+     "n": 23,
+     "stem": "It is implied in Paragraph 5 that libraries should ____.",
+     "o": [
+      "be given greater attention.",
+      "impose stricter visit limits.",
+      "work with private institutions.",
+      "get their equipment upgraded."
+     ],
+     "ans": "A",
+     "ev": "Yet still our libraries are often overlooked and underappreciated.",
+     "why": "独一无二却被忽视低估→应获更多关注。",
+     "trap": "B 限制访问反（免费开放）；C 与私营合作偷换 no other institution, public or private；D 设备升级无依据。"
+    },
+    {
+     "n": 24,
+     "stem": "The statistics mentioned in Paragraph 6 show ____.",
+     "o": [
+      "the crisis faced by libraries.",
+      "the advancement of libraries.",
+      "the contributions of libraries.",
+      "the flaws existing in libraries."
+     ],
+     "ans": "A",
+     "ev": "nearly 800 across the UK; official statistics ... record 230 in England. It is, of course, 230 libraries too many.",
+     "why": "闭馆数量之争、230 也嫌多→生存危机。",
+     "trap": "B 进步反；C 贡献、D 自身缺陷均非闭馆数据落点。"
+    },
+    {
+     "n": 25,
+     "stem": "Which of the following is suggested for libraries in the last paragraph?",
+     "o": [
+      "Inviting public feedback.",
+      "Seeking adequate funding.",
+      "Improving user convenience.",
+      "Offering lifetime memberships."
+     ],
+     "ans": "C",
+     "ev": "the reintroduction of a scheme to enable members to use their card in any library in the country, and automatic memberships for children.",
+     "why": "一卡全国通用、儿童自动入会→提升使用便利。",
+     "trap": "A 公众反馈、B 资金无依据；D 终身会员偷换 automatic memberships for children。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "According to our research, around one in five workers in the UK talk to AI like a friend, looking for guidance on personal and professional problems. Our data shows that engaging with AI like this can leave us feeling heard and less isolated. But, with this newfound connection, many of us share sensitive, sometimes highly confidential information, even though over a third of people don't realise that AI platforms may not be very good at keeping our secrets…secret.",
+    "For businesses, the implications are worrying. Consider Microsoft Copilot, for example. It gains Microsoft broad rights to the data inputted or outputted by any user — rights to use this data in any way it sees fit; it can even share it with third parties. This means that any sensitive business information could potentially be exposed to the world. Employers are taking note and taking action. According to our research, 25% have decided to either outright ban AI or regulate its use within their organisations. But even with these policies in place, some employees choose to break the rules. They have their reasons — around 63% of them report that using AI increases their productivity, and some even feel AI offers more help than their human colleagues.",
+    "The situation presents a delicate balance between leveraging AI for its productivity gains and risking confidential data exposure. Employers need to manage AI tools with the same level of care as any other form of data sharing or storage. There's also a knowledge gap that needs to be addressed — 40% of individuals surveyed are unsure about who retains ownership over the content produced by AI. By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+    "With AI's potential to simplify our professional lives, do the admin and enhance the work experience, it's up to us to navigate its usage cautiously so it supports us without compromising our privacy. There's no need to back away from progress, as long as we're equipped with the knowledge and tools to make sure AI remains a friend. And this is where the challenge lies. There are so many products out there, being promoted with huge advertising and marketing budgets, that it's easy to fall victim. But by building a culture of digital responsibility within our businesses, we can create a future where AI can help us without spilling the beans."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "According to Paragraph 1, workers' engagement with AI can ____.",
+     "o": [
+      "facilitate their career progress.",
+      "give them emotional support.",
+      "help maintain their motivation.",
+      "improve workplace communication."
+     ],
+     "ans": "B",
+     "ev": "engaging with AI like this can leave us feeling heard and less isolated.",
+     "why": "被倾听、不孤单→情感支持。",
+     "trap": "A 职业进步、C 保持动力、D 职场沟通均偷换（倾诉对象是 AI 非同事）。"
+    },
+    {
+     "n": 27,
+     "stem": "Microsoft Copilot is cited to show that the use of AI may ____.",
+     "o": [
+      "pose a threat to businesses.",
+      "generate unnecessary data.",
+      "promote business cooperation.",
+      "encourage information sharing."
+     ],
+     "ans": "A",
+     "ev": "any sensitive business information could potentially be exposed to the world.",
+     "why": "商业机密可能曝光→威胁企业。",
+     "trap": "B 冗余数据无依据；C 商业合作、D 信息共享是把风险美化。"
+    },
+    {
+     "n": 28,
+     "stem": "Some employees choose to break the rules on AI due to ____.",
+     "o": [
+      "easy access to AI products.",
+      "the desire to stay well-informed.",
+      "its significant role in their work.",
+      "the need to compete with others."
+     ],
+     "ans": "C",
+     "ev": "around 63% of them report that using AI increases their productivity, and some even feel AI offers more help than their human colleagues.",
+     "why": "提效、比同事更有用→AI 在工作中作用大。",
+     "trap": "A 易获取、B 求知、D 竞争均无依据。"
+    },
+    {
+     "n": 29,
+     "stem": "To positively shift the AI landscape, businesses should ____.",
+     "o": [
+      "increase the transparency of their data sources.",
+      "prioritise the quality of AI-produced content.",
+      "include employee perspectives in their rules.",
+      "adjust their management to AI development."
+     ],
+     "ans": "D",
+     "ev": "By instilling best practices in AI engagement and creating policies that evolve with the technology, businesses can positively shift the AI landscape.",
+     "why": "政策随技术演进→管理跟上 AI 发展。",
+     "trap": "A 数据透明、B 内容质量、C 员工视角均无依据。"
+    },
+    {
+     "n": 30,
+     "stem": "According to the last paragraph, we may easily fall victim to AI as we ____.",
+     "o": [
+      "have a limited understanding of it.",
+      "underestimate its economic costs.",
+      "tend to overemphasise its power.",
+      "are excessively exposed to it."
+     ],
+     "ans": "A",
+     "ev": "as long as we're equipped with the knowledge and tools to make sure AI remains a friend. And this is where the challenge lies.",
+     "why": "挑战在于知识与工具的欠缺→认知有限才易中招。",
+     "trap": "D “接触过多”只是广告环境的表象，作者归因落在 knowledge 缺口；B 经济成本、C 高估威力无依据。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means of travel across Italy for locals and tourists alike. Fast trains can cover the 500km between the two cities in three hours. The network also connects Naples, Bologna, Florence and Turin. In many cases, it is the best option — in terms of travel time and cost — for both leisure and business travellers.",
+    "This is why the recent severe delays caused by numerous maintenance works have thrown the rail industry into chaos at a time when most people head on holiday, which matters for business in a country where tourism accounts for 10 percent of GDP.",
+    "Disruptions have become increasingly frequent with train delays now a fixture in Italian media coverage. Ferrovie dello Stato Italiane, the publicly controlled group that owns train operator Trenitalia and the national train network RFI, said 23 percent of all high-speed trains it operated were late in 2023.",
+    "The huge improvements in Italy's obsolete infrastructure partly explained the disruption, said Ferrovie. RFI, the network operator, is the single largest European recovery fund beneficiary with planned investments of €24bn by 2026. Ferrovie will invest a total of €124bn in infrastructure over the next 10 years.",
+    "But lack of capacity is another problem. Transport economist Andrea Giuricin said the planned investments would bring improvements but disruptions in the meantime were inevitable. \"We have a mixed system, there is no spare capacity and as soon as there's a hiccup on the line, the situation becomes highly complex,\" he said. A mixed system means that high-speed trains must travel on the regular tracks on certain routes or when passing through large cities. If there's congestion or, for example, a local train breaks down, the entire high-speed network is affected.",
+    "One of the most important changes the upgrades will bring is the segregation of the high-speed line from the regular one in certain urban centres through the construction of underground rail links.",
+    "Improvements will also come from the high-density technology and satellite signalling that RFI has been investing in for years, say experts. It will allow for a reduction of the distance between high-speed trains travelling on the same line at any given time, which should mean a significant increase in capacity and traffic fluidity, according to Giuricin."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "According to the first two paragraphs, the high-speed rail network in Italy ____.",
+     "o": [
+      "is seen by tourists as outdated.",
+      "is a popular option for travelling.",
+      "is inadequately utilised by locals.",
+      "is an example of good maintenance."
+     ],
+     "ans": "B",
+     "ev": "trains have become the preferred means of travel across Italy for locals and tourists alike ... it is the best option",
+     "why": "本地人游客的首选→出行热门选择。",
+     "trap": "A 过时反（obsolete 指待改造旧设施）；C 利用不足反；D 维护良好反（维护致延误）。"
+    },
+    {
+     "n": 32,
+     "stem": "Ferrovie is quoted in Paragraph 3 to show ____.",
+     "o": [
+      "the common occurrence of train delays.",
+      "the value of the Italian train network.",
+      "the wide media coverage of trains.",
+      "the high efficiency of Trenitalia."
+     ],
+     "ans": "A",
+     "ev": "said 23 percent of all high-speed trains it operated were late in 2023.",
+     "why": "23% 晚点→延误常态化。",
+     "trap": "B 路网价值、C 媒体报道（是背景引子）、D 高效反。"
+    },
+    {
+     "n": 33,
+     "stem": "Which of the following is one cause of the disruptions in the network?",
+     "o": [
+      "Complex train schedules.",
+      "Shortage of investments.",
+      "Its limited capacity.",
+      "Its massive scale."
+     ],
+     "ans": "C",
+     "ev": "But lack of capacity is another problem. ... there is no spare capacity and as soon as there's a hiccup on the line, the situation becomes highly complex",
+     "why": "无备用运力→运力有限是主因之一。",
+     "trap": "A 时刻表复杂偷换 situation complex；B 投资不足反（巨额投资在建）；D 规模庞大无依据。"
+    },
+    {
+     "n": 34,
+     "stem": "It can be learned that the mixed system ____.",
+     "o": [
+      "provides a wide choice of routes.",
+      "requires extra operational spending.",
+      "increases the level of travel comfort.",
+      "puts the high-speed network in trouble."
+     ],
+     "ans": "D",
+     "ev": "If there's congestion or, for example, a local train breaks down, the entire high-speed network is affected.",
+     "why": "普速一堵高铁全网遭殃→拖累高铁网。",
+     "trap": "A 线路多选、B 额外开支、C 舒适度均无依据。"
+    },
+    {
+     "n": 35,
+     "stem": "Improvements to the Italian train network will include ____.",
+     "o": [
+      "reconstructing the regular train lines.",
+      "shortening high-speed train intervals.",
+      "building more stations in urban centres.",
+      "enhancing the safety of high-speed trains."
+     ],
+     "ans": "B",
+     "ev": "a reduction of the distance between high-speed trains travelling on the same line at any given time",
+     "why": "同线列车间距缩小→班次间隔缩短。",
+     "trap": "A 重建普速线偷换 segregation（分离而非重建）；C 更多车站偷换 underground links；D 安全提升无依据。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "In 2023, Chicago lost one of its most beloved street festivals. The Silver Room Block Party, staged by Hyde Park community leader Eric Williams, announced it would not return in 2024. What began as a small neighborhood gathering blossomed into a massive cultural event, welcoming tens of thousands of people each year over nearly two decades before abruptly shutting down.",
+    "Williams pointed to rising production costs and declining attendee donations as primary reasons the Silver Room Block Party could not continue, highlighting a reality that all street festival organizers face right now. The cost of producing a street festival in Chicago has skyrocketed. Security, entertainment, portable restrooms, insurance and even basics such as fencing and staffing have all become significantly more expensive. At the same time, donations at festival gates have dropped dramatically.",
+    "Chicago's summer festivals are about more than just entertainment; they are economic engines that directly benefit the neighborhoods they're in and the city of Chicago as a whole. Street festivals drive foot traffic to local businesses and foster the kind of cultural vibrancy that makes our city special.",
+    "We often hear people ask why we solicit donations at our entry points, especially when the city's largest festivals like the Chicago Jazz Festival do not request donations. The fact is, unlike those large, city-produced music festivals, your neighborhood street festivals receive no city funding and rely on a combination of sponsorships, vendor fees and gate donations to cover their costs.",
+    "Wicker Park Fest has long been one of Chicago's most anticipated summer festivals, drawing upward of 70,000 attendees for a full weekend of live indie music, local art, small business vendors and, most importantly, community connection. In 2024, Wicker Park Fest saw record-breaking attendance. Despite the turnout, gate donations reached their lowest point in our history. This year, we've been forced to scale back the footprint of the fest. We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs, all while striving to keep the festival as vibrant as ever, as supportive of local artists and businesses, and as true to Wicker Park's unique spirit and reputation as festgoers have come to expect.",
+    "This summer, as you enjoy your favorite neighborhood street festival, I hope you'll remember that they exist because of community support. A thriving summer festival season doesn't happen by accident; it happens when we all chip in."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "It can be learned from Paragraph 1 that the Silver Room Block Party ____.",
+     "o": [
+      "has been replaced by other festivals.",
+      "has gained great international fame.",
+      "was held in various neighborhoods.",
+      "was an appealing cultural gathering."
+     ],
+     "ans": "D",
+     "ev": "one of its most beloved street festivals ... blossomed into a massive cultural event, welcoming tens of thousands of people each year",
+     "why": "最受喜爱、年迎数万人→有吸引力的文化聚会。",
+     "trap": "A 被替代、B 国际声誉、C 多社区轮办均无依据。"
+    },
+    {
+     "n": 37,
+     "stem": "One reality street festival organizers face is that ____.",
+     "o": [
+      "they are unable to use the donations wisely.",
+      "they are unable to get sufficient facilities.",
+      "they have to tackle financial difficulties.",
+      "they have to step up security measures."
+     ],
+     "ans": "C",
+     "ev": "rising production costs and declining attendee donations ... The cost ... has skyrocketed. ... donations at festival gates have dropped dramatically.",
+     "why": "成本飙升+捐款骤降→财务困境。",
+     "trap": "A 不会用捐款、B 设施不足、D 加强安保均偷换成本项列举。"
+    },
+    {
+     "n": 38,
+     "stem": "According to Paragraphs 3 and 4, Chicago's street festivals ____.",
+     "o": [
+      "relieve typical urban lifestyles.",
+      "are funded by the government.",
+      "contribute to the local economy.",
+      "are famous for their music shows."
+     ],
+     "ans": "C",
+     "ev": "they are economic engines that directly benefit the neighborhoods ... drive foot traffic to local businesses",
+     "why": "经济引擎、带动客流→贡献本地经济。",
+     "trap": "A 缓解都市生活无依据；B 政府资助反（receive no city funding）；D 音乐闻名是大型市办节庆。"
+    },
+    {
+     "n": 39,
+     "stem": "It is implied that the organizers of Wicker Park Fest have to ____.",
+     "o": [
+      "count on amateur artists' participation.",
+      "reduce the number of performances.",
+      "give up its most prominent feature.",
+      "collaborate with large businesses."
+     ],
+     "ans": "B",
+     "ev": "We are eliminating a stage, booking fewer performers and making additional cuts to reduce our costs",
+     "why": "砍舞台、少订演出→减少演出数量。",
+     "trap": "A 业余艺人、D 大企业合作无依据；C 放弃招牌反（striving to keep as vibrant/true as ever）。"
+    },
+    {
+     "n": 40,
+     "stem": "The author holds that the future of street festivals depends on ____.",
+     "o": [
+      "the variety of activities.",
+      "the generosity of attendants.",
+      "the reputation of neighborhoods.",
+      "the management of expenditures."
+     ],
+     "ans": "B",
+     "ev": "they exist because of community support. A thriving summer festival season ... happens when we all chip in.",
+     "why": "靠大家解囊相助→参与者的慷慨。",
+     "trap": "A 活动多样、C 社区名声、D 开支管理均非末段归因。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "People must pay attention to the fact that some kinds of trees do not produce seeds annually."
+    ],
+    [
+     "B",
+     "Soil is an important element to be taken into account in forest restoration."
+    ],
+    [
+     "C",
+     "The purpose of restoration efforts may be different from the real needs of the people involved."
+    ],
+    [
+     "D",
+     "Human factors, as well as trees planted, should be emphasized in forest restoration."
+    ],
+    [
+     "E",
+     "The supply of seeds is a tough problem that has to be dealt with."
+    ],
+    [
+     "F",
+     "When it comes to restoration, we have to stay with an awareness of whose interests to serve."
+    ],
+    [
+     "G",
+     "Some creatures in the forest that multiply fast can become a great threat to forest restoration."
+    ]
+   ],
+   "paras": [
+    "In an effort to support restoration programmes, specialists are developing supplies of seeds and seedlings, maintaining gene banks and sequencing the genomes of indigenous trees and other crops. Their work deals with one of the problems that could block major restoration efforts in different parts of the world.",
+    "\"Where's the planting material going to come from? That's one big bottleneck,\" says genetic-resources specialist Ramni Jamnadass.",
+    "Asia is arguably the region most neglected by global efforts to increase diversity in restoration and to study native species. Christopher Kettle, Biodiversity International's director for forest genetic resources and restoration in Rome, says that the need for infrastructure — things such as mechanisms for collecting and storing seeds, and nurseries to raise seedlings — might be most desperate here because many trees are 'masting' species, which don't produce seeds every year. People need to be ready. \"Otherwise, you miss the boat, you lose all the seed and you've got to wait another seven years,\" says Kettle. \"This is a really, really critical issue for restoration in Southeast Asia, because many of the most important timber species and tree species — the ones that will lock up the most carbon — they're all masting species.\"",
+    "Climate change is a driving factor in the push to restore forests, but it also raises questions, such as where trees can thrive in the future. Climate change is also expected to alter relationships between trees, insects, diseases and other forest species. \"Insects that today are a minor problem may become a major problem if they can produce three or four generations in a year,\" says forest ecologist John Stanturf. This remains a significant knowledge gap. \"We know enough to know that this is a concern, but we don't know enough about how to respond to it yet. That's a great area to be doing research.\" So is soil, says Cindy Prescott, a forest ecologist at the University of British Columbia in Vancouver. \"If you don't look at the soil at the start, you can spend a lot of money and time putting in species that aren't going to survive there.\"",
+    "With so much research left to do, leaders in the field have been doing some soul-searching, and acknowledging that restoration can be motivated by — and designed to meet — different needs. \"When you talk about conservation or restoration, the first question has to be restoration by whom, for whom?\" says Daniel Janzen, a biologist at the University of Pennsylvania.",
+    "The question can have more than one answer. Much of the global funding for restoration is dedicated to developing it as a tool to mitigate climate change, notes restoration ecologist Pedro Brancalion. \"But if you ask a farmer in Brazil if he or she is concerned about climate change, they would say, 'No, I am concerned about water,'\" he says. Their interests as stewards of the land need to be better integrated with those who have the money to support restoration.",
+    "That has been the strongest lesson of all for forest ecologist Robin Chazdon. Restoration is about more than what gets planted in the ground, she says. \"Yes, it's about forests, but it's really about people. They are the agents of restoration.\""
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Ramni Jamnadass",
+     "o": [],
+     "para": [],
+     "ans": "E",
+     "ev": "\"Where's the planting material going to come from? That's one big bottleneck,\" says genetic-resources specialist Ramni Jamnadass.",
+     "why": "种苗来源是大瓶颈→种子供应难题。",
+     "trap": "A 间歇结实是 Kettle 的观点。"
+    },
+    {
+     "n": 42,
+     "stem": "Christopher Kettle",
+     "o": [],
+     "para": [],
+     "ans": "A",
+     "ev": "many trees are 'masting' species, which don't produce seeds every year. ... you miss the boat, you lose all the seed and you've got to wait another seven years",
+     "why": "masting 树种并非年年结籽→须留意此事实。",
+     "trap": "E 是 Jamnadass 的供应瓶颈总论。"
+    },
+    {
+     "n": 43,
+     "stem": "John Stanturf",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "\"Insects that today are a minor problem may become a major problem if they can produce three or four generations in a year,\" says forest ecologist John Stanturf.",
+     "why": "一年繁殖三四代的昆虫会成大患→繁殖快的生物威胁修复。",
+     "trap": "B 土壤是 Cindy Prescott 的观点。"
+    },
+    {
+     "n": 44,
+     "stem": "Pedro Brancalion",
+     "o": [],
+     "para": [],
+     "ans": "C",
+     "ev": "Much of the global funding ... is dedicated to ... mitigate climate change ... \"But if you ask a farmer in Brazil ... 'No, I am concerned about water'\"",
+     "why": "出资方要减碳、农民要水→修复目的与当事人需求错位。",
+     "trap": "F 是 Janzen 的 by whom/for whom 之问，非 Brancalion。"
+    },
+    {
+     "n": 45,
+     "stem": "Robin Chazdon",
+     "o": [],
+     "para": [],
+     "ans": "D",
+     "ev": "\"Yes, it's about forests, but it's really about people. They are the agents of restoration.\"",
+     "why": "修复归根结底关乎人→人的因素与树同等重要。",
+     "trap": "C 是 Brancalion 的目的错位论；Chazdon 落点在 people as agents。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "The influence of wearables on psychology refers to how the clothes we wear affect our thoughts, feelings, and behaviors. Clothing is not just about covering our bodies; it plays a significant role in shaping our self-perception and interactions with others.",
+    "One aspect of this influence is self-expression. The clothes we choose can reflect our personality, mood, and identity. Whether we opt for bold, colorful outfits or prefer more understated styles, our dress choices convey messages about who we are and how we want to be perceived.",
+    "Additionally, clothing can impact our confidence levels. When we wear clothes that make us feel comfortable and confident, it can positively affect our self-esteem and overall mood.",
+    "Moreover, cultural and societal influences play a significant role in shaping our dress choices. Different cultures have their norms and expectations regarding dress, which can influence the types of clothing people wear and the meanings attributed to them."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>穿戴对心理的影响，指的是我们所穿的衣服如何影响我们的思想、情绪和行为。服装不只是用来遮蔽身体；它在塑造我们的自我认知以及与他人的互动方面发挥着重要作用。</p><p>这种影响的一个方面是自我表达。我们选择的衣服能反映我们的个性、心情和身份。无论我们选择大胆鲜艳的装束，还是偏爱低调含蓄的风格，着装选择都在传递信息：我们是谁，以及我们希望别人如何看待我们。</p><p>此外，服装还会影响我们的自信程度。当我们穿上让自己感到舒适而自信的衣服时，自尊心和整体情绪都会受到积极影响。</p><p>再者，文化与社会的影响在塑造我们的着装选择上也起着重要作用。不同文化对着装各有规范与期待，这会影响人们所穿衣服的类型，以及赋予这些衣服的意义。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose your friend Jack has shared with you a video of his family's travel in China. Write an email to tell him</p><p class=\"ind2\">1) how you feel about the video, and</p><p class=\"ind2\">2) your wish to learn more about their travel.</p><p class=\"ind\">Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in your email. Use “Li Ming” instead. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Jack,</p><p>Thank you for sharing the video of your family's trip in China—I watched it twice and was truly captivated. The shots of the ancient town at dusk and your family enjoying the local food were so vivid that I could almost smell the street snacks through the screen.</p><p>I would love to hear more about the journey. Which cities did you visit, and which place impressed you most? I am also curious about how you planned the route and whether language was ever a problem. If you have more photos or tips, please send them my way—I am dreaming of a similar trip someday.</p><p>Best wishes,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the chart below. In your essay, you should</p><p class=\"ind2\">1) describe and interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">Write your answer in about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">某项关于儿童户外活动看法的调查</div><div class=\"bar-row\"><span class=\"bar-label\" style=\"flex-basis:88px\">满足好奇心</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:91%\"></span></span><span class=\"bar-val\">54.60%</span></div><div class=\"bar-row\"><span class=\"bar-label\" style=\"flex-basis:88px\">促进观察力</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:90.8%\"></span></span><span class=\"bar-val\">54.50%</span></div><div class=\"bar-row\"><span class=\"bar-label\" style=\"flex-basis:88px\">强身健体</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:62%\"></span></span><span class=\"bar-val\">37.20%</span></div><div class=\"bar-row\"><span class=\"bar-label\" style=\"flex-basis:88px\">增强亲子互动</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:55.3%\"></span></span><span class=\"bar-val\">33.20%</span></div><div class=\"chart-note\">原图无纵轴刻度，柱长按 0–60% 同一比例绘制；多选题，各项比例之和大于 100%。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The bar chart above presents a survey of views on children's outdoor activities. Satisfying curiosity and sharpening observation are the two leading perceived benefits, at 54.60% and 54.50% respectively, while building physical fitness (37.20%) and strengthening parent-child interaction (33.20%) lag noticeably behind.</p><p>This pattern suggests that parents today value the cognitive side of outdoor play most. Nature offers endless novelty—insects, plants, weather—that screens cannot replicate, so exploration naturally tops the list. Meanwhile, with children's fitness and family bonding increasingly scheduled through classes and indoor routines, fewer people regard outdoor time as the main channel for them.</p><p>In my view, outdoor activity is a package deal: curiosity, fitness and family connection grow together. Parents should take children outside regularly and join in the play themselves, so that all four benefits—rather than only the cognitive ones—can be fully realized.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2026_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2026 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2026_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

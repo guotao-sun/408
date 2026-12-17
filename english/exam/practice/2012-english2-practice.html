@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2012 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2012_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2012 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2012 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Millions of Americans and foreigners see G.I. Joe as a mindless war toy, the symbol of American military adventurism, but that's not how it used to be. To the men and women who ___1___ in World War II and the people they liberated, the G.I. was the ___2___ man grown into hero, the poor farm kid torn away from his home, the guy who ___3___ all the burdens of battle, who slept in cold foxholes, who went without the ___4___ of food and shelter, who stuck it out and drove back the Nazi reign of murder. This was not a volunteer soldier, not someone well paid, ___5___ an average guy, up ___6___ the best trained, best equipped, fiercest, most brutal enemies seen in centuries.",
+    "His name isn't much. G.I. is just a military abbreviation ___7___ Government Issue, and it was on all of the articles ___8___ to soldiers. And Joe? A common name for a guy who never ___9___ it to the top. Joe Blow, Joe Palooka, Joe Magrac…a working class name. The United States has ___10___ had a president or vice-president or secretary of state Joe.",
+    "G.I. Joe had a ___11___ career fighting German, Japanese, and Korean troops. He appears as a character, or a ___12___ of American personalities, in the 1945 movie The Story of G.I. Joe, based on the last days of war correspondent Ernie Pyle. Some of the soldiers Pyle ___13___ portrayed themselves in the film. Pyle was famous for covering the ___14___ side of the war, writing about the dirt-snow-and-mud soldiers, not how many miles were ___15___ or what towns were captured or liberated. His reports ___16___ the \"Willie\" cartoons of famed Stars and Stripes artist Bill Mauldin. Both men ___17___ the dirt and exhaustion of war, the ___18___ of civilization that the soldiers shared with each other and the civilians: coffee, tobacco, whiskey, shelter, sleep. ___19___ Egypt, France, and a dozen more countries, G.I. Joe was any American soldier, ___20___ the most important person in their lives."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "served",
+      "performed",
+      "rebelled",
+      "betrayed"
+     ],
+     "ans": "A",
+     "ev": "To the men and women who ___1___ in World War II and the people they liberated",
+     "why": "在二战中“服役”，serve in the war 为固定搭配。",
+     "trap": "performed 表演/执行（不接 in WWII 表服役）；rebelled 反叛、betrayed 背叛，语义反。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "actual",
+      "common",
+      "special",
+      "normal"
+     ],
+     "ans": "B",
+     "ev": "the G.I. was the ___2___ man grown into hero, the poor farm kid torn away from his home",
+     "why": "与 poor farm kid、average guy 同向：普通人成长为英雄，common man 为固定说法。",
+     "trap": "special 反义；actual 真实的、normal 正常的，不表“平凡普通”的社会身份。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "loaded",
+      "eased",
+      "removed",
+      "bore"
+     ],
+     "ans": "D",
+     "ev": "the guy who ___3___ all the burdens of battle",
+     "why": "bear burdens = 承受负担，过去式 bore。",
+     "trap": "eased/removed 减轻/移除反义；loaded 装载（load sb with sth 结构不符）。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "necessities",
+      "facilities",
+      "commodities",
+      "properties"
+     ],
+     "ans": "A",
+     "ev": "who went without the ___4___ of food and shelter",
+     "why": "食物与住所是生活“必需品”，necessities of life 语义场。",
+     "trap": "facilities 设施、commodities 商品、properties 财产，均不指生存必需。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "and",
+      "nor",
+      "but",
+      "hence"
+     ],
+     "ans": "C",
+     "ev": "This was not a volunteer soldier, not someone well paid, ___5___ an average guy",
+     "why": "not…not…but… 结构：不是志愿兵、不是高薪者，而是普通人。",
+     "trap": "and/nor 并列、hence 因果，都不构成 not…but 转折。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "for",
+      "into",
+      "from",
+      "against"
+     ],
+     "ans": "D",
+     "ev": "up ___6___ the best trained, best equipped, fiercest, most brutal enemies seen in centuries.",
+     "why": "up against = 面对（强敌），固定搭配。",
+     "trap": "for/into/from 不与 up 构成“对抗”义。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "implying",
+      "meaning",
+      "symbolizing",
+      "claiming"
+     ],
+     "ans": "B",
+     "ev": "G.I. is just a military abbreviation ___7___ Government Issue",
+     "why": "缩写“意思是”Government Issue，meaning 直接释义。",
+     "trap": "implying 暗示（缩写是明义）；symbolizing 象征、claiming 声称，语义过强/不符。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "handed out",
+      "turned over",
+      "brought back",
+      "passed down"
+     ],
+     "ans": "A",
+     "ev": "it was on all of the articles ___8___ to soldiers.",
+     "why": "军需品“发放”给士兵，hand out 分发。",
+     "trap": "turned over 移交、brought back 带回、passed down 传下来，均不合配发语境。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "pushed",
+      "got",
+      "made",
+      "managed"
+     ],
+     "ans": "C",
+     "ev": "A common name for a guy who never ___9___ it to the top.",
+     "why": "make it to the top = 成功登顶，固定短语。",
+     "trap": "pushed/got/managed 不与 it to the top 构成该习语（manage to do 结构不同）。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "ever",
+      "never",
+      "either",
+      "neither"
+     ],
+     "ans": "B",
+     "ev": "The United States has ___10___ had a president or vice-president or secretary of state Joe.",
+     "why": "Joe 是工人阶级名字→美国“从未”有叫 Joe 的总统/副总统/国务卿，与 working class name 同向。",
+     "trap": "ever 反义；either/neither 用于两者选择，此处无。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "disguised",
+      "disturbed",
+      "disputed",
+      "distinguished"
+     ],
+     "ans": "D",
+     "ev": "G.I. Joe had a ___11___ career fighting German, Japanese, and Korean troops.",
+     "why": "转战德日韩军队→“卓越的”军旅生涯，distinguished career 为褒义搭配。",
+     "trap": "disguised 伪装的、disturbed 受扰的、disputed 有争议的，均不合英雄叙事。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "company",
+      "community",
+      "collection",
+      "colony"
+     ],
+     "ans": "C",
+     "ev": "He appears as a character, or a ___12___ of American personalities",
+     "why": "他是美国人性格的“集合体”，a collection of = 汇集。",
+     "trap": "company 陪伴/公司、community 社区、colony 殖民地，均不表“集合”。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "employed",
+      "appointed",
+      "interviewed",
+      "questioned"
+     ],
+     "ans": "C",
+     "ev": "Some of the soldiers Pyle ___13___ portrayed themselves in the film.",
+     "why": "Pyle 是战地记者→他“采访过”的士兵在片中演自己。",
+     "trap": "employed/appointed 雇佣/任命（记者无权）；questioned 审问含贬义。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "human",
+      "military",
+      "political",
+      "ethical"
+     ],
+     "ans": "A",
+     "ev": "writing about the dirt-snow-and-mud soldiers, not how many miles were ___15___ or what towns were captured or liberated.",
+     "why": "写泥雪中的士兵而非战果→战争的“人性”一面，human side。",
+     "trap": "military/political 正是他不写的战局层面；ethical 伦理无依据。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "ruined",
+      "commuted",
+      "patrolled",
+      "gained"
+     ],
+     "ans": "D",
+     "ev": "not how many miles were ___15___ or what towns were captured or liberated.",
+     "why": "与 captured/liberated 并列的战果：推进/夺取了多少英里，gained 表推进取得。",
+     "trap": "ruined 毁坏、commuted 通勤/减刑、patrolled 巡逻，均不表战果推进。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "paralleled",
+      "counteracted",
+      "duplicated",
+      "contradicted"
+     ],
+     "ans": "A",
+     "ev": "His reports ___16___ the \"Willie\" cartoons of famed Stars and Stripes artist Bill Mauldin.",
+     "why": "报道与漫画风格“相似/呼应”，parallel 表相当、类似。",
+     "trap": "counteracted/contradicted 抵消/矛盾反义；duplicated 复制（报道不是复制漫画）。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "neglected",
+      "emphasized",
+      "avoided",
+      "admired"
+     ],
+     "ans": "B",
+     "ev": "Both men ___17___ the dirt and exhaustion of war",
+     "why": "两人都“着力表现”战争的肮脏与疲惫，与上句写士兵苦难同向。",
+     "trap": "neglected/avoided 忽视/回避反义；admired 欣赏（苦难不被欣赏）。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "stages",
+      "illusions",
+      "fragments",
+      "advances"
+     ],
+     "ans": "C",
+     "ev": "the ___18___ of civilization that the soldiers shared with each other and the civilians: coffee, tobacco, whiskey, shelter, sleep.",
+     "why": "咖啡烟草威士忌等是文明生活的“碎片”，fragments 与列举的小物件对应。",
+     "trap": "stages 阶段、illusions 幻觉、advances 进步，均不指零散物件。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "With",
+      "To",
+      "Among",
+      "Beyond"
+     ],
+     "ans": "B",
+     "ev": "___19___ Egypt, France, and a dozen more countries, G.I. Joe was any American soldier",
+     "why": "“对”埃及法国等国人民而言，to 表对象视角。",
+     "trap": "With 伴随、Among 在…之中（后接群体而非国家列表视角）、Beyond 超出，均不合。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "on the contrary",
+      "by this means",
+      "from the outset",
+      "at that point"
+     ],
+     "ans": "D",
+     "ev": "G.I. Joe was any American soldier, ___20___ the most important person in their lives.",
+     "why": "在战争那个时刻，士兵是当地人生活中最重要的人，at that point 表当时。",
+     "trap": "on the contrary 相反（无对比）；by this means 借此（无手段）；from the outset 从一开始（时间不符）。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "Homework has never been terribly popular with students and even many parents, but in recent years it has been particularly scorned. School districts across the country, most recently Los Angeles Unified, are revising their thinking on this educational ritual. Unfortunately, L.A. Unified has produced an inflexible policy which mandates that with the exception of some advanced courses, homework may no longer count for more than 10% of a student's academic grade.",
+    "This rule is meant to address the difficulty that students from impoverished or chaotic homes might have in completing their homework. But the policy is unclear and contradictory. Certainly, no homework should be assigned that students cannot complete on their own or that they cannot do without expensive equipment. But if the district is essentially giving a pass to students who do not do their homework because of complicated family lives, it is going riskily close to the implication that standards need to be lowered for poor children.",
+    "District administrators say that homework will still be a part of schooling; teachers are allowed to assign as much of it as they want. But with homework counting for no more than 10% of their grades, students can easily skip half their homework and see very little difference on their report cards. Some students might do well on state tests without completing their homework, but what about the students who performed well on the tests and did their homework? It is quite possible that the homework helped. Yet rather than empowering teachers to find what works best for their students, the policy imposes a flat, across-the-board rule.",
+    "At the same time, the policy addresses none of the truly thorny questions about homework. If the district finds homework to be unimportant to its students' academic achievement, it should move to reduce or eliminate the assignments, not make them count for almost nothing. Conversely, if homework matters, it should account for a significant portion of the grade. Meanwhile, this policy does nothing to ensure that the homework students receive is meaningful or appropriate to their age and the subject, or that teachers are not assigning more than they are willing to review and correct.",
+    "The homework rules should be put on hold while the school board, which is responsible for setting educational policy, looks into the matter and conducts public hearings. It is not too late for L.A. Unified to do homework right."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "It is implied in Paragraph 1 that nowadays homework ____.",
+     "o": [
+      "is receiving more criticism",
+      "is gaining more preferences",
+      "is no longer an educational ritual",
+      "is not required for advanced courses"
+     ],
+     "ans": "A",
+     "ev": "but in recent years it has been particularly scorned.",
+     "why": "particularly scorned = 尤其被鄙视→批评更多。",
+     "trap": "B 反义；C 反：仍是 educational ritual；D 偷换：高级课程是例外可超 10%，不是不要求作业。"
+    },
+    {
+     "n": 22,
+     "stem": "L.A. Unified has made the rule about homework mainly because poor students ____.",
+     "o": [
+      "tend to have moderate expectations for their education",
+      "have asked for a different educational standard",
+      "may have problems finishing their homework",
+      "have voiced their complaints about homework"
+     ],
+     "ans": "C",
+     "ev": "This rule is meant to address the difficulty that students from impoverished or chaotic homes might have in completing their homework.",
+     "why": "原句直接对应：贫困/混乱家庭学生完成作业有困难。",
+     "trap": "A/B/D 均无依据；B 更是作者批评的“隐含后果”而非学生诉求。"
+    },
+    {
+     "n": 23,
+     "stem": "According to Paragraph 3, one problem with the policy is that it may ____.",
+     "o": [
+      "result in students' indifference to their report cards",
+      "undermine the authority of state tests",
+      "restrict teachers' power in education",
+      "discourage students from doing homework"
+     ],
+     "ans": "D",
+     "ev": "students can easily skip half their homework and see very little difference on their report cards.",
+     "why": "作业只占 10%→跳过一半也几乎不影响成绩→变相鼓励学生不做作业。",
+     "trap": "A 偷换：是对作业不在乎，不是对成绩单不在乎；B 州考权威未涉及；C 反：教师仍可随意布置作业。"
+    },
+    {
+     "n": 24,
+     "stem": "As mentioned in Paragraph 4, a key question unanswered about homework is whether ____.",
+     "o": [
+      "it should be eliminated",
+      "it counts much in schooling",
+      "it places extra burdens on teachers",
+      "it is important for grades"
+     ],
+     "ans": "B",
+     "ev": "If the district finds homework to be unimportant to its students' academic achievement, it should move to reduce or eliminate the assignments ... Conversely, if homework matters, it should account for a significant portion of the grade.",
+     "why": "政策没回答“作业到底重不重要”：重要就该占大比重，不重要就该取消，而不是只占 10%。",
+     "trap": "A 只覆盖假设的一半；C 教师负担是另一未解决问题但非“key question”的二分核心；D 偷换：问的是学业作用而非分数占比本身。"
+    },
+    {
+     "n": 25,
+     "stem": "A suitable title for this text could be ____.",
+     "o": [
+      "A Faulty Approach to Homework",
+      "A Welcomed Policy for Poor Students",
+      "Thorny Questions about Homework",
+      "Wrong Interpretations of an Educational Policy"
+     ],
+     "ans": "A",
+     "ev": "Unfortunately, L.A. Unified has produced an inflexible policy ... The homework rules should be put on hold",
+     "why": "全文批该政策僵化、矛盾、回避真问题→“错误的作业处理 approach”。",
+     "trap": "B 与作者批评立场反；C 只覆盖第四段；D 文章批政策本身而非“解读”。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "Pretty in pink: adult women do not remember being so obsessed with the colour, yet it is pervasive in our young girls' lives. It is not that pink is intrinsically bad, but it is such a tiny slice of the rainbow and, though it may celebrate girlhood in one way, it also repeatedly and firmly fuses girls' identity to appearance. Then it presents that connection, even among two-year-olds, between girls as not only innocent but as evidence of innocence. Looking around, I despaired at the singular lack of imagination about girls' lives and interests.",
+    "Girls' attraction to pink may seem unavoidable, somehow encoded in their DNA, but according to Jo Paoletti, an associate professor of American Studies, it is not. Children were not colour-coded at all until the early 20th century: in the era before domestic washing machines all babies wore white as a practical matter, since the only way of getting clothes clean was to boil them. What's more, both boys and girls wore what were thought of as gender-neutral dresses. When nursery colours were introduced, pink was actually considered the more masculine colour, a pastel version of red, which was associated with strength. Blue, with its intimations of the Virgin Mary, constancy and faithfulness, symbolised femininity. It was not until the mid-1980s, when amplifying age and sex differences became a dominant children's marketing strategy, that pink fully came into its own, when it began to seem inherently attractive to girls, part of what defined them as female, at least for the first few critical years.",
+    "I had not realised how profoundly marketing trends dictated our perception of what is natural to kids, including our core beliefs about their psychological development. Take the toddler. I assumed that phase was something experts developed after years of research into children's behaviour: wrong. Turns out, according to Daniel Cook, a historian of childhood consumerism, it was popularised as a marketing trick by clothing manufacturers in the 1930s.",
+    "Trade publications counselled department stores that, in order to increase sales, they should create a \"third stepping stone\" between infant wear and older kids' clothes. It was only after \"toddler\" became a common shoppers' term that it evolved into a broadly accepted developmental stage. Splitting kids, or adults, into ever-tinier categories has proved a sure-fire way to boost profits. And one of the easiest ways to segment a market is to magnify gender differences – or invent them where they did not previously exist."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "By saying \"it is…the rainbow\" (Line 3, Para. 1), the author means pink ____.",
+     "o": [
+      "cannot explain girls' lack of imagination",
+      "should not be associated with girls' innocence",
+      "should not be the sole representation of girlhood",
+      "cannot influence girls' lives and interests"
+     ],
+     "ans": "C",
+     "ev": "it is such a tiny slice of the rainbow and, though it may celebrate girlhood in one way, it also repeatedly and firmly fuses girls' identity to appearance.",
+     "why": "粉色只是彩虹极小一片→不该成为女孩身份的唯一代表。",
+     "trap": "A 因果倒置：是粉色垄断导致想象匮乏；B  innocence 联系是作者描述的现象非该句含义；D 反：粉色影响巨大。"
+    },
+    {
+     "n": 27,
+     "stem": "According to Paragraph 2, which of the following is true of colours?",
+     "o": [
+      "Colours are encoded in girls' DNA.",
+      "Blue used to be regarded as the colour for girls.",
+      "White is preferred by babies.",
+      "Pink used to be a neutral colour in symbolising genders."
+     ],
+     "ans": "B",
+     "ev": "Blue, with its intimations of the Virgin Mary, constancy and faithfulness, symbolised femininity.",
+     "why": "蓝色曾象征女性→曾是女孩的颜色。",
+     "trap": "A 反：Paoletti 明确否定 DNA 说；C 偷换：穿白是洗衣条件所迫非偏好；D 反：粉色曾被视为更男性化。"
+    },
+    {
+     "n": 28,
+     "stem": "The author suggests that our perception of children's psychological development was much influenced by ____.",
+     "o": [
+      "the observation of children's nature",
+      "the marketing of products for children",
+      "researches into children's behaviour",
+      "studies of childhood consumption"
+     ],
+     "ans": "B",
+     "ev": "I had not realised how profoundly marketing trends dictated our perception of what is natural to kids, including our core beliefs about their psychological development.",
+     "why": "marketing trends dictated our perception→儿童产品营销左右了我们的认知。",
+     "trap": "A/C 正是作者以为的来源却被 wrong 否定；D 是研究者的学科不是影响源。"
+    },
+    {
+     "n": 29,
+     "stem": "We may learn from Paragraph 4 that department stores were advised to _____.",
+     "o": [
+      "classify consumers into smaller groups",
+      "attach equal importance to different genders",
+      "focus on infant wear and older kids' clothes",
+      "create some common shoppers' terms"
+     ],
+     "ans": "A",
+     "ev": "Splitting kids, or adults, into ever-tinier categories has proved a sure-fire way to boost profits.",
+     "why": "建议造“第三跳板”细分幼儿市场→把消费者切成更小群体。",
+     "trap": "B 反：放大而非平等对待性别差异；C 反：要在两者之间加新类别；D 偷换：toddler 成为购物术语是结果不是建议内容。"
+    },
+    {
+     "n": 30,
+     "stem": "It can be concluded that girls' attraction to pink seems to be ___.",
+     "o": [
+      "fully understood by clothing manufacturers",
+      "clearly explained by their inborn tendency",
+      "mainly imposed by profit-driven businessmen",
+      "well interpreted by psychological experts"
+     ],
+     "ans": "C",
+     "ev": "It was not until the mid-1980s, when amplifying age and sex differences became a dominant children's marketing strategy, that pink fully came into its own ... one of the easiest ways to segment a market is to magnify gender differences – or invent them where they did not previously exist.",
+     "why": "粉色迷恋是营销战略放大/发明性别差异的产物→逐利商人强加。",
+     "trap": "B 反 DNA 说；A/D “完全理解/很好解释”无依据，作者强调的是被建构。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "In 2010, a federal judge shook America's biotech industry to its core. Companies had won patents for isolated DNA for decades – by 2005 some 20% of human genes were patented. But in March 2010 a judge ruled that genes were unpatentable. Executives were violently agitated. The Biotechnology Industry Organisation (BIO), a trade group, assured members that this was just a \"preliminary step\" in a longer battle.",
+    "On July 29th they were relieved, at least temporarily. A federal appeals court overturned the prior decision, ruling that Myriad Genetics could indeed hold patents to two genes that help forecast a woman's risk of breast cancer. The chief executive of Myriad, a company in Utah, said the ruling was a blessing to firms and patients alike.",
+    "But as companies continue their attempts at personalised medicine, the courts will remain rather busy. The Myriad case itself is probably not over. Critics make three main arguments against gene patents: a gene is a product of nature, so it may not be patented; gene patents suppress innovation rather than reward it; and patents' monopolies restrict access to genetic tests such as Myriad's. A growing number seem to agree. Last year a federal task-force urged reform for patents related to genetic tests. In October the Department of Justice filed a brief in the Myriad case, arguing that an isolated DNA molecule \"is no less a product of nature…than are cotton fibres that have been separated from cotton seeds.\"",
+    "Despite the appeals court's decision, big questions remain unanswered. For example, it is unclear whether the sequencing of a whole genome violates the patents of individual genes within it. The case may yet reach the Supreme Court.",
+    "As the industry advances, however, other suits may have an even greater impact. Companies are unlikely to file many more patents for human DNA molecules – most are already patented or in the public domain. Firms are now studying how genes interact, looking for correlations that might be used to determine the causes of disease or predict a drug's efficacy. Companies are eager to win patents for \"connecting the dots,\" explains Hans Sauer, a lawyer for the BIO.",
+    "Their success may be determined by a suit related to this issue, brought by the Mayo Clinic, which the Supreme Court will hear in its next term. The BIO recently held a convention which included sessions to coach lawyers on the shifting landscape for patents. Each meeting was packed."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "It can be learned from Paragraph 1 that the biotech companies would like ____.",
+     "o": [
+      "genes to be patentable",
+      "the BIO to issue a warning",
+      "their executives to be active",
+      "judges to rule out gene patenting"
+     ],
+     "ans": "A",
+     "ev": "Companies had won patents for isolated DNA for decades ... But in March 2010 a judge ruled that genes were unpatentable. Executives were violently agitated.",
+     "why": "公司持有基因专利数十年，裁定不可专利时高管激烈不安→希望基因可专利。",
+     "trap": "B BIO 是安抚不是警告；C 无依据；D 反：rule out 正是公司反对的裁定。"
+    },
+    {
+     "n": 32,
+     "stem": "Those who are against gene patents believe that ____.",
+     "o": [
+      "genetic tests are not reliable",
+      "only man-made products are patentable",
+      "patents on genes depend much on innovation",
+      "courts should restrict access to genetic tests"
+     ],
+     "ans": "B",
+     "ev": "a gene is a product of nature, so it may not be patented",
+     "why": "自然产物不可专利→反推：只有人造产物才可专利。",
+     "trap": "A 可靠性未提；C 反：批评者说专利抑制创新；D 反：批评者反对垄断限制检测可及性。"
+    },
+    {
+     "n": 33,
+     "stem": "According to Hans Sauer, companies are eager to win patents for ____.",
+     "o": [
+      "discovering gene interactions",
+      "establishing disease correlations",
+      "drawing pictures of genes",
+      "identifying human DNA"
+     ],
+     "ans": "A",
+     "ev": "Firms are now studying how genes interact, looking for correlations ... Companies are eager to win patents for \"connecting the dots,\" explains Hans Sauer",
+     "why": "connecting the dots 指把基因相互作用的关系连起来→为发现基因交互申请专利。",
+     "trap": "B 疾病相关是交互研究的用途之一，非 connecting the dots 本体；C 字面曲解；D 人类 DNA 大多已专利或公有，不再新申请。"
+    },
+    {
+     "n": 34,
+     "stem": "By saying \"Each meeting was packed\" (Line 4, Para. 6), the author means that ____.",
+     "o": [
+      "the supreme court was authoritative",
+      "the BIO was a powerful organisation",
+      "gene patenting was a great concern",
+      "lawyers were keen to attend conventions"
+     ],
+     "ans": "C",
+     "ev": "The BIO recently held a convention which included sessions to coach lawyers on the shifting landscape for patents. Each meeting was packed.",
+     "why": "场场爆满说明律师急于了解专利格局变化→基因专利备受关注。",
+     "trap": "A/B 权威/强大不是爆满的直接含义；D 停在字面“律师爱开会”，未点出关注对象。"
+    },
+    {
+     "n": 35,
+     "stem": "Generally speaking, the author's attitude toward gene patenting is ____.",
+     "o": [
+      "critical",
+      "supportive",
+      "scornful",
+      "objective"
+     ],
+     "ans": "D",
+     "ev": "Critics make three main arguments against gene patents ... The chief executive of Myriad ... said the ruling was a blessing to firms and patients alike.",
+     "why": "作者并列呈现企业方与批评方论据、只陈述案件进展不表态→客观。",
+     "trap": "A/C 只看到批评方；B 只看到企业方；作者未站队。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "The great recession may be over, but this era of high joblessness is probably beginning. Before it ends, it will likely change the life course and character of a generation of young adults. And ultimately, it is likely to reshape our politics, our culture, and the character of our society for years.",
+    "No one tries harder than the jobless to find silver linings in this national economic disaster. Many said that unemployment, while extremely painful, had improved them in some ways: they had become less materialistic and more financially prudent; they were more aware of the struggles of others. In limited respects, perhaps the recession will leave society better off. At the very least, it has awoken us from our national fever dream of easy riches and bigger houses, and put a necessary end to an era of reckless personal spending.",
+    "But for the most part, these benefits seem thin, uncertain, and far off. In The Moral Consequences of Economic Growth, the economic historian Benjamin Friedman argues that both inside and outside the U.S., lengthy periods of economic stagnation or decline have almost always left society more mean-spirited and less inclusive, and have usually stopped or reversed the advance of rights and freedoms. Anti-immigrant sentiment typically increases, as does conflict between races and classes.",
+    "Income inequality usually falls during a recession, but it has not shrunk in this one. Indeed, this period of economic weakness may reinforce class divides, and decrease opportunities to cross them – especially for young people. The research of Till Von Wachter, the economist at Columbia University, suggests that not all people graduating into a recession see their life chances dimmed: those with degrees from elite universities catch up fairly quickly to where they otherwise would have been if they had graduated in better times; it is the masses beneath them that are left behind.",
+    "In the Internet age, it is particularly easy to see the resentment that has always been hidden within American society. More difficult, in the moment, is discerning precisely how these lean times are affecting society's character. In many respects, the U.S. was more socially tolerant entering this recession than at any time in its history, and a variety of national polls on social conflict since then have shown mixed results. We will have to wait and see exactly how these hard times will reshape our social fabric. But they certainly will reshape it, and all the more so the longer they extend."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "By saying \"to find silver linings\" (Line 1, Para. 2) the author suggests that the jobless try to ____.",
+     "o": [
+      "seek subsidies from the government",
+      "make profits from the troubled economy",
+      "explore reasons for the unemployment",
+      "look on the bright side of the recession"
+     ],
+     "ans": "D",
+     "ev": "Many said that unemployment, while extremely painful, had improved them in some ways: they had become less materialistic and more financially prudent",
+     "why": "silver lining = 困境中的一线光明；失业者列举自身改善→看积极面。",
+     "trap": "A 补贴、B 赚钱、C 探因，均与“找好处”无关。"
+    },
+    {
+     "n": 37,
+     "stem": "According to Paragraph 2, the recession has made people ____.",
+     "o": [
+      "struggle against each other",
+      "realize the national dream",
+      "challenge their prudence",
+      "reconsider their lifestyle"
+     ],
+     "ans": "D",
+     "ev": "it has awoken us from our national fever dream of easy riches and bigger houses, and put a necessary end to an era of reckless personal spending.",
+     "why": "从暴富大梦惊醒、终结挥霍→重新审视生活方式。",
+     "trap": "A 是第三段 Friedman 的担忧；B 反：是梦醒不是实现；C 反：prudence 是增强不是被挑战。"
+    },
+    {
+     "n": 38,
+     "stem": "Benjamin Friedman believes that economic recessions may ____.",
+     "o": [
+      "impose a heavier burden on immigrants",
+      "bring out more evils of human nature",
+      "promote the advance of rights and freedoms",
+      "ease conflicts between races and classes"
+     ],
+     "ans": "B",
+     "ev": "lengthy periods of economic stagnation or decline have almost always left society more mean-spirited and less inclusive ... Anti-immigrant sentiment typically increases, as does conflict between races and classes.",
+     "why": "更刻薄、更不包容、排外与冲突增加→激发人性中更多恶。",
+     "trap": "A 偷换：排外情绪上升≠移民负担加重的直接论断；C/D 与原文 stopped or reversed / increases 相反。"
+    },
+    {
+     "n": 39,
+     "stem": "The research of Till Von Wachter suggests that in the recession graduates from elite universities tend to ____.",
+     "o": [
+      "lag behind the others due to decreased opportunities",
+      "catch up quickly with experienced employees",
+      "see their life chances as dimmed as the others'",
+      "recover more quickly than the others"
+     ],
+     "ans": "D",
+     "ev": "those with degrees from elite universities catch up fairly quickly to where they otherwise would have been if they had graduated in better times; it is the masses beneath them that are left behind.",
+     "why": "名校生较快追平正常轨迹，普通人被落下→恢复比其他人快。",
+     "trap": "A/C 反：被落下的是 masses；B 偷换：追平的是“自己本该到的位置”，不是有经验员工。"
+    },
+    {
+     "n": 40,
+     "stem": "The author thinks that the influence of hard times on society is ____.",
+     "o": [
+      "trivial",
+      "positive",
+      "certain",
+      "destructive"
+     ],
+     "ans": "C",
+     "ev": "But they certainly will reshape it, and all the more so the longer they extend.",
+     "why": "certainly will reshape→影响是确定的（方向尚待观察）。",
+     "trap": "A 反；B 只看到第二段有限好处；D destructive 过强：作者说结果 mixed、需 wait and see，只肯定“会重塑”。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "emphasized the virtue of classical heroes."
+    ],
+    [
+     "B",
+     "highlighted the public glory of the leading artists."
+    ],
+    [
+     "C",
+     "focused on epochal figures whose lives were hard to imitate."
+    ],
+    [
+     "D",
+     "opened up new realms of understanding the great men in history."
+    ],
+    [
+     "E",
+     "held that history should be the story of the masses and their record of struggle."
+    ],
+    [
+     "F",
+     "dismissed virtue as unnecessary for successful leaders."
+    ],
+    [
+     "G",
+     "depicted the worthy lives of engineers, industrialists and explorers."
+    ]
+   ],
+   "paras": [
+    "\"Universal history, the history of what man has accomplished in this world, is at bottom the History of the Great Men who have worked here,\" wrote the Victorian sage Thomas Carlyle. Well, not any more it is not.",
+    "Suddenly, Britain looks to have fallen out with its favorite historical form. This could be no more than a passing literary craze, but it also points to a broader truth about how we now approach the past: less concerned with learning from our forefathers and more interested in feeling their pain. Today, we want empathy, not inspiration.",
+    "From the earliest days of the Renaissance, the writing of history meant recounting the exemplary lives of great men. In 1337, Petrarch began work on his rambling writing De Viris Illustribus – On Famous Men, highlighting the virtus (or virtue) of classical heroes. Petrarch celebrated their greatness in conquering fortune and rising to the top. This was the biographical tradition which Niccolò Machiavelli turned on its head. In The Prince, he championed cunning, ruthlessness, and boldness, rather than virtue, mercy and justice, as the skills of successful leaders.",
+    "Over time, the attributes of greatness shifted. The Romantics commemorated the leading painters and authors of their day, stressing the uniqueness of the artist's personal experience rather than public glory. By contrast, the Victorian author Samuel Smiles wrote Self-Help as a catalogue of the worthy lives of engineers, industrialists and explorers. \"The valuable examples which they furnish of the power of self-help, of patient purpose, resolute working, and steadfast integrity, issuing in the formation of truly noble and manly character, exhibit,\" wrote Smiles, \"what it is in the power of each to accomplish for himself.\" His biographies of James Watt, Richard Arkwright and Josiah Wedgwood were held up as beacons to guide the working man through his difficult life.",
+    "This was all a bit bourgeois for Thomas Carlyle, who focused his biographies on the truly heroic lives of Martin Luther, Oliver Cromwell and Napoleon Bonaparte. These epochal figures represented lives hard to imitate, but to be acknowledged as possessing higher authority than mere mortals.",
+    "Not everyone was convinced by such bombast. \"The history of all hitherto existing society is the history of class struggles,\" wrote Marx and Engels in The Communist Manifesto. For them, history did nothing, it possessed no immense wealth nor waged battles: \"It is man, real, living man who does all that.\" And history should be the story of the masses and their record of struggle. As such, it needed to appreciate the economic realities, the social contexts and power relations in which each epoch stood. For: \"Men make their own history, but they do not make it just as they please; they do not make it under circumstances chosen by themselves, but under circumstances directly found, given and transmitted from the past.\"",
+    "This was the tradition which revolutionised our appreciation of the past. In place of Thomas Carlyle, Britain nurtured Christopher Hill, EP Thompson and Eric Hobsbawm. History from below stood alongside biographies of great men. Whole new realms of understanding – from gender to race to cultural studies – were opened up as scholars unpicked the multiplicity of lost societies. And it transformed public history too: downstairs became just as fascinating as upstairs."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Petrarch",
+     "o": [],
+     "para": [],
+     "ans": "A",
+     "ev": "Petrarch began work on his rambling writing De Viris Illustribus – On Famous Men, highlighting the virtus (or virtue) of classical heroes.",
+     "why": "原句直接对应 A：强调古典英雄的美德。",
+     "trap": "B 是浪漫派画家作家且原文说 rather than public glory；G 是 Smiles。"
+    },
+    {
+     "n": 42,
+     "stem": "Niccolò Machiavelli",
+     "o": [],
+     "para": [],
+     "ans": "F",
+     "ev": "In The Prince, he championed cunning, ruthlessness, and boldness, rather than virtue, mercy and justice, as the skills of successful leaders.",
+     "why": "推崇狡黠冷酷而非美德→把美德排除在成功领袖技能之外，F。",
+     "trap": "A 恰是被他颠倒的传统；C 是 Carlyle。"
+    },
+    {
+     "n": 43,
+     "stem": "Samuel Smiles",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "Samuel Smiles wrote Self-Help as a catalogue of the worthy lives of engineers, industrialists and explorers.",
+     "why": "原句直接对应 G。",
+     "trap": "B 的 public glory 是被浪漫派否定的；C 的难以效仿是 Carlyle 的对象。"
+    },
+    {
+     "n": 44,
+     "stem": "Thomas Carlyle",
+     "o": [],
+     "para": [],
+     "ans": "C",
+     "ev": "These epochal figures represented lives hard to imitate, but to be acknowledged as possessing higher authority than mere mortals.",
+     "why": "Carlyle 聚焦划时代英雄、其人生难以效仿→C。",
+     "trap": "D 的 new realms 是末段自下而上史学（Hill/Thompson/Hobsbawm），不是 Carlyle。"
+    },
+    {
+     "n": 45,
+     "stem": "Marx and Engels",
+     "o": [],
+     "para": [],
+     "ans": "E",
+     "ev": "And history should be the story of the masses and their record of struggle.",
+     "why": "原句直接对应 E。",
+     "trap": "D 偷换：开辟新领域的是受马恩传统影响的后来学者，且对象是 lost societies 而非 great men。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "When people in developing countries worry about migration, they are usually concerned at the prospect of their best and brightest departure to Silicon Valley or to hospitals and universities in the developed world. These are the kind of workers that countries like Britain, Canada and Australia try to attract by using immigration rules that privilege college graduates.",
+    "Lots of studies have found that well-educated people from developing countries are particularly likely to emigrate. A big survey of Indian households in 2004 found that nearly 40% of emigrants had more than a high-school education, compared with around 3.3% of all Indians over the age 25. This \"brain drain\" has long bothered policymakers in poor countries. They fear that it hurts their economies, depriving them of much-needed skilled workers who could have taught at their universities, worked in their hospitals and come up with clever new products for their factories to make."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>发展中国家的人们谈论移民时，通常担心的是本国最优秀、最聪明的人才流向硅谷，或流向发达世界的医院和大学。英国、加拿大、澳大利亚等国正是利用优待大学毕业生的移民规则，试图吸引这类劳动者。</p><p>许多研究发现，发展中国家受过良好教育的人尤其容易移居国外。2004 年一项针对印度家庭的大规模调查发现，近 40% 的移民受过高中以上教育，而 25 岁以上印度人中这一比例仅约 3.3%。这种“人才流失”长期困扰着穷国的决策者。他们担心这会损害本国经济，使国家失去亟需的技术人才——这些人本可以在本国大学任教、在本国医院工作、为本国工厂设计出巧妙的新产品。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose you have found something wrong with the electronic dictionary that you bought from an online store the other day. Write an email to the customer service center to</p><p class=\"ind2\">1) make a complaint, and</p><p class=\"ind2\">2) demand a prompt solution.</p><p class=\"ind\">You should write about 100 words on ANSWER SHEET 2.</p><p class=\"ind\">Do not sign your own name at the end of the letter. Use “Zhang Wei” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Sir or Madam,</p><p>I am writing to complain about the electronic dictionary I bought from your online store last week. Much to my disappointment, it has several defects: the screen flickers constantly, the battery drains within two hours, and some keys fail to respond.</p><p>As a regular customer, I trust you will take this matter seriously. I would appreciate it if you could either replace it with a new one or give me a full refund within seven days. Please reply promptly and tell me how to return the defective item.</p><p>Yours sincerely,<br>Zhang Wei</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the following table. In your writing, you should</p><p class=\"ind2\">1) describe the table, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write at least 150 words.</p><p class=\"ind\">Write your essay on ANSWER SHEET 2. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">某公司员工工作满意度调查</div><table class=\"ctable\"><tr><th>年龄组</th><th>满意</th><th>不清楚</th><th>不满意</th></tr><tr><td>≤40岁</td><td>16.7%</td><td>50.0%</td><td>33.3%</td></tr><tr><td>41-50岁</td><td>0.0%</td><td>36.0%</td><td>64.0%</td></tr><tr><td>&gt;50岁</td><td>40.0%</td><td>50.0%</td><td>10.0%</td></tr></table></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The table above presents a survey of job satisfaction among employees of a certain company, divided into three age groups. As is clearly shown, employees over 50 report the highest satisfaction at 40%, with only 10% dissatisfied. Those under 40 show moderate satisfaction at 16.7%, while the 41-50 group is the least happy: nobody claims satisfaction and 64% express dissatisfaction.</p><p>Several factors may account for this pattern. Employees over 50 are usually settled in stable positions with lighter pressure and clearer expectations, so they feel content. The middle-aged group, by contrast, bears the heaviest burden of mortgage, children's education and career bottleneck, which explains their frustration. Younger employees are still exploring, so half of them remain unsure.</p><p>In my view, the company should pay special attention to the middle-aged staff, offering clearer promotion paths and psychological support. Only when employees of every age feel valued can the enterprise maintain lasting vitality.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2012_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2012 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2012_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

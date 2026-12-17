@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2025_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2025 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2025 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">
+{
+  "sections": [
+    {
+      "id": "c",
+      "label": "完形",
+      "title": "Section I  Use of English",
+      "paras": [
+        "There are many understandable reasons why you might find it difficult to ask for help when you need it. Psychologists have been interested in this ___1___ for decades, not least because people’s widespread ___2___ to ask for help has led to some high-profile failures.",
+        "Asking for help takes ___3___. It involves communicating a need on your part — there’s something you can’t do. ___4___, you’re broadcasting your own weakness, which can be ___5___. You might have ___6___ about losing control of whatever it is you are asking for help with. ___7___ someone starts to help, perhaps they will take over, or get a credit for your early efforts. Yet another ___8___ that you might be worried about is being a nuisance or ___9___ the person you go to for help.",
+        "If you struggle with low self-esteem, you might find it especially difficult to ___10___ for help because you have the added worry of the other person ___11___ your request. You might see such refusals as implying something ___12___ about the status of your relationship with them. To ___13___ these difficulties, try to remind yourself that everyone needs help sometimes. Nobody knows everything and can do everything all by themselves. And while you might ___14___ coming across as incompetent, there’s actually research that shows that advice-seekers are ___15___ as more competent, not less.",
+        "Perhaps most encouraging of all is a paper from 2022 by researchers at Stanford University, in California, that involved a mix of contrived help-seeking interactions and asking people to ___16___ times they’d sought help in the past. The findings showed that help-seekers generally underestimate how ___17___ other people will be to help and how good it will make the help-giver feel (for most people, having the chance to help someone is highly ___18___).",
+        "So bear all this in mind the next time you need to ask for help. ___19___, take care over who you ask and when you ask them. And if someone can’t help right now, avoid taking it personally. They might just be too ___20___, or they might not feel confident about their ability to help."
+      ],
+      "qs": [
+        {
+          "n": 1,
+          "stem": "",
+          "o": [
+            "illusion",
+            "discussion",
+            "tradition",
+            "question"
+          ],
+          "ans": "D",
+          "ev": "Psychologists have been interested in this ___1___ for decades",
+          "why": "this 回指上一句“为什么你会在需要帮助时难以开口”，那是心理学研究了几十年的“问题”。",
+          "trap": "illusion（幻觉）、tradition（传统）与“研究数十年”搭配不成立。"
+        },
+        {
+          "n": 2,
+          "stem": "",
+          "o": [
+            "reluctance",
+            "ambition",
+            "tendency",
+            "enthusiasm"
+          ],
+          "ans": "A",
+          "ev": "people’s widespread ___2___ to ask for help has led to some high-profile failures",
+          "why": "与前句 find it difficult to ask for help 同义复现：不情愿求助。reluctance = 不情愿。",
+          "trap": "tendency（倾向）是中性词，体现不出“导致失败”的负面；enthusiasm 完全相反。"
+        },
+        {
+          "n": 3,
+          "stem": "",
+          "o": [
+            "attention",
+            "talent",
+            "courage",
+            "patience"
+          ],
+          "ans": "C",
+          "ev": "you’re broadcasting your own weakness, which can be uncomfortable",
+          "why": "后文说求助等于公开自己的弱点、可能显得无能，所以求助需要勇气。",
+          "trap": "patience（耐心）是求助之后的事，不是求助本身需要的。"
+        },
+        {
+          "n": 4,
+          "stem": "",
+          "o": [
+            "At any time",
+            "In other words",
+            "By all means",
+            "On the contrary"
+          ],
+          "ans": "B",
+          "ev": "It involves communicating a need … ___4___, you’re broadcasting your own weakness",
+          "why": "前后两句是同一件事的两种说法（说明自己有做不到的事 → 暴露弱点），用“换句话说”衔接。",
+          "trap": "On the contrary 表转折，但这里没有转折。"
+        },
+        {
+          "n": 5,
+          "stem": "",
+          "o": [
+            "unrealistic",
+            "deceptive",
+            "tiresome",
+            "uncomfortable"
+          ],
+          "ans": "D",
+          "ev": "broadcasting your own weakness, which can be ___5___",
+          "why": "暴露弱点带来的是心理上的不适，uncomfortable 最贴。",
+          "trap": "deceptive（欺骗性的）与“暴露真实弱点”矛盾。"
+        },
+        {
+          "n": 6,
+          "stem": "",
+          "o": [
+            "doubts",
+            "concerns",
+            "suggestions",
+            "secrets"
+          ],
+          "ans": "B",
+          "ev": "You might have ___6___ about losing control of whatever it is you are asking for help with.",
+          "why": "下文整段都在列“你担心的事”，concerns（顾虑）与 worried about 同义复现。",
+          "trap": "doubts 偏“怀疑真假”，这里担心的是“失控”这个后果，不是真假。"
+        },
+        {
+          "n": 7,
+          "stem": "",
+          "o": [
+            "Once",
+            "Unless",
+            "Although",
+            "Before"
+          ],
+          "ans": "A",
+          "ev": "___7___ someone starts to help, perhaps they will take over",
+          "why": "“一旦有人开始帮忙，也许他就会接管”——表条件/时间起点，once 最贴。",
+          "trap": "Before 会变成“在帮忙之前他们会接管”，逻辑不通。"
+        },
+        {
+          "n": 8,
+          "stem": "",
+          "o": [
+            "theory",
+            "choice",
+            "factor",
+            "context"
+          ],
+          "ans": "C",
+          "ev": "Yet another ___8___ that you might be worried about is being a nuisance",
+          "why": "another 承接前面已经列的两三个顾虑，这里是“又一个因素”。",
+          "trap": "choice、context 都无法与“担心”并列成一条原因。"
+        },
+        {
+          "n": 9,
+          "stem": "",
+          "o": [
+            "overpraising",
+            "outperforming",
+            "reassessing",
+            "inconveniencing"
+          ],
+          "ans": "D",
+          "ev": "being a nuisance or ___9___ the person you go to for help",
+          "why": "or 连接近义词：给人添麻烦 / 让人不方便。inconveniencing 正是“使人为难、给人添麻烦”。",
+          "trap": "overpraising（过度赞扬）、outperforming（胜过）语义南辕北辙。"
+        },
+        {
+          "n": 10,
+          "stem": "",
+          "o": [
+            "reach out",
+            "settle down",
+            "turn over",
+            "look back"
+          ],
+          "ans": "A",
+          "ev": "difficult to ___10___ for help",
+          "why": "reach out for help 是固定搭配：主动寻求帮助。",
+          "trap": "look back for help 结构上通，但不表“求助”。"
+        },
+        {
+          "n": 11,
+          "stem": "",
+          "o": [
+            "declining",
+            "considering",
+            "criticizing",
+            "evaluating"
+          ],
+          "ans": "A",
+          "ev": "the added worry of the other person ___11___ your request … such refusals",
+          "why": "下一句的 refusals（拒绝）直接复现，所以是“对方拒绝你的请求”。",
+          "trap": "considering（考虑）方向中性，与 refusals 对不上。"
+        },
+        {
+          "n": 12,
+          "stem": "",
+          "o": [
+            "unnecessary",
+            "negative",
+            "strange",
+            "impractical"
+          ],
+          "ans": "B",
+          "ev": "You might see such refusals as implying something ___12___ about the status of your relationship",
+          "why": "被拒绝会被解读为“关系出了负面问题”，与后文低自尊的心理一致。",
+          "trap": "strange（奇怪）不说明方向，不能承接“自我否定”的语气。"
+        },
+        {
+          "n": 13,
+          "stem": "",
+          "o": [
+            "explain",
+            "identify",
+            "predict",
+            "overcome"
+          ],
+          "ans": "D",
+          "ev": "To ___13___ these difficulties, try to remind yourself that everyone needs help sometimes.",
+          "why": "宾语是 difficulties，搭配“克服困难”。",
+          "trap": "identify（识别）只到“看见”，后文给的是“解决办法”，所以要 overcome。"
+        },
+        {
+          "n": 14,
+          "stem": "",
+          "o": [
+            "deny",
+            "forget",
+            "miss",
+            "fear"
+          ],
+          "ans": "D",
+          "ev": "while you might ___14___ coming across as incompetent",
+          "why": "与全文“担心显得无能”的心理主线一致，fear 最贴。",
+          "trap": "deny（否认）语法上要接 having done，且语义不符。"
+        },
+        {
+          "n": 15,
+          "stem": "",
+          "o": [
+            "disguised",
+            "perceived",
+            "followed",
+            "introduced"
+          ],
+          "ans": "B",
+          "ev": "advice-seekers are ___15___ as more competent, not less",
+          "why": "be perceived as = 被认为，固定搭配；且与“别人怎么看”这一整套论述吻合。",
+          "trap": "其余三项都不能与 as 搭配表达“被认为”。"
+        },
+        {
+          "n": 16,
+          "stem": "",
+          "o": [
+            "recall",
+            "classify",
+            "analyse",
+            "compare"
+          ],
+          "ans": "A",
+          "ev": "asking people to ___16___ times they’d sought help in the past",
+          "why": "让受试者回忆过去求助的次数，是实验方法里的常规动作。",
+          "trap": "classify/analyse 都需要现成数据，而这里是“回想”。"
+        },
+        {
+          "n": 17,
+          "stem": "",
+          "o": [
+            "brave",
+            "disapproving",
+            "willing",
+            "hesitant"
+          ],
+          "ans": "C",
+          "ev": "help-seekers generally underestimate how ___17___ other people will be to help",
+          "why": "全文结论是“别人比你想象的更愿意帮”，所以是低估了对方的 willing。",
+          "trap": "hesitant 与结论相反——若选它，等于说“低估了别人多不愿意帮”，逻辑不通。"
+        },
+        {
+          "n": 18,
+          "stem": "",
+          "o": [
+            "relaxing",
+            "surprising",
+            "rewarding",
+            "demanding"
+          ],
+          "ans": "C",
+          "ev": "how good it will make the help-giver feel (for most people, having the chance to help someone is highly ___18___)",
+          "why": "括号里说“让人感觉很好”，即帮助别人本身很有回报感。",
+          "trap": "demanding（费力的）与 good feel 矛盾。"
+        },
+        {
+          "n": 19,
+          "stem": "",
+          "o": [
+            "Thus",
+            "Also",
+            "Finally",
+            "Instead"
+          ],
+          "ans": "B",
+          "ev": "So bear all this in mind … ___19___, take care over who you ask and when you ask them.",
+          "why": "在总结之后追加一条并列的实际建议，用 Also 最自然。",
+          "trap": "Thus 表因果（此处不是因果）；Finally 会被下一句 And if someone can’t help… 打破“最后一条”的语义。"
+        },
+        {
+          "n": 20,
+          "stem": "",
+          "o": [
+            "polite",
+            "proud",
+            "busy",
+            "lazy"
+          ],
+          "ans": "C",
+          "ev": "They might just be too ___20___, or they might not feel confident about their ability to help.",
+          "why": "为对方找的善意解释：只是太忙，或者没把握能帮上。",
+          "trap": "lazy 带贬义，与“别往心里去”的善意基调相反。"
+        }
+      ],
+      "layout": "cloze",
+      "dirs": [
+        "Directions:",
+        "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+      ]
+    },
+    {
+      "id": "t1",
+      "label": "Text 1",
+      "title": "Text 1",
+      "paras": [
+        "U.S. customers historically tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage. In the early 2010s, a wide range of businesses started processing purchases with iPads and other digital payment systems. These systems often prompted customers to tip for services that were not previously tipped.",
+        "Today’s tip requests are often not connected to the salary and service norms that used to determine when and how people tip. Customers in the past nearly always paid tips after receiving a service, such as at the conclusion of a restaurant meal, after getting a haircut or once a pizza was delivered. That timing could reward high-quality service and give workers an incentive to provide it.",
+        "It’s becoming more common for tips to be requested beforehand. And new tipping technology may even automatically add tips.",
+        "The prevalence of digital payment devices has made it easier to ask customers for a tip. That helps explain why tip requests are creeping into new kinds of services. Customers now routinely see menus of suggested default options — often well above 20% of what they owe. The amounts have risen from 10% or less in the 1950s to 15% around the year 2000 to 20% or higher today. This increase is sometimes called tipflation — the expectation of ever-higher tip amounts.",
+        "Tipping has always been a vital source of income for workers in historically tipped services, like restaurants, where the tipped minimum wage can be as low as US $2.13 an hour. Tip creep and tipflation are now further supplementing the income of many low-wage service workers.",
+        "Notably, tipping primarily benefits some of these workers, such as waiters, but not others, such as cooks and dishwashers. To ensure that all employees were paid fair wages, some restaurants banned tipping and increased prices, but this movement towards no-tipping services has largely fizzled out.",
+        "So to increase employee wages without raising prices, more employers are succumbing to temptations of tip creep and tipflation. However, many customers are frustrated because they feel they are being asked for too high of a tip too often. And, as our research emphasizes, tipping now seems to be more coercive, less generous, and often completely dissociated from service quality."
+      ],
+      "qs": [
+        {
+          "n": 21,
+          "stem": "According to Paragraph 1, the practice of tipping in the U.S. ____",
+          "o": [
+            "was regarded as a sign of generosity.",
+            "was considered essential for waiters.",
+            "was a way of rewarding diligence.",
+            "was optional in most businesses."
+          ],
+          "ans": "B",
+          "ev": "tipped people they assumed were earning most of their income via tips, such as restaurant servers earning less than the minimum wage.",
+          "why": "第一段说顾客付小费的对象是“被他认为主要靠小费挣钱的人”，例子就是底薪低于最低工资的服务员。小费对这类人是活命钱，所以是 essential。",
+          "trap": "A generosity 全文没提；C 偷换：原文第二段说的是 reward high-quality service（奖励服务质量），不是 diligence（勤奋）；D 与后文“越来越多商家开始收小费”方向相反。"
+        },
+        {
+          "n": 22,
+          "stem": "Compared with tips in the past, today’s tips ____",
+          "o": [
+            "are paid much less frequently.",
+            "are less often requested in advance.",
+            "have less to do with service quality.",
+            "contribute less to workers’ income."
+          ],
+          "ans": "C",
+          "ev": "Today’s tip requests are often not connected to the salary and service norms that used to determine when and how people tip.",
+          "why": "过去的服务规范里包含“服务好才给、服务完再给”，现在脱钩了。末段还补了一句 completely dissociated from service quality，等于把答案又说了一遍。",
+          "trap": "B 方向反了：原文第三段说 It’s becoming more common for tips to be requested beforehand，是更常提前要；D 反，第五段说小费在 further supplementing（补充）低收入者的收入。"
+        },
+        {
+          "n": 23,
+          "stem": "Tip requests are creeping into new kinds of services as a result of ____",
+          "o": [
+            "the advancement of technology.",
+            "the desire for income increase.",
+            "the diversification of business.",
+            "the emergence of tipflation."
+          ],
+          "ans": "A",
+          "ev": "The prevalence of digital payment devices has made it easier to ask customers for a tip. That helps explain why tip requests are creeping into new kinds of services.",
+          "why": "原文直接给了因果关系：digital payment devices 普及 → 要小费变容易 → 蔓延到新行业。digital payment devices 就是 technology 的概括。",
+          "trap": "D 因果倒置：tipflation 是小费金额不断上涨的现象（结果），不是蔓延的原因；B 是末段雇主“不加薪却涨小费”的动机，不是“蔓延到新行业”的原因。"
+        },
+        {
+          "n": 24,
+          "stem": "The movement toward no-tipping services was intended to ____",
+          "o": [
+            "promote consumption.",
+            "enrich income sources.",
+            "maintain reasonable prices.",
+            "guarantee income fairness."
+          ],
+          "ans": "D",
+          "ev": "To ensure that all employees were paid fair wages, some restaurants banned tipping and increased prices",
+          "why": "目的写在句首的 To ensure 里：让所有员工都拿到公平工资。小费只进了服务员口袋，厨师洗碗工拿不到，所以取消小费是为了收入公平。",
+          "trap": "C 最像：原文确实提到 increased prices，但那是手段（涨价来补工资），不是目的；A、B 无依据。"
+        },
+        {
+          "n": 25,
+          "stem": "It can be learned from the last paragraph that tipping ____",
+          "o": [
+            "is becoming a burden for customers.",
+            "helps encourage quality service.",
+            "is vital to business development.",
+            "reflects the need to reduce prices."
+          ],
+          "ans": "A",
+          "ev": "many customers are frustrated because they feel they are being asked for too high of a tip too often",
+          "why": "frustrated + 太多太频繁，正是“成为顾客负担”。这题属于“两个词定生死”的态度题。",
+          "trap": "B 与末段 dissociated from service quality 直接矛盾；D 反了因果——雇主的动机是“不加价”而不是“降价”；C 全文没谈企业发展。"
+        }
+      ],
+      "pre": [
+        "Section II  Reading Comprehension",
+        "Part A"
+      ],
+      "dirs": [
+        "Directions:",
+        "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+      ]
+    },
+    {
+      "id": "t2",
+      "label": "Text 2",
+      "title": "Text 2",
+      "paras": [
+        "When it was established, the National Health Service (NHS) was visionary: offering high-quality, timely care to meet the dominant needs of the population it served. Nearly 75 years on, with the UK facing very different health challenges, it is clear that the model is out of date.",
+        "From life expectancy to cancer and infant mortality rates, we are lagging behind many of our peers. With more than 6.8 million on waitlists, healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment; and the cost of providing healthcare is increasingly squeezing our investment in other public services. As demand for healthcare continues to grow, pressures on the workforce — which is already near breaking point — will only become more acute.",
+        "Many of the answers to the crisis in health and care are well rehearsed. We need to be much better at reducing and diverting demand on health services, rather than simply managing it. Much more needs to be invested in communities and primary care to reduce our reliance on hospitals. And capacity in social care needs to be greater, to support the growing number of people living with long-term conditions.",
+        "Yet despite two decades of strategies and a number of major health reforms, we have failed to make meaningful progress on any of these aims. That is why the Reform think tank is launching a new programme of work entitled “Reimagining health”, supported by ten former health ministers. Together, we are calling for a much more open and honest conversation about the future of health in the UK, and an “urgent rethink” of the hospital-centric model we retain.",
+        "This must begin with the question of how we maximise the health of the nation, rather than “fix” the NHS. It is estimated, for example, that healthcare accounts for only about 20% of health outcomes. Much more important are the places we live, work and socialise — yet there is no clear cross-government strategy for improving these social determinants of health. Worse, when policies like the national obesity strategy are scrapped, taxpayers are left with the hefty price tag of treating the illnesses, like diabetes, that result.",
+        "Reform wants to ask how power and resources should be distributed in our health system. What health functions should remain at the centre, and what should be given to local leaders, often responsible for services that create health, and with a much better understanding of the needs of their populations?"
+      ],
+      "qs": [
+        {
+          "n": 26,
+          "stem": "According to the first two paragraphs, the NHS ____",
+          "o": [
+            "is troubled by funding deficiencies.",
+            "can hardly satisfy people’s needs.",
+            "can barely retain its current employees.",
+            "is rivalled by private medical services."
+          ],
+          "ans": "B",
+          "ev": "With more than 6.8 million on waitlists, healthcare is becoming increasingly inaccessible for those who cannot opt to pay for private treatment",
+          "why": "680 万人排队、负担不起私立医疗的人越来越看不上病，加上开头就说 the model is out of date，指向“难以满足需求”。",
+          "trap": "A 偷换：原文说的是医疗成本挤压其他公共服务的投资，不是 NHS 自己缺钱；C 夸大：workforce near breaking point 是压力大，不等于留不住人；D 无中生有，私立医疗只是对比对象。"
+        },
+        {
+          "n": 27,
+          "stem": "One answer to the crisis in health and care is to ____",
+          "o": [
+            "boost the efficiency of hospitals.",
+            "lighten the burden on social care.",
+            "increase resources for primary care.",
+            "reduce the pressure on communities."
+          ],
+          "ans": "C",
+          "ev": "Much more needs to be invested in communities and primary care to reduce our reliance on hospitals.",
+          "why": "原文明确要“投更多钱到社区和初级医疗”。increase resources 就是 be invested 的改写。",
+          "trap": "A 反：目标是 reduce our reliance on hospitals；B 反：social care 需要更大的 capacity；D 反：社区是要加大投入的对象，不是要减轻压力的对象。B、D 都是“把方向反过来”的典型错项。"
+        },
+        {
+          "n": 28,
+          "stem": "“Reimagining health” is aimed to ____",
+          "o": [
+            "reinforce hospital management.",
+            "readjust healthcare regulations.",
+            "restructure the health system.",
+            "resume suspended health reforms."
+          ],
+          "ans": "C",
+          "ev": "an “urgent rethink” of the hospital-centric model we retain",
+          "why": "该项目要推翻“以医院为中心”的旧模型，末段又提出权力和资源在体系内如何重新分配，合起来就是重构整个医疗体系。",
+          "trap": "A 与 hospital-centric model 要 being rethink 相反；D 无依据——过去二十年改革都失败了，不是“恢复暂停的改革”；B regulations 是范围缩小。"
+        },
+        {
+          "n": 29,
+          "stem": "To maximise the nation’s health, the author suggests ____",
+          "o": [
+            "introducing relevant taxation policies.",
+            "paying due attention to social factors.",
+            "reevaluating major health outcomes.",
+            "enhancing the quality of healthcare."
+          ],
+          "ans": "B",
+          "ev": "Much more important are the places we live, work and socialise — yet there is no clear cross-government strategy for improving these social determinants of health.",
+          "why": "医疗只占健康结果的 20%，更重要的是“我们居住、工作、社交的场所”，即 social determinants of health，所以要重视社会因素。",
+          "trap": "A 由 taxpayers are left with the price tag 编出来，原文没有提征税建议；D 反——医疗只占 20%，不是要加强的对象。"
+        },
+        {
+          "n": 30,
+          "stem": "It can be inferred that local leaders should ____",
+          "o": [
+            "exercise their power more reasonably.",
+            "develop a stronger sense of responsibility.",
+            "play a bigger role in the health system.",
+            "understand people’s health needs better."
+          ],
+          "ans": "C",
+          "ev": "What health functions should remain at the centre, and what should be given to local leaders",
+          "why": "作者在问“哪些职能该留在中央、哪些该交给地方”，言下之意是地方要接手更多职能，即在体系中发挥更大作用。",
+          "trap": "D 是本篇最阴的干扰项：原文说地方领导者 already “with a much better understanding of the needs”（已经更了解民众需求），这是他们的现有优势，不是“应该去做”的事；B responsibility 只是个定语，被当成了建议。"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "label": "Text 3",
+      "title": "Text 3",
+      "paras": [
+        "Heat action plans, or HAPs, have been proliferating in India in the past few years. In general, an HAP spells out when and how officials should issue heat warnings and alert hospitals and other institutions. Nagpur’s plan, for instance, calls for hospitals to set aside “cold wards” in the summer for treating heatstroke patients, and advises builders to give construction laborers a break from work on very hot days.",
+        "But implementation of existing HAPs has been uneven, according to a report from the center for Policy Research. Many lack adequate funding, it found. And their triggering thresholds often are not customized to the local climate. In some areas, high daytime temperatures alone might serve as an adequate trigger for alerts. But in other places, nighttime temperatures or humidity might be as important a gauge of risk as daytime highs.",
+        "Mumbai’s April heat stroke deaths highlighted the need for more nuanced and localized warnings, researchers say. That day’s high temperature of roughly 36°C was 1°C shy of the heat wave alert threshold for coastal cities set by national meteorological authorities. But the effects of the heat were amplified by humidity — an often neglected factor in heat alert systems — and the lack of shade at the late-morning outdoor ceremony.",
+        "To help improve HAPs, urban planner Kotharkar’s team is working on a model plan that outlines best practices and could be adapted to local conditions. Among other things, she says, all cities should create a vulnerability map to help focus responses on the populations most at risk.",
+        "Such mapping doesn’t need to be complex, Kotharkar says. “A useful map can be created by looking at even a few key parameters.” For example, neighborhoods with a large elderly population or informal dwellings that cope poorly with heat could get special warnings or be bolstered with cooling centers. The Nagpur project has already created a risk and vulnerability map, which enabled Kotharkar to tell officials which neighborhoods to focus on in the event of a heat wave this summer.",
+        "HAPs shouldn’t just include short-term emergency responses, researchers say, but also recommend medium- to long-term measures that could make communities cooler. In Nagpur, for example, Kotharkar’s team has been able to advise city officials about where to plant trees to provide shade. HAPs could also guide efforts to retrofit homes or modify building regulations. “Reducing deaths in an emergency is a good target to have, but it’s the lowest target,” says Climate researcher Chandni Singh."
+      ],
+      "qs": [
+        {
+          "n": 31,
+          "stem": "According to Paragraph 1, Nagpur’s plan proposes measures to ____",
+          "o": [
+            "tackle extreme weather.",
+            "ensure construction quality.",
+            "monitor emergency warnings.",
+            "address excessive workloads."
+          ],
+          "ans": "A",
+          "ev": "calls for hospitals to set aside “cold wards” in the summer for treating heatstroke patients, and advises builders to give construction laborers a break from work on very hot days",
+          "why": "设“中暑病房”、让建筑工人在极热天停工休息，这些措施整体是对极端高温（极端天气）的应对。注意问的是“措施整体针对什么”，不是某一句的字面。",
+          "trap": "难点题，各机构也有分歧。D 由 give laborers a break 引出，但措施目的是避开高温，不是解决工作量大；B 与“让工人停工”相反；C 混淆了“发布预警”和“监测预警”。"
+        },
+        {
+          "n": 32,
+          "stem": "One problem with existing HAPs is that they ____",
+          "o": [
+            "prove too costly to be implemented.",
+            "lack localized alert-issuing criteria.",
+            "give delayed responses to heat waves.",
+            "keep hospitals under great pressure."
+          ],
+          "ans": "B",
+          "ev": "their triggering thresholds often are not customized to the local climate",
+          "why": "triggering thresholds = 触发预警的标准，not customized to the local climate = 没有本地化。选项用的 alert-issuing criteria 是同一个意思换了个说法。",
+          "trap": "A 偷换：原文是 Many lack adequate funding（缺钱），不是“实施起来太贵”；C、D 全文没有。"
+        },
+        {
+          "n": 33,
+          "stem": "Mumbai’s case shows that India’s heat alert systems need to ____",
+          "o": [
+            "include other factors besides temperature.",
+            "take subtle weather changes into account.",
+            "prioritize potentially disastrous heat waves.",
+            "draw further support from local authorities."
+          ],
+          "ans": "A",
+          "ev": "the effects of the heat were amplified by humidity — an often neglected factor in heat alert systems",
+          "why": "那天 36°C 还没到预警阈值，但湿度放大了伤害，而湿度是预警系统里被忽视的因素。所以要纳入温度以外的因素。",
+          "trap": "B 是想让你把 humidity 读成“微妙的天气变化”，但原文强调的是“另一个因素”，不是“变化的微妙”；C、D 无依据。"
+        },
+        {
+          "n": 34,
+          "stem": "Kotharkar holds that a vulnerability map can help ____",
+          "o": [
+            "prevent the harm of high humidity.",
+            "target areas needing special attention.",
+            "expand the Nagpur project’s coverage.",
+            "make relief plans for heat-stricken people."
+          ],
+          "ans": "B",
+          "ev": "all cities should create a vulnerability map to help focus responses on the populations most at risk",
+          "why": "地图的作用是“把应对措施聚焦到最危险的人群/地区”。下文举的例子（老人多、非正规住房的社区获得特别预警、纳凉中心）就是在讲“锁定重点区域”。",
+          "trap": "D 把“关注地区”扩大成“为受灾人群制定救济方案”，超出原文；A 又把湿度扯了进来（那是上一题）；C 无依据。"
+        },
+        {
+          "n": 35,
+          "stem": "According to the last paragraph, researchers believe that HAPs should ____",
+          "o": [
+            "focus more on heatstroke treatment.",
+            "invite wider public participation.",
+            "apply for more government grants.",
+            "serve a broader range of purposes."
+          ],
+          "ans": "D",
+          "ev": "HAPs shouldn’t just include short-term emergency responses, researchers say, but also recommend medium- to long-term measures that could make communities cooler.",
+          "why": "不止应急，还要有中长期措施：种树遮阴、改造住宅、修改建筑规范。也就是承担更广的用途。",
+          "trap": "A 与引语相反——应急救治只是 “the lowest target”（最低目标）；B、C 全文无。"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "label": "Text 4",
+      "title": "Text 4",
+      "paras": [
+        "Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the unofficial footprints of a community, revealing the unspoken preferences, shared shortcuts and collective choices of humans. Often appearing as trodden dirt tracks through otherwise neat green spaces, these routes of collective disobedience cut corners, bisect lawns and cross hills, representing the natural capability of people (and animals) to go from point A to point B most effectively.",
+        "Urban planners interpret desire paths as more than just convenient shortcuts; they offer valuable insights into the dynamics between planning and behaviour. Ohio State University allowed its students to navigate the Oval, a lawn in the centre of campus, freely, then proceeded to pave the desire paths, creating a web of effective routes students had established.",
+        "Yet, reluctance persists among other planners to integrate desire paths into formal plans, citing concerns about safety, environmental impact, or primarily, aesthetics. A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members, showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways, underscoring the rebellious nature inherent in these human-made tracks. This clash highlights an ongoing struggle between the organic, user-driven evolution of public spaces and the desire for a visually curated and controlled urban environment.",
+        "The Wickquasgeck Trail is an example of a historical desire path, created by Native Americans to cross the forests of Manhattan and move between settlements quickly. This trail, when Dutch colonists arrived, was widened and made into one of the main trade roads across the island, known at the time as de Heere Straat, or Gentlemen’s Street. Following the British assumption of control in New York, the street was renamed Broadway. Notably, Broadway stands out as one of the few areas in NYC that defies the grid-based system applied to the rest of the city, cutting a diagonal across parts of the city.",
+        "In online spaces, desire paths have sparked a fascination that can approach obsession, with the Reddit page serving as a hub. Contributors offer a wide array of stories, from little-known new shortcuts to long-established alternate routes.",
+        "Animal desire paths, such as ducks forging trails through frozen ponds or dogs carving direct routes in gardens, highlight the adaptability of these trails in both human and animal experiences. As desire paths criss-cross through both physical and virtual landscapes, they stand as a proof of the collective insistence on forging unconventional routes and embracing the spirit of communal choice."
+      ],
+      "qs": [
+        {
+          "n": 36,
+          "stem": "According to Paragraph 1, desire paths are a result of ____",
+          "o": [
+            "the curiosity to explore surrounding hills.",
+            "the necessity to preserve green spaces.",
+            "the tendency to pursue convenience.",
+            "the wish to find comfort in solitude."
+          ],
+          "ans": "C",
+          "ev": "these routes … cut corners, bisect lawns and cross hills, representing the natural capability of people (and animals) to go from point A to point B most effectively",
+          "why": "cut corners（抄近道）、走最有效路径，就是图方便。pursue convenience 是对“走最短最省事的路线”的概括。",
+          "trap": "A 拿 cross hills 编好奇探险；B 反——欲望路径恰恰是“破坏”整齐绿地的；D 独处舒适全文无。"
+        },
+        {
+          "n": 37,
+          "stem": "It can be inferred that Ohio State University ____",
+          "o": [
+            "intends to improve its desire paths.",
+            "leads in the research on desire paths.",
+            "guides the creation of its desire paths.",
+            "takes a positive view of desire paths."
+          ],
+          "ans": "D",
+          "ev": "Ohio State University allowed its students to navigate the Oval … freely, then proceeded to pave the desire paths",
+          "why": "先让学生自由走，再照着踩出来的路铺地面——这是认可、顺应，甚至把学生走出来的路合法化。",
+          "trap": "C 方向反了：不是学校引导产生路径，而是路径先出现、学校后认可；A 的 improve 与已经 pave 的动作不符；B 无依据。"
+        },
+        {
+          "n": 38,
+          "stem": "The images on the Reddit webpage reflect ____",
+          "o": [
+            "conflicting opinions on the use of desire paths.",
+            "the call to upgrade the designing of public spaces.",
+            "the demand for proper planning of desire paths.",
+            "growing concerns over the loss of public spaces."
+          ],
+          "ans": "A",
+          "ev": "showcases images of local desire paths adorned with signs instructing pedestrians to adhere to designated walkways … This clash highlights an ongoing struggle",
+          "why": "照片里既有踩出来的土路，又有“请走指定步道”的牌子，两种立场并存；紧跟着的 This clash / struggle 就是对“冲突”的直接点题。",
+          "trap": "B、C 都是“应该怎么规划”的推论，作者只说存在冲突，没说该升级设计；D 无依据。"
+        },
+        {
+          "n": 39,
+          "stem": "The example of the Wickquasgeck Trail illustrates ____",
+          "o": [
+            "the growth of New York City.",
+            "the Dutch origin of desire paths.",
+            "the importance of urban planning.",
+            "the recognition of desire paths."
+          ],
+          "ans": "D",
+          "ev": "This trail … was widened and made into one of the main trade roads … the street was renamed Broadway.",
+          "why": "印第安人踩出的小路，先被荷兰人拓宽成贸易干道，后成为百老汇——一条“野路”最终被正式道路系统吸收，说明欲望路径被承认。",
+          "trap": "B 反了：路径是印第安人先走出来的，荷兰人只是拓宽；C 与例子指向相反（这里恰恰是规划向脚投降）；A 是背景不是论点。"
+        },
+        {
+          "n": 40,
+          "stem": "It can be learned from the last paragraph that desire paths ____",
+          "o": [
+            "reveal humans’ deep respect for nature.",
+            "are crucial to humans’ mental wellbeing.",
+            "are a human imitation of animal behavior.",
+            "show a shared trait in humans and animals."
+          ],
+          "ans": "D",
+          "ev": "Animal desire paths … highlight the adaptability of these trails in both human and animal experiences.",
+          "why": "鸭子踩冰、狗踩草坪，与人的行为同构；原文直接说 both human and animal，即共有特征。",
+          "trap": "C 方向反了：不是人模仿动物，而是人和动物都有这个共性；A、B 无依据。"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "label": "Part B",
+      "title": "Part B",
+      "heads": [
+        [
+          "A",
+          "Stay positive"
+        ],
+        [
+          "B",
+          "Respect the past"
+        ],
+        [
+          "C",
+          "Use channels"
+        ],
+        [
+          "D",
+          "Give it time"
+        ],
+        [
+          "E",
+          "Invite resistance"
+        ],
+        [
+          "F",
+          "Be a salesman"
+        ],
+        [
+          "G",
+          "Be humble"
+        ]
+      ],
+      "paras": [
+        "Everyone wants to be that person — the one who looks at the same information as everyone else, but who sees a fresh, innovative solution. However, it takes more than simply having a good idea. How you share it is as important as the suggestion itself.",
+        "Why? Because writing a new script — literally or figuratively — means that other team members will have to adapt to something new. So whether you’re suggesting a (seemingly) benign change like streamlining outdated protocol, or a bigger change like adding an hour to each workday so people can leave early on Fridays, you’re asking others to reimagine their workflow or schedule. Not to mention, if the process you’re scrapping is one someone else suggested, there’s the possibility of hurt feelings.",
+        "To gain buy-in on an innovative, new idea, follow these steps:"
+      ],
+      "qs": [
+        {
+          "n": 41,
+          "stem": "_________________________",
+          "opts7": true,
+          "o": [
+            "Stay positive",
+            "Respect the past",
+            "Use channels",
+            "Give it time",
+            "Invite resistance",
+            "Be a salesman",
+            "Be humble"
+          ],
+          "ans": "F",
+          "ev": "you’ll need to champion your plan and sell its merits",
+          "why": "champion（力挺）+ sell its merits（推销优点），还要能应对审视和批评、对不同听众换说法——整段就是“当推销员”。",
+          "trap": "D “Give it time” 极像：因为开头有 you can’t mention your suggestion once。但那句是用来引出“要反复推销”，不是说“等时间”；这是本篇最容易掉进去的坑。",
+          "para": [
+            "Great ideas don’t stand alone. In other words, you can’t mention your suggestion once and expect it to be adopted. To see a change, you’ll need to champion your plan and sell its merits. In addition, you need to be willing to stand up to scrutiny and criticism and be prepared to explain your innovation in different ways for various audiences."
+          ]
+        },
+        {
+          "n": 42,
+          "stem": "_________________________",
+          "opts7": true,
+          "o": [
+            "Stay positive",
+            "Respect the past",
+            "Use channels",
+            "Give it time",
+            "Invite resistance",
+            "Be a salesman",
+            "Be humble"
+          ],
+          "ans": "C",
+          "ev": "Sometimes it makes sense to go to your boss first. But other times, it’s useful to build a coalition among your co-workers or other stakeholders.",
+          "why": "先找老板、或者联合同事和其他利益相关方——讲的是“走哪些渠道传递你的想法”。",
+          "trap": "没有明显同义陷阱，但容易被上一段的 salesman 情绪带偏；判断依据是本段第一句的“找谁”。",
+          "para": [
+            "Sometimes it makes sense to go to your boss first. But other times, it’s useful to build a coalition among your co-workers or other stakeholders. When it works, it works great — because you’re ready for your stubborn supervisor’s pushback with answers like, “Actually, I connected with a few people in our tech department to discuss how much time these kinds of website updates would take, and they suggested they have the bandwidth.”"
+          ]
+        },
+        {
+          "n": 43,
+          "stem": "_________________________",
+          "opts7": true,
+          "o": [
+            "Stay positive",
+            "Respect the past",
+            "Use channels",
+            "Give it time",
+            "Invite resistance",
+            "Be a salesman",
+            "Be humble"
+          ],
+          "ans": "G",
+          "ev": "don’t be indignant. Instead, listen to their concerns fully, try to understand their perspective",
+          "why": "别当 know-it-all、别防御、别固执，要完整倾听——都是“谦虚”。",
+          "trap": "E “Invite resistance” 有迷惑性，因为整段都在讲“遇到反对怎么办”。但原文的态度是“倾听”，不是“主动邀请反对”。",
+          "para": [
+            "One of the biggest barriers to gaining buy-in occurs when the owner of an idea is viewed as argumentative, defensive, or close-minded. Because, let’s be honest: No one likes a know-it-all. So, if people disagree with you, don’t be indignant. Instead, listen to their concerns fully, try to understand their perspective, and include their concerns (and possible remedies) in future discussions.",
+            "So, instead of saying, “Martha, our current slogan is confusing and should be updated,” you could try, “Martha raises a great point that our current slogan has a long history for our stakeholders, but I wonder if we might be able to brainstorm a tagline that could build on that — and be clearer for new customers.”"
+          ]
+        },
+        {
+          "n": 44,
+          "stem": "_________________________",
+          "opts7": true,
+          "o": [
+            "Stay positive",
+            "Respect the past",
+            "Use channels",
+            "Give it time",
+            "Invite resistance",
+            "Be a salesman",
+            "Be humble"
+          ],
+          "ans": "B",
+          "ev": "New ideas are the grandchildren of old ones … don’t throw old solutions under the bus … it was a great idea at the time.",
+          "why": "新想法是旧想法的孙辈，别把旧方案踩下去，要肯定它当年的价值——尊重过去。",
+          "trap": "无强干扰；注意别选 D，本段没有“等一等”的意思。",
+          "para": [
+            "New ideas are the grandchildren of old ones. In other words, don’t throw old solutions under the bus to make your improvement stand out. Remember that in light of whatever the problem the old system solved — or, maybe, has failed to solve in recent memory — it was a great idea at the time. Appreciating the older contributions as you suggest future innovations helps bolster the credibility of your idea."
+          ]
+        },
+        {
+          "n": 45,
+          "stem": "_________________________",
+          "opts7": true,
+          "o": [
+            "Stay positive",
+            "Respect the past",
+            "Use channels",
+            "Give it time",
+            "Invite resistance",
+            "Be a salesman",
+            "Be humble"
+          ],
+          "ans": "A",
+          "ev": "use the language of abundance instead of the language of deficit … talk about what is right, fixable, or ideal … Be optimistic but realistic.",
+          "why": "用“富足语言”替代“匮乏语言”，只说能做什么、可修好的——积极。",
+          "trap": "末句 Be optimistic 是直接的同义词提示，基本送分。剩余不用的两个是 D、E。",
+          "para": [
+            "When pitching a new idea, it’s important to use the language of abundance instead of the language of deficit. Instead of saying what is wrong, broken, or suboptimal, talk about what is right, fixable, or ideal. For example, try, “I can see lots of applications for this new approach” rather than, “This innovation is the only way.” Be optimistic but realistic, and you will stand out."
+          ]
+        }
+      ],
+      "layout": "partb",
+      "dirs": [
+        "Directions:",
+        "Read the following text and answer the questions by choosing the most suitable subheading from the list A-G for each of the numbered paragraphs (41-45). There are two extra subheadings which you do not need to use. Mark your answers on the ANSWER SHEET. (10 points)"
+      ],
+      "ptitle": "Five Steps to Suggesting a Change at Work That’ll Actually Get Taken Seriously"
+    },
+    {
+      "id": "tr",
+      "label": "Translation",
+      "title": "Section III  Translation",
+      "paras": [
+        "You know the moment — the conversation slows, then there’s a pause. It’s awkward, and so awkward that some people will panic and say anything. Do we all find such silences so stressful?",
+        "Researchers analysed the frequency and impact of gaps greater than 2 seconds during conversations, including an overview of previous studies which indicate that the fear of awkward silences can be so extreme that people avoid talking to strangers, even though doing so is likely to be an enjoyable experience.",
+        "During conversations with short gaps, people feel more connected to their conversation partners. But such feelings of connection markedly dip when entering a long gap. Long gaps between strangers are likely to be followed by a change in topic.",
+        "But the opposite seems to be true for conversations between friends. Long gaps there saw increased connection. Between friends, longer gaps seem to provide natural moments for reflection and expression."
+      ],
+      "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>你熟悉这样的时刻——谈话渐渐慢下来，接着出现停顿。这很尴尬，尴尬到有些人会慌了神，什么都往外说。我们都觉得这样的沉默如此令人紧张吗？</p><p>研究者分析了交谈中超过两秒的间隙出现的频率及其影响，其中包括对既往研究的综述。这些研究表明，对尴尬沉默的恐惧可能强烈到让人们回避与陌生人交谈，尽管这样做很可能是一次愉快的体验。</p><p>在间隙较短的交谈中，人们会感觉与交谈对象更亲近。但一旦进入长间隙，这种亲近感会明显下降。陌生人之间的长间隙之后，往往伴随着话题的转换。</p><p>但朋友之间的交谈似乎恰恰相反：长间隙反而让亲近感增强。在朋友之间，较长的间隙似乎为回味和表达提供了自然的时机。</p></div></details>",
+      "qs": [],
+      "dirs": [
+        "46. Directions:",
+        "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+      ]
+    },
+    {
+      "id": "w",
+      "label": "Writing",
+      "title": "Section IV  Writing",
+      "paras": [],
+      "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose you are planning a short play based on a classic Chinese novel. Write your friend John an email to:</p><p class=\"ind2\">1) introduce the play, and</p><p class=\"ind2\">2) invite him to take part in it.</p><p class=\"ind\">Write your answer in about 100 words on the ANSWER SHEET.</p><p class=\"ind\">Do not use your own name in your email. Use “Li Ming” instead. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear John,</p><p>I am writing to invite you to take part in a short play we are planning, which is adapted from the classic Chinese novel <i>Journey to the West</i>. The play retells the famous episode of the Monkey King defeating the White-Bone Demon, highlighting trust and teamwork. We will rehearse on weekend afternoons and stage it at the New Year party.</p><p>Knowing that you are keen on drama and Chinese culture, I believe you would be perfect for the leading role. I would appreciate it if you could join us.</p><p>Looking forward to your reply.</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the chart below. In your essay, you should</p><p class=\"ind2\">1) describe and interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">Write your answer in about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">某社区老年人主要日常休闲活动调查</div><div class=\"bar-row\"><span class=\"bar-label\">看电视</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:90.8%\"></span></span><span class=\"bar-val\">90.80%</span></div><div class=\"bar-row\"><span class=\"bar-label\">散步</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:68.3%\"></span></span><span class=\"bar-val\">68.30%</span></div><div class=\"bar-row\"><span class=\"bar-label\">养花</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:34.7%\"></span></span><span class=\"bar-val\">34.70%</span></div><div class=\"bar-row\"><span class=\"bar-label\">阅读</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:31.8%\"></span></span><span class=\"bar-val\">31.80%</span></div><div class=\"bar-row\"><span class=\"bar-label\">下棋</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:18.4%\"></span></span><span class=\"bar-val\">18.40%</span></div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The chart above presents the results of a survey concerning the daily leisure activities of elderly people in a community. As is clearly shown, watching TV accounts for the largest proportion at 90.8%, closely followed by taking walks at 68.3%, while growing flowers and reading make up 34.7% and 31.8% respectively, with playing chess at only 18.4%.</p><p>Several factors may account for this phenomenon. For one thing, watching TV and taking walks demand little money or physical strength, so they suit almost every senior. For another, these activities can be done alone or nearby, which fits the limited mobility of many elderly residents. More importantly, activities like growing flowers or playing chess often require skills or partners, which raises the threshold of participation.</p><p>In my view, this pattern is understandable, yet a richer leisure life deserves encouragement. It is advisable that communities should organize more accessible cultural activities for seniors. Only in this way can the elderly enjoy a more colorful later life.</p></div></details></div>",
+      "qs": []
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2025_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const btns = LETTERS.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>'
+        + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2025 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2025_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

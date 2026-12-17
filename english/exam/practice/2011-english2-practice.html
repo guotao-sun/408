@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2011 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2011_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2011 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2011 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "The Internet affords anonymity to its users, a blessing to privacy and freedom of speech. But that very anonymity is also behind the explosion of cyber-crime that has ___1___ across the Web.",
+    "Can privacy be preserved ___2___ bringing safety and security to a world that seems increasingly ___3___ ?",
+    "Last month, Howard Schmidt, the nation's cyber-czar, offered the federal government a ___4___ to make the Web a safer place – a \"voluntary trusted identity\" system that would be the high-tech ___5___ of a physical key, a fingerprint and a photo ID card, all rolled ___6___ one. The system might use a smart identity card, or a digital credential ___7___ to a specific computer, and would authenticate users at a range of online services.",
+    "The idea is to ___8___ a federation of private online identity systems. Users could ___9___ which system to join, and only registered users whose identities have been authenticated could navigate those systems. The approach contrasts with one that would require an Internet driver's license ___10___ by the government.",
+    "Google and Microsoft are among companies that already have these \"single sign-on\" systems that make it possible for users to ___11___ just once but use many different services.",
+    "___12___ , the approach would create a \"walled garden\" in cyberspace, with safe \"neighborhoods\" and bright \"streetlights\" to establish a sense of a ___13___ community.",
+    "Mr. Schmidt described it as a \"voluntary ecosystem\" in which \"individuals and organizations can complete online transactions with ___14___ , trusting the identities of each other and the identities of the infrastructure ___15___ which the transaction runs.\"",
+    "Still, the administration's plan has ___16___ privacy rights activists. Some applaud the approach; others are concerned. It seems clear that such a scheme is an initiative push toward what would ___17___ be a compulsory Internet \"driver's license\" mentality.",
+    "The plan has also been greeted with ___18___ by some computer security experts, who worry that the \"voluntary ecosystem\" envisioned by Mr. Schmidt would still leave much of the Internet ___19___ . They argue that all Internet users should be ___20___ to register and identify themselves, in the same way that drivers must be licensed to drive on public roads."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "swept",
+      "skipped",
+      "walked",
+      "ridden"
+     ],
+     "ans": "A",
+     "ev": "that very anonymity is also behind the explosion of cyber-crime that has ___1___ across the Web.",
+     "why": "sweep across = 席卷，网络犯罪“席卷”全网，与 explosion 呼应。",
+     "trap": "skipped 跳过、walked 走、ridden 骑，都不能表“蔓延席卷”。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "for",
+      "within",
+      "while",
+      "though"
+     ],
+     "ans": "C",
+     "ev": "Can privacy be preserved ___2___ bringing safety and security to a world",
+     "why": "while + doing 表“在…的同时”：能否在带来安全的同时保住隐私。",
+     "trap": "though 后接从句/分词表让步，语义反；for/within 不接 bringing 表伴随。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "careless",
+      "lawless",
+      "pointless",
+      "helpless"
+     ],
+     "ans": "B",
+     "ev": "a world that seems increasingly ___3___ ?",
+     "why": "网络犯罪爆炸→世界越来越“无法无天”，lawless 与 cyber-crime 同向。",
+     "trap": "careless 粗心、pointless 无意义、helpless 无助，均不指犯罪失控。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "reason",
+      "reminder",
+      "compromise",
+      "proposal"
+     ],
+     "ans": "D",
+     "ev": "Howard Schmidt, the nation's cyber-czar, offered the federal government a ___4___ to make the Web a safer place",
+     "why": "向政府“提出方案”，proposal 与后文 plan/scheme 复现。",
+     "trap": "reason 理由、reminder 提醒、compromise 妥协，均不合“offer a … to make safer”。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "information",
+      "interference",
+      "entertainment",
+      "equivalent"
+     ],
+     "ans": "D",
+     "ev": "a \"voluntary trusted identity\" system that would be the high-tech ___5___ of a physical key, a fingerprint and a photo ID card",
+     "why": "该系统是钥匙+指纹+身份证的“高科技等价物”，equivalent of 固定搭配。",
+     "trap": "information/interference/entertainment 与“三合一身份凭证”无对应关系。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "by",
+      "into",
+      "from",
+      "over"
+     ],
+     "ans": "B",
+     "ev": "all rolled ___6___ one.",
+     "why": "roll into one = 合而为一，固定短语。",
+     "trap": "by/from/over 不构成该短语。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "linked",
+      "directed",
+      "chained",
+      "compared"
+     ],
+     "ans": "A",
+     "ev": "a digital credential ___7___ to a specific computer",
+     "why": "数字凭证“绑定/关联”到特定电脑，linked to 为技术语境搭配。",
+     "trap": "chained 虽也有“链住”义但含贬义束缚；directed/compared to 语义不符。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "dismiss",
+      "discover",
+      "create",
+      "improve"
+     ],
+     "ans": "C",
+     "ev": "The idea is to ___8___ a federation of private online identity systems.",
+     "why": "构想是“建立”一个私有身份系统联盟，create 与后文 would create a walled garden 呼应。",
+     "trap": "dismiss 解散反义；discover 发现（联盟尚不存在）；improve 改进（无从改进）。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "recall",
+      "suggest",
+      "select",
+      "realize"
+     ],
+     "ans": "C",
+     "ev": "Users could ___9___ which system to join",
+     "why": "用户可“选择”加入哪个系统，select 与 voluntary 呼应。",
+     "trap": "recall 回忆、suggest 建议、realize 意识到，均不接 which system to join 的选择义。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "released",
+      "issued",
+      "distributed",
+      "delivered"
+     ],
+     "ans": "B",
+     "ev": "an Internet driver's license ___10___ by the government.",
+     "why": "证件由政府“签发”，issue a license 为固定搭配。",
+     "trap": "released 发布（消息/囚犯）、distributed 分发、delivered 递送，都不表签发证件。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "carry on",
+      "linger on",
+      "set in",
+      "log in"
+     ],
+     "ans": "D",
+     "ev": "\"single sign-on\" systems that make it possible for users to ___11___ just once but use many different services.",
+     "why": "single sign-on 即一次“登录”多处使用，log in 复现 sign-on。",
+     "trap": "carry on 继续、linger on 徘徊、set in 开始（坏天气等），均不合。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "In vain",
+      "In effect",
+      "In return",
+      "In contrast"
+     ],
+     "ans": "B",
+     "ev": "___12___ , the approach would create a \"walled garden\" in cyberspace",
+     "why": "in effect = 实际上，解释该做法的实际效果。",
+     "trap": "In vain 徒劳、In return 作为回报、In contrast 对比（此处无对比对象）。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "trusted",
+      "modernized",
+      "thriving",
+      "competing"
+     ],
+     "ans": "A",
+     "ev": "with safe \"neighborhoods\" and bright \"streetlights\" to establish a sense of a ___13___ community.",
+     "why": "safe + streetlights 营造“可信”社区感，trusted 与 trusted identity 主题复现。",
+     "trap": "modernized/thriving/competing 与“安全可信”语义链无关。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "caution",
+      "delight",
+      "confidence",
+      "patience"
+     ],
+     "ans": "C",
+     "ev": "individuals and organizations can complete online transactions with ___14___ , trusting the identities of each other",
+     "why": "互信身份→“放心地”完成交易，with confidence 与 trusting 同向。",
+     "trap": "caution 谨慎反义；delight/patience 与信任语义无关。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "on",
+      "after",
+      "beyond",
+      "across"
+     ],
+     "ans": "A",
+     "ev": "the infrastructure ___15___ which the transaction runs.",
+     "why": "run on the infrastructure = 在基础设施上运行，介词 on 与 run 搭配。",
+     "trap": "after/beyond/across 不与 run 构成“运行于…之上”。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "divided",
+      "disappointed",
+      "protected",
+      "united"
+     ],
+     "ans": "A",
+     "ev": "Some applaud the approach; others are concerned.",
+     "why": "有人赞成有人担忧→活动人士被“分裂”成两派，divided 概括下句。",
+     "trap": "disappointed 只覆盖反对侧；protected/united 与两派对立矛盾。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "frequently",
+      "incidentally",
+      "occasionally",
+      "eventually"
+     ],
+     "ans": "D",
+     "ev": "such a scheme is an initiative push toward what would ___17___ be a compulsory Internet \"driver's license\" mentality.",
+     "why": "自愿方案是推向“最终”强制化的第一步，eventually 表演变终点。",
+     "trap": "frequently/occasionally 表频率、incidentally 顺便，均不合“逐步走向强制”的时间逻辑。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "skepticism",
+      "tolerance",
+      "indifference",
+      "enthusiasm"
+     ],
+     "ans": "A",
+     "ev": "who worry that the \"voluntary ecosystem\" envisioned by Mr. Schmidt would still leave much of the Internet ___19___ .",
+     "why": "专家 worry→以“怀疑”态度迎接该计划，skepticism 与 worry 同向。",
+     "trap": "tolerance/enthusiasm 正面、indifference 漠不关心，都与 worry 矛盾。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "manageable",
+      "defendable",
+      "vulnerable",
+      "invisible"
+     ],
+     "ans": "C",
+     "ev": "would still leave much of the Internet ___19___ .",
+     "why": "自愿体系覆盖不全→大部分网络仍“易受攻击”，vulnerable 是专家担忧点。",
+     "trap": "manageable/defendable 正面反义；invisible 看不见与安全风险无关。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "invited",
+      "appointed",
+      "allowed",
+      "forced"
+     ],
+     "ans": "D",
+     "ev": "all Internet users should be ___20___ to register and identify themselves, in the same way that drivers must be licensed to drive on public roads.",
+     "why": "类比驾照 must be licensed→用户应被“强制”注册实名，forced 与 must 同向。",
+     "trap": "invited/allowed 自愿、appointed 任命，均弱于/偏离强制义。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "Ruth Simmons joined Goldman Sachs's board as an outside director in January 2000; a year later she became president of Brown University. For the rest of the decade she apparently managed both roles without attracting much criticism. But by the end of 2009 Ms. Simmons was under fire for having sat on Goldman's compensation committee; how could she have let those enormous bonus payouts pass unremarked? By February the next year Ms. Simmons had left the board. The position was just taking up too much time, she said.",
+    "Outside directors are supposed to serve as helpful, yet less biased, advisers on a firm's board. Having made their wealth and their reputations elsewhere, they presumably have enough independence to disagree with the chief executive's proposals. If the sky and the share price are falling, outside directors should be able to give advice based on having weathered their own crises.",
+    "The researchers from Ohio University used a database that covered more than 10,000 firms and more than 64,000 different directors between 1989 and 2004. Then they simply checked which directors stayed from one proxy statement to the next. The most likely reason for departing a board was age, so the researchers concentrated on those \"surprise\" disappearances by directors under the age of 70. They found that after a surprise departure, the probability that the company will subsequently have to restate earnings increases by nearly 20%. The likelihood of being named in a federal class-action lawsuit also increases, and the stock is likely to perform worse. The effect tended to be larger for larger firms. Although a correlation between them leaving and subsequent bad performance at the firm is suggestive, it does not mean that such directors are always jumping off a sinking ship. Often they \"trade up,\" leaving riskier, smaller firms for larger and more stable firms.",
+    "But the researchers believe that outside directors have an easier time of avoiding a blow to their reputations if they leave a firm before bad news breaks, even if a review of history shows they were on the board at the time any wrongdoing occurred. Firms who want to keep their outside directors through tough times may have to create incentives. Otherwise outside directors will follow the example of Ms. Simmons, once again very popular on campus."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "According to Paragraph 1, Ms. Simmons was criticized for ____.",
+     "o": [
+      "gaining excessive profits",
+      "failing to fulfill her duty",
+      "refusing to make compromises",
+      "leaving the board in tough times"
+     ],
+     "ans": "B",
+     "ev": "how could she have let those enormous bonus payouts pass unremarked?",
+     "why": "她身为薪酬委员会成员却对巨额奖金不置一词→未尽监督之责。",
+     "trap": "A 拿巨额奖金的是高管不是她；C 无妥协情节；D 离开董事会是批评之后的事。"
+    },
+    {
+     "n": 22,
+     "stem": "We learn from Paragraph 2 that outside directors are supposed to be ____.",
+     "o": [
+      "generous investors",
+      "unbiased executives",
+      "share price forecasters",
+      "independent advisers"
+     ],
+     "ans": "D",
+     "ev": "Outside directors are supposed to serve as helpful, yet less biased, advisers on a firm's board. ... they presumably have enough independence",
+     "why": "less biased advisers + enough independence = 独立的顾问。",
+     "trap": "B 偷换：他们是 advisers 不是 executives（高管）；A/C 无依据。"
+    },
+    {
+     "n": 23,
+     "stem": "According to the researchers from Ohio University, after an outside director's surprise departure, the firm is likely to ____.",
+     "o": [
+      "become more stable",
+      "report increased earnings",
+      "do less well in the stock market",
+      "perform worse in lawsuits"
+     ],
+     "ans": "C",
+     "ev": "the stock is likely to perform worse.",
+     "why": "原句直接对应：股票表现更差。",
+     "trap": "A 反义；B 反：restate earnings 是重报（下调）收益；D 偷换：是被诉概率增加，不是“官司打得更差”。"
+    },
+    {
+     "n": 24,
+     "stem": "It can be inferred from the last paragraph that outside directors ____.",
+     "o": [
+      "may stay for the attractive offers from the firm",
+      "have often had records of wrongdoings in the firm",
+      "are accustomed to stress-free work in the firm",
+      "will decline incentives from the firm"
+     ],
+     "ans": "A",
+     "ev": "Firms who want to keep their outside directors through tough times may have to create incentives.",
+     "why": "公司需创造激励才能留住他们→反过来推：有吸引力的条件可能让他们留下。",
+     "trap": "B 夸大：原文只说“即使历史审查显示他们在任期间发生不当行为”，并非经常有记录；C 无依据；D 与 incentives 的作用相反。"
+    },
+    {
+     "n": 25,
+     "stem": "The author's attitude toward the role of outside directors is ____.",
+     "o": [
+      "permissive",
+      "positive",
+      "scornful",
+      "critical"
+     ],
+     "ans": "B",
+     "ev": "Outside directors are supposed to serve as helpful, yet less biased, advisers ... Firms who want to keep their outside directors through tough times may have to create incentives.",
+     "why": "作者肯定独立董事“有益、较少偏见”的顾问价值，末段还建议用激励留住他们共渡难关，态度正面。",
+     "trap": "C/D 只看到“跳船”现象的负面描述，忽略作者对制度角色的肯定；A permissive（放任）不是态度标签。注：个别机构给 D，本页按 B 并在此标出分歧。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "Whatever happened to the death of newspapers? A year ago the end seemed near. The recession threatened to remove the advertising and readers that had not already fled to the internet. Newspapers like the San Francisco Chronicle were chronicling their own doom. America's Federal Trade Commission launched a round of talks about how to save newspapers. Should they become charitable corporations? Should the state subsidize them? It will hold another meeting soon. But the discussions now seem out of date.",
+    "In much of the world there is little sign of crisis. German and Brazilian papers have shrugged off the recession. Even American newspapers, which inhabit the most troubled corner of the global industry, have not only survived but often returned to profit. Not the 20% profit margins that were routine a few years ago, but profit all the same.",
+    "It has not been much fun. Many papers stayed afloat by pushing journalists overboard. The American Society of News Editors reckons that 13,500 newsroom jobs have gone since 2007. Readers are paying more for slimmer products. Some papers even had the nerve to refuse delivery to distant suburbs. Yet these desperate measures have proved the right ones and, sadly for many journalists, they can be pushed further.",
+    "Newspapers are becoming more balanced businesses, with a healthier mix of revenues from readers and advertisers. American papers have long been highly unusual in their reliance on ads. Fully 87% of their revenues came from advertising in 2008, according to the Organization for Economic Cooperation & Development (OECD). In Japan the proportion is 35%. Not surprisingly, Japanese newspapers are much more stable.",
+    "The whirlwind that swept through newsrooms harmed everybody, but much of the damage has been concentrated in areas where newspapers are least distinctive. Car and film reviewers have gone. So have science and general business reporters. Foreign bureaus have been savagely cut off. Newspapers are less complete as a result. But completeness is no longer a virtue in the newspaper business."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "By saying \"Newspapers like … their own doom\" (Lines 3-4, Para. 1), the author indicates that newspapers ____.",
+     "o": [
+      "neglected the sign of crisis",
+      "failed to get state subsidies",
+      "were not charitable corporations",
+      "were in a desperate situation"
+     ],
+     "ans": "D",
+     "ev": "A year ago the end seemed near. The recession threatened to remove the advertising and readers that had not already fled to the internet.",
+     "why": "报纸在“记录自己的末日”→处境绝望，与 end seemed near 同向。",
+     "trap": "A 反：它们恰恰在报道危机；B/C 是 FTC 讨论的救助选项，不是该句含义。"
+    },
+    {
+     "n": 27,
+     "stem": "Some newspapers refused delivery to distant suburbs probably because ____.",
+     "o": [
+      "readers threatened to pay less",
+      "newspapers wanted to reduce costs",
+      "journalists reported little about these areas",
+      "subscribers complained about slimmer products"
+     ],
+     "ans": "B",
+     "ev": "Many papers stayed afloat by pushing journalists overboard. ... Yet these desperate measures have proved the right ones",
+     "why": "拒送远郊与裁员、减版同属“desperate measures”自救手段→压缩成本。",
+     "trap": "A/D 读者反应无依据；C 记者报道内容与送报范围无关。"
+    },
+    {
+     "n": 28,
+     "stem": "Compared with their American counterparts, Japanese newspapers are much more stable because they ____.",
+     "o": [
+      "have more sources of revenue",
+      "have more balanced newsrooms",
+      "are less dependent on advertising",
+      "are less affected by readership"
+     ],
+     "ans": "C",
+     "ev": "Fully 87% of their revenues came from advertising in 2008 ... In Japan the proportion is 35%. Not surprisingly, Japanese newspapers are much more stable.",
+     "why": "广告占比 35% vs 87%→对广告依赖低，故更稳定。",
+     "trap": "A “更多收入来源”偷换：原文比的是广告依赖度；B newsrooms 均衡无依据；D 与读者关系相反（日本更依赖读者收入）。"
+    },
+    {
+     "n": 29,
+     "stem": "What can be inferred from the last paragraph about the current newspaper business?",
+     "o": [
+      "Distinctiveness is an essential feature of newspapers.",
+      "Completeness is to blame for the failure of newspaper.",
+      "Foreign bureaus play a crucial role in the newspaper business.",
+      "Readers have lost their interest in car and film reviews."
+     ],
+     "ans": "A",
+     "ev": "much of the damage has been concentrated in areas where newspapers are least distinctive. ... But completeness is no longer a virtue in the newspaper business.",
+     "why": "裁员砍在最缺乏特色的版面→特色才是报纸立身之本。",
+     "trap": "B 因果倒置：完整不再是被追求的美德，而非失败罪魁；C 外国分社被砍恰恰说明非核心；D 读者兴趣无依据。"
+    },
+    {
+     "n": 30,
+     "stem": "The most appropriate title for this text would be ____.",
+     "o": [
+      "American Newspapers: Struggling for Survival",
+      "American Newspapers: Gone with the Wind",
+      "American Newspapers: A Thriving Business",
+      "American Newspapers: A Hopeless Story"
+     ],
+     "ans": "A",
+     "ev": "Even American newspapers ... have not only survived but often returned to profit. ... Yet these desperate measures have proved the right ones",
+     "why": "全文主线：危机→自救（裁员减版拒送）→恢复盈利但代价惨重，即“挣扎求生”。",
+     "trap": "B/D 与“survived、returned to profit”矛盾；C thriving 夸大（利润远不及从前、代价沉重）。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "We tend to think of the decades immediately following World War II as a time of prosperity and growth, with soldiers returning home by the millions, going off to college on the G. I. Bill and lining up at the marriage bureaus.",
+    "But when it came to their houses, it was a time of common sense and a belief that less could truly be more. During the Depression and the war, Americans had learned to live with less, and that restraint, in combination with the postwar confidence in the future, made small, efficient housing positively stylish.",
+    "Economic condition was only a stimulus for the trend toward efficient living. The phrase \"less is more\" was actually first popularized by a German, the architect Ludwig Mies van der Rohe, who like other people associated with the Bauhaus, a school of design, emigrated to the United States before World War II and took up posts at American architecture schools. These designers came to exert enormous influence on the course of American architecture, but none more so than Mies.",
+    "Mies's signature phrase means that less decoration, properly organized, has more impact than a lot. Elegance, he believed, did not derive from abundance. Like other modern architects, he employed metal, glass and laminated wood – materials that we take for granted today but that in the 1940s symbolized the future. Mies's sophisticated presentation masked the fact that the spaces he designed were small and efficient, rather than big and often empty.",
+    "The apartments in the elegant towers Mies built on Chicago's Lake Shore Drive, for example, were smaller – two-bedroom units under 1,000 square feet – than those in their older neighbors along the city's Gold Coast. But they were popular because of their airy glass walls, the views they afforded and the elegance of the buildings' details and proportions, the architectural equivalent of the abstract art so popular at the time.",
+    "The trend toward \"less\" was not entirely foreign. In the 1930s Frank Lloyd Wright started building more modest and efficient houses – usually around 1,200 square feet – than the spreading two-story ones he had designed in the 1890s and the early 20th century.",
+    "The \"Case Study Houses\" commissioned from talented modern architects by California Arts & Architecture magazine between 1945 and 1962 were yet another homegrown influence on the \"less is more\" trend. Aesthetic effect came from the landscape, new materials and forthright detailing. In his Case Study House, Ralph Rapson may have mispredicted just how the mechanical revolution would impact everyday life – few American families acquired helicopters, though most eventually got clothes dryers – but his belief that self-sufficiency was both desirable and inevitable was widely shared."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "The postwar American housing style largely reflected the Americans' ____.",
+     "o": [
+      "prosperity and growth",
+      "efficiency and practicality",
+      "restraint and confidence",
+      "pride and faithfulness"
+     ],
+     "ans": "C",
+     "ev": "that restraint, in combination with the postwar confidence in the future, made small, efficient housing positively stylish.",
+     "why": "原句点明两要素：节俭克制+对未来的信心。",
+     "trap": "A 是首段大众印象，被 but 转折限定；B 是房屋特点不是心态根源；D 无依据。"
+    },
+    {
+     "n": 32,
+     "stem": "Which of the following can be inferred from Paragraph 3 about the Bauhaus?",
+     "o": [
+      "It was founded by Ludwig Mies van der Rohe.",
+      "Its designing concept was affected by World War II.",
+      "Most American architects used to be associated with it.",
+      "It had a great influence upon American architecture."
+     ],
+     "ans": "D",
+     "ev": "These designers came to exert enormous influence on the course of American architecture, but none more so than Mies.",
+     "why": "包豪斯关联设计师对美国建筑影响巨大→该学派影响大。",
+     "trap": "A 创办人无依据；B 时间反：他们二战前 already 移美；C most 夸大（只说 like other people associated with）。"
+    },
+    {
+     "n": 33,
+     "stem": "Mies held that elegance of architectural design ____.",
+     "o": [
+      "was related to large space",
+      "was identified with emptiness",
+      "was not reliant on abundant decoration",
+      "was not associated with efficiency"
+     ],
+     "ans": "C",
+     "ev": "Elegance, he believed, did not derive from abundance.",
+     "why": "优雅不源于繁复装饰→不依赖大量装饰。",
+     "trap": "A/B 反：他的小而高效空间恰恰否定大与空；D 反：他的设计 small and efficient。"
+    },
+    {
+     "n": 34,
+     "stem": "What is true about the apartments Mies built on Chicago's Lake Shore Drive?",
+     "o": [
+      "They ignored details and proportions.",
+      "They were built with materials popular at that time.",
+      "They were more spacious than neighboring buildings.",
+      "They shared some characteristics of abstract art."
+     ],
+     "ans": "D",
+     "ev": "the elegance of the buildings' details and proportions, the architectural equivalent of the abstract art so popular at the time.",
+     "why": "原句明说它们是当时流行抽象艺术的建筑对应物。",
+     "trap": "A 反：以细节与比例优雅著称；B 反：金属玻璃在当时象征未来而非流行；C 反：比邻居更小。"
+    },
+    {
+     "n": 35,
+     "stem": "What can we learn about the design of the \"Case Study Houses\"?",
+     "o": [
+      "Mechanical devices were widely used.",
+      "Natural scenes were taken into consideration.",
+      "Details were sacrificed for the overall effect.",
+      "Eco-friendly materials were employed."
+     ],
+     "ans": "B",
+     "ev": "Aesthetic effect came from the landscape, new materials and forthright detailing.",
+     "why": "美学效果来自景观→设计考虑了自然景色。",
+     "trap": "A 机械革命是 Rapson 的误判（直升机没普及）；C 反：forthright detailing 直白的细节处理；D eco-friendly 无依据（new materials 不等于环保）。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "Will the European Union make it? The question would have sounded strange not long ago. Now even the project's greatest cheerleaders talk of a continent facing a \"Bermuda triangle\" of debt, population decline and lower growth.",
+    "As well as those chronic problems, the EU faces an acute crisis in its economic core, the 16 countries that use the single currency. Markets have lost faith that the euro zone's economies, weaker or stronger, will one day converge thanks to the discipline of sharing a single currency, which denies uncompetitive members the quick fix of devaluation.",
+    "Yet the debate about how to save Europe's single currency from disintegration is stuck. It is stuck because the euro zone's dominant powers, France and Germany, agree on the need for greater harmonisation within the euro zone, but disagree about what to harmonise.",
+    "Germany thinks the euro must be saved by stricter rules on borrowing, spending and competitiveness, backed by quasi-automatic sanctions for governments that do not obey. These might include threats to freeze EU funds for poorer regions and EU mega-projects, and even the suspension of a country's voting rights in EU ministerial councils. It insists that economic co-ordination should involve all 27 members of the EU club, among whom there is a small majority for free-market liberalism and economic rigour; in the inner core alone, Germany fears, a small majority favour French interference.",
+    "A \"southern\" camp headed by France wants something different: \"European economic government\" within an inner core of euro-zone members. Translated, that means politicians intervening in monetary policy and a system of redistribution from richer to poorer members, via cheaper borrowing for governments through common Eurobonds or complete fiscal transfers. Finally, figures close to the French government have murmured, euro-zone members should agree to some fiscal and social harmonisation: e.g., curbing competition in corporate-tax rates or labour costs.",
+    "It is too soon to write off the EU. It remains the world's largest trading block. At its best, the European project is remarkably liberal: built around a single market of 27 rich and poor countries, its internal borders are far more open to goods, capital and labour than any comparable trading area. It is an ambitious attempt to blunt the sharpest edges of globalisation, and make capitalism benign."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "The EU is faced with so many problems that ____.",
+     "o": [
+      "it has more or less lost faith in markets",
+      "even its supporters begin to feel concerned",
+      "some of its member countries plan to abandon euro",
+      "it intends to deny the possibility of devaluation"
+     ],
+     "ans": "B",
+     "ev": "Now even the project's greatest cheerleaders talk of a continent facing a \"Bermuda triangle\" of debt, population decline and lower growth.",
+     "why": "cheerleaders = 最坚定的支持者，如今也谈论危机→支持者开始担忧。",
+     "trap": "A 主客倒置：是 markets lost faith；C 放弃欧元无依据；D 单一货币机制客观上排除贬值，不是欧盟的主观意图。"
+    },
+    {
+     "n": 37,
+     "stem": "The debate over the EU's single currency is stuck because the dominant powers ____.",
+     "o": [
+      "are competing for the leading position",
+      "are busy handling their own crises",
+      "fail to reach an agreement on harmonisation",
+      "disagree on the steps towards disintegration"
+     ],
+     "ans": "C",
+     "ev": "France and Germany, agree on the need for greater harmonisation within the euro zone, but disagree about what to harmonise.",
+     "why": "同意要协调、但协调什么谈不拢→harmonisation 未达成一致。",
+     "trap": "A 争领导权无依据；B 自身危机无依据；D 反：双方都想阻止 disintegration。"
+    },
+    {
+     "n": 38,
+     "stem": "To solve the euro problem, Germany proposed that ____.",
+     "o": [
+      "EU funds for poor regions be increased",
+      "stricter regulations be imposed",
+      "only core members be involved in economic co-ordination",
+      "voting rights of the EU members be guaranteed"
+     ],
+     "ans": "B",
+     "ev": "Germany thinks the euro must be saved by stricter rules on borrowing, spending and competitiveness, backed by quasi-automatic sanctions",
+     "why": "更严规则+准自动制裁=更严格监管。",
+     "trap": "A 反：威胁冻结贫困区资金；C 反：德国坚持全部 27 国参与；D 反：投票权可被暂停。"
+    },
+    {
+     "n": 39,
+     "stem": "The French proposal of handling the crisis implies that ____.",
+     "o": [
+      "poor countries are more likely to get funds",
+      "strict monetary policy will be applied to poor countries",
+      "loans will be readily available to rich countries",
+      "rich countries will basically control Eurobonds"
+     ],
+     "ans": "A",
+     "ev": "a system of redistribution from richer to poorer members, via cheaper borrowing for governments through common Eurobonds or complete fiscal transfers.",
+     "why": "从富国向穷国再分配→穷国更可能获得资金。",
+     "trap": "B 严格货币政策是德国主张；C 反：便宜借贷面向穷国政府；D 控制 Eurobonds 无依据。"
+    },
+    {
+     "n": 40,
+     "stem": "Regarding the future of the EU, the author seems to feel ____.",
+     "o": [
+      "pessimistic",
+      "desperate",
+      "conceited",
+      "hopeful"
+     ],
+     "ans": "D",
+     "ev": "It is too soon to write off the EU. It remains the world's largest trading block. ... It is an ambitious attempt to blunt the sharpest edges of globalisation, and make capitalism benign.",
+     "why": "末段转折肯定欧盟的规模与开放理想→仍抱希望。",
+     "trap": "A/B 只看到前文危机；C conceited（自负）不是作者对欧盟未来的态度。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "\"fat taxes\" should be imposed on fast-food producers such as McDonald's."
+    ],
+    [
+     "B",
+     "the government should ban fast-food outlets in the neighborhood of schools."
+    ],
+    [
+     "C",
+     "\"lecturing\" was an effective way to improve school lunches in England."
+    ],
+    [
+     "D",
+     "cigarette-style warnings should be introduced to children about the dangers of a poor diet."
+    ],
+    [
+     "E",
+     "the producers of crisps and candies could contribute significantly to the Change4Life campaign."
+    ],
+    [
+     "F",
+     "parents should set good examples for their children by keeping a healthy diet at home."
+    ],
+    [
+     "G",
+     "the government should strengthen the sense of responsibility among businesses."
+    ]
+   ],
+   "paras": [
+    "Leading doctors today weigh in on the debate over the government's role in promoting public health by demanding that ministers impose \"fat taxes\" on unhealthy food and introduce cigarette-style warnings to children about the dangers of a poor diet.",
+    "The demands follow comments made last week by the health secretary, Andrew Lansley, who insisted the government could not force people to make healthy choices and promised to free businesses from public health regulations.",
+    "But senior medical figures want to stop fast-food outlets opening near schools, restrict advertising of products high in fat, salt or sugar, and limit sponsorship of sports events by fast-food producers such as McDonald's.",
+    "They argue that government action is necessary to curb Britain's addiction to unhealthy food and help halt spiraling rates of obesity, diabetes and heart disease. Professor Terence Stephenson, president of the Royal College of Paediatrics and Child Health, said that the consumption of unhealthy food should be seen to be just as damaging as smoking or excessive drinking.",
+    "\"Thirty years ago, it would have been inconceivable to have imagined a ban on smoking in the workplace or in pubs, and yet that is what we have now. Are we willing to be just as courageous in respect of obesity? I would suggest that we should be,\" said the leader of the UK's children's doctors.",
+    "Lansley has alarmed health campaigners by suggesting he wants industry rather than government to take the lead. He said that manufacturers of crisps and candies could play a central role in the Change4Life campaign, the centrepiece of government efforts to boost healthy eating and fitness. He has also criticised the celebrity chef Jamie Oliver's high-profile attempt to improve school lunches in England as an example of how \"lecturing\" people was not the best way to change their behaviour.",
+    "Stephenson suggested potential restrictions could include banning TV advertisements for foods high in fat, salt or sugar before 9 p.m. and limiting them on billboards or in cinemas. \"If we were really bold, we might even begin to think of high-calorie fast food in the same way as cigarettes – by setting strict limits on advertising, product placement and sponsorship of sports events,\" he said.",
+    "Such a move could affect firms such as McDonald's, which sponsors the youth coaching scheme run by the Football Association. Fast-food chains should also stop offering \"inducements\" such as toys, cute animals and mobile phone credit to lure young customers, Stephenson said.",
+    "Professor Dinesh Bhugra, president of the Royal College of Psychiatrists, said: \"If children are taught about the impact that food has on their growth, and that some things can harm, at least information is available up front.\"",
+    "He also urged councils to impose \"fast-food-free zones\" around schools and hospitals – areas within which takeaways cannot open.",
+    "A Department of Health spokesperson said: \"We need to create a new vision for public health where all of society works together to get healthy and live longer. This includes creating a new 'responsibility deal' with business, built on social responsibility, not state regulation. Later this year, we will publish a white paper setting out exactly how we will achieve this.\"",
+    "The food industry will be alarmed that such senior doctors back such radical moves, especially the call to use some of the tough tactics that have been deployed against smoking over the last decade."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Andrew Lansley held that",
+     "o": [],
+     "para": [],
+     "ans": "E",
+     "ev": "He said that manufacturers of crisps and candies could play a central role in the Change4Life campaign",
+     "why": "Lansley 主张由企业主导，薯片糖果厂商可在 Change4Life 运动中起核心作用→E。",
+     "trap": "A/B/D 都是医生们的政府干预主张，与 Lansley“不给企业加监管”立场相反；G 是卫生部发言人的口径。"
+    },
+    {
+     "n": 42,
+     "stem": "Terence Stephenson agreed that",
+     "o": [],
+     "para": [],
+     "ans": "D",
+     "ev": "we might even begin to think of high-calorie fast food in the same way as cigarettes – by setting strict limits on advertising, product placement and sponsorship of sports events",
+     "why": "Stephenson 主张把高热量快餐比照香烟管制，与首段医生们“向儿童引入香烟式警告”的诉求同向→D。",
+     "trap": "B 是 Bhugra 的“学校周边快餐禁区”；A 的 fat taxes 是首段集体诉求且对象是不健康食品而非点名麦当劳；C 与 Stephenson 无关。"
+    },
+    {
+     "n": 43,
+     "stem": "Jamie Oliver seemed to believe that",
+     "o": [],
+     "para": [],
+     "ans": "C",
+     "ev": "He has also criticised the celebrity chef Jamie Oliver's high-profile attempt to improve school lunches in England as an example of how \"lecturing\" people was not the best way to change their behaviour.",
+     "why": "Lansley 批评 Oliver 的做法是“说教无效”的例子→反推 Oliver 本人相信说教式推动能改善校餐→C。",
+     "trap": "注意题干 seemed to believe 问的是 Oliver 的信念，不是 Lansley 的评价；其余选项均与 Oliver 无关。"
+    },
+    {
+     "n": 44,
+     "stem": "Dinesh Bhugra suggested that",
+     "o": [],
+     "para": [],
+     "ans": "B",
+     "ev": "He also urged councils to impose \"fast-food-free zones\" around schools and hospitals – areas within which takeaways cannot open.",
+     "why": "Bhugra  urge 学校医院周边设快餐禁区→B。",
+     "trap": "D 的香烟式警告是 Stephenson/首段医生诉求；F 家长示范全文未提。"
+    },
+    {
+     "n": 45,
+     "stem": "A Department of Health spokesperson proposed that",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "This includes creating a new 'responsibility deal' with business, built on social responsibility, not state regulation.",
+     "why": "发言人主张与企业订“责任协议”，靠社会责任而非国家监管→G。",
+     "trap": "A/B/D 都是强制监管路线，与 not state regulation 直接矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "Who would have thought that, globally, the IT industry produces about the same volume of greenhouse gases as the world's airlines do – roughly 2 percent of all CO2 emissions?",
+    "Many everyday tasks take a surprising toll on the environment. A Google search can leak between 0.2 and 7.0 grams of CO2, depending on how many attempts are needed to get the \"right\" answer. To deliver results to its users quickly, then, Google has to maintain vast data centres around the world, packed with powerful computers. While producing large quantities of CO2, these computers emit a great deal of heat, so the centres need to be well air-conditioned, which uses even more energy.",
+    "However, Google and other big tech providers monitor their efficiency closely and make improvements. Monitoring is the first step on the road to reduction, but there is much more to be done, and not just by big companies."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>谁能想到，就全球而言，IT 产业排放的温室气体竟与全世界航空业相当——约占二氧化碳总排放量的 2%？</p><p>许多日常操作对环境造成的损耗令人吃惊。一次谷歌搜索可能排放 0.2 到 7.0 克二氧化碳，具体取决于需要尝试多少次才能得到“正确”答案。为了向用户快速返回结果，谷歌不得不在世界各地维护庞大的数据中心，里面装满了高性能计算机。这些计算机在产生大量二氧化碳的同时也放出大量热量，因此数据中心必须配备良好的空调，而这又消耗更多能源。</p><p>不过，谷歌和其他大型技术供应商都在密切监测自身能效并加以改进。监测是减排之路的第一步，但要做的事还有很多，而且不只是大公司的事。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose your cousin Li Ming has just been admitted to a university. Write him/her a letter to</p><p class=\"ind2\">1) congratulate him/her, and</p><p class=\"ind2\">2) give him/her suggestions on how to get prepared for university life.</p><p class=\"ind\">You should write about 100 words on ANSWER SHEET 2.</p><p class=\"ind\">Do not sign your own name at the end of the letter. Use “Zhang Wei” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Li Ming,</p><p>I was thrilled to learn that you have been admitted to your dream university. Please accept my warmest congratulations on this well-deserved success.</p><p>To get prepared for university life, I would like to offer two suggestions. First, make a study plan early: university learning relies on self-discipline, so previewing courses and reading beyond textbooks will help you adapt quickly. Second, learn to manage your time and life independently — join one or two clubs, but keep a balance between study and activities.</p><p>I am sure you will enjoy a fulfilling campus life. Congratulations again!</p><p>Yours sincerely,<br>Zhang Wei</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the following chart. In your writing, you should</p><p class=\"ind2\">1) interpret the chart and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write at least 150 words.</p><p class=\"ind\">Write your essay on ANSWER SHEET 2. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">2008、2009年国内轿车市场部分品牌市场份额示意图</div><div class=\"bar-row\"><span class=\"bar-label\">2008 国产品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:65%\"></span></span><span class=\"bar-val\">≈26%</span></div><div class=\"bar-row\"><span class=\"bar-label\">2008 日系品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:85%\"></span></span><span class=\"bar-val\">≈34%</span></div><div class=\"bar-row\"><span class=\"bar-label\">2008 美系品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:25%\"></span></span><span class=\"bar-val\">≈10%</span></div><div class=\"bar-row\"><span class=\"bar-label\">2009 国产品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:77.5%\"></span></span><span class=\"bar-val\">≈31%</span></div><div class=\"bar-row\"><span class=\"bar-label\">2009 日系品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:65%\"></span></span><span class=\"bar-val\">≈26%</span></div><div class=\"bar-row\"><span class=\"bar-label\">2009 美系品牌</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:25%\"></span></span><span class=\"bar-val\">≈10%</span></div><div class=\"chart-note\">柱长按 0–40% 同一比例绘制，数值为图柱读数。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The bar chart above shows the market shares of three car brands in China's domestic sedan market in 2008 and 2009. As is clearly shown, domestic brands climbed from slightly above 25% to over 30%, while Japanese brands dropped sharply from just below 35% to just above 25%. By contrast, American brands remained stable at slightly over 10%.</p><p>Several factors may account for this shift. On the one hand, the rising share of domestic brands reflects the improving quality and competitiveness of Chinese carmakers, which have won the trust of cost-conscious consumers. On the other hand, the decline of Japanese brands may be attributed to intensified competition and consumers' changing preferences.</p><p>In my view, this trend is encouraging, as it signals that national industries are gaining ground through innovation and better value. To maintain the momentum, domestic manufacturers should keep investing in technology and after-sales service, so as to secure a firmer foothold in the market.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2011_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2011 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2011_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

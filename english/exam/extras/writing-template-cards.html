@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作文模板速记卡 · 考研英语二</title>
+<style>
+  /* ===== 六套主题变量（与练习页同口径） ===== */
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --tag-line:#a8d4ae; --tag-bg:#dff2e1; --okbg:#d9f0e0;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* 磨玻璃底色晕 */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* 吸顶条 */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px; text-decoration:none; color:inherit}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .acts{display:flex; gap:8px; align-items:center}
+  button{cursor:pointer; font-family:inherit}
+  .acts button,.acts a.btn{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .acts button:hover,.acts a.btn:hover{border-color:var(--hover-line)}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  /* 主题面板：挂 body 下，避免嵌套玻璃失效 */
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge);
+    padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  /* 主体与玻璃卡 */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 60px}
+  h1{font-size:22px; letter-spacing:.5px; margin:4px 0 2px; text-align:center}
+  .page-sub{text-align:center; font-size:13px; color:var(--muted); margin:0 0 22px}
+  section{margin-bottom:30px; scroll-margin-top:80px}
+  h2{font-size:18px; margin:0 0 4px; letter-spacing:.3px}
+  .sec-sub{font-size:13px; color:var(--muted); margin:0 0 12px}
+  .card{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;
+    box-shadow:inset 0 1px 0 var(--glass-edge);
+  }
+  .card h3{margin:0 0 8px; font-size:15px; color:var(--accent)}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .en{font-family:Georgia,"Times New Roman",serif}
+  .letter p{font-family:Georgia,"Times New Roman",serif; font-size:16px; line-height:1.9; margin:0 0 10px}
+  .letter .cn{font-family:inherit; font-size:13px; color:var(--muted); line-height:1.7}
+  .hl{background:var(--tag-bg); border:1px solid var(--tag-line); border-radius:12px; padding:10px 14px; font-size:14px; margin:0 0 12px}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; font-size:14px}
+  th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+  th{font-size:12px; color:var(--muted); letter-spacing:.5px; white-space:nowrap}
+  td.en{font-family:Georgia,serif}
+  table.tight{min-width:430px}
+  ol.uni{margin:0; padding-left:22px}
+  ol.uni li{margin-bottom:6px; font-family:Georgia,serif; font-size:15.5px}
+  ul.tips{margin:0; padding-left:20px}
+  ul.tips li{margin-bottom:8px}
+  .ck{display:inline-flex; align-items:center; gap:6px}
+  .ck input{width:18px; height:18px; accent-color:var(--accent)}
+  /* 意群断句斜杠：默认隐藏，顶栏开关打开后显示 */
+  .sg{
+    display:none; font-style:normal; font-weight:600; color:var(--accent); opacity:.7;
+    margin:0 .34em 0 .1em; user-select:none; -webkit-user-select:none;
+  }
+  body.chunk-on .sg{display:inline}
+  .acts button.on{border-color:var(--accent); color:var(--accent); font-weight:600}
+  /* 点词释义 */
+  .w{cursor:pointer; border-radius:3px}
+  .w:hover{background:var(--opt-hover)}
+  .w.on{background:var(--tag-bg); box-shadow:0 0 0 1px var(--tag-line)}
+  .wbub{
+    display:none; position:fixed; z-index:60; max-width:260px;
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:10px; padding:8px 12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge);
+    font-size:14px; line-height:1.6;
+  }
+  .wbub.show{display:block}
+  .wbub b{font-family:Georgia,serif; margin-right:6px}
+  .wbub .ipa{color:var(--muted); font-size:12.5px; margin-right:6px}
+  .wbub .say{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:1px 9px; font-size:12px; vertical-align:1px;
+  }
+  .wbub .say:hover{border-color:var(--hover-line)}
+  .wbub .mean{display:block; margin-top:2px}
+  .tap-hint{text-align:center; font-size:12.5px; color:var(--muted); margin:-14px 0 22px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  footer a{color:var(--accent)}
+  @media (max-width:640px){
+    body{font-size:15.5px}
+    .card{padding:14px 14px}
+    h1{font-size:20px}
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .card,.themepanel{background:var(--card); background-image:none}
+    header.bar{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .card,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    body::before{display:none}
+    header.bar,.themepanel,.acts{display:none}
+    .card{background:#fff; background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; break-inside:avoid}
+    .wbub{display:none}
+    .w{cursor:auto; background:none; box-shadow:none}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('extras_write_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><b>作文模板速记卡</b><span>考研英语二 · 网页版</span></a>
+  <div class="acts">
+    <a class="btn" href="writing-template-cards.pdf"><span>PDF 版</span></a>
+    <button id="chunkBtn" aria-pressed="false">断句：关</button>
+    <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+  </div>
+</header>
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<main>
+  <h1>作文模板速记卡</h1>
+  <p class="page-sub">小作文三段 · 大作文三段 · 十句万能句 · 考场作战表</p>
+  <p class="tap-hint">点任意英文单词看音标与中文释义，点 🔊 听发音；再点一下或点别处收起；顶栏「断句」开关按意群显示 / 停顿线，再点全关</p>
+
+  <!-- ===== 一、小作文 ===== -->
+  <section>
+    <h2>一、小作文：书信 / Email（三段，约 100 词）</h2>
+    <p class="sec-sub">结构就是三句话：一句点明目的 → 两句展开内容 → 一句期待回复。落款一律 Li Ming。</p>
+    <div class="card letter">
+      <p>Dear Jack, <span class="cn">（称呼用题目给的名字，首字母大写，后加逗号）</span></p>
+      <p>I am writing<i class="sg">/</i> to express my sincere thanks<i class="sg">/</i> for the video you shared<i class="sg">/</i> about your family's trip in China.</p>
+      <p class="cn">第一段 · 一句说明写信目的，套下面「开头句切换表」</p>
+      <p>Honestly,<i class="sg">/</i> I was deeply impressed<i class="sg">/</i> by the scenery and the local food you captured,<i class="sg">/</i> and your family seemed<i class="sg">/</i> to be having a wonderful time.</p>
+      <p class="cn">第二段 · 2～3 句展开题目要求的两点，写细节才给分，别重复题目</p>
+      <p>I wonder<i class="sg">/</i> if you could tell me more<i class="sg">/</i> about which city impressed you most<i class="sg">/</i> and how you planned the route.<i class="sg">/</i> I would appreciate it<i class="sg">/</i> if you could also share some practical tips.</p>
+      <p class="cn">第三段 · 提出期待，比 Can you... 更稳</p>
+      <p>Looking forward to your reply.</p>
+      <p>Yours sincerely,<br>Li Ming</p>
+    </div>
+    <div class="card">
+      <h3>开头句切换表（只换第一句，后面照抄）</h3>
+      <div class="tblwrap"><table>
+        <tr><td><span>邀请</span></td><td class="en"><span>I am writing<i class="sg">/</i> to invite you to ...</span></td></tr>
+        <tr><td><span>感谢</span></td><td class="en"><span>I am writing<i class="sg">/</i> to express my sincere thanks<i class="sg">/</i> for ...</span></td></tr>
+        <tr><td><span>建议</span></td><td class="en"><span>I am writing<i class="sg">/</i> to offer some suggestions<i class="sg">/</i> regarding ...</span></td></tr>
+        <tr><td><span>道歉</span></td><td class="en"><span>I am writing<i class="sg">/</i> to apologize for ...</span></td></tr>
+        <tr><td><span>介绍 / 推荐</span></td><td class="en"><span>I am writing<i class="sg">/</i> to introduce ... / I am writing<i class="sg">/</i> to recommend ...</span></td></tr>
+        <tr><td><span>告知 / 通知</span></td><td class="en"><span>I am writing<i class="sg">/</i> to inform you<i class="sg">/</i> that ...</span></td></tr>
+      </table></div>
+      <p class="cn" style="font-size:13px;color:var(--muted);margin-top:10px">结尾句二选一：<span class="en">Looking forward<i class="sg">/</i> to your reply.</span> / <span class="en">Your prompt reply<i class="sg">/</i> would be greatly appreciated.</span></p>
+    </div>
+  </section>
+
+  <!-- ===== 二、大作文 ===== -->
+  <section>
+    <h2>二、大作文：图表描述（三段，约 150 词）</h2>
+    <p class="sec-sub">下面三篇完整示例＝填空骨架套三张「预测模拟图表」（AI 辅助学习 / 阅读方式 / 健康管理，数据仅供背练，非真题）：先整篇背示例，再对照填空。真考时横线处填图表里的项目名称，百分比照抄，不要自己算。数字按“最高→次高→最低”的顺序排。</p>
+    <div class="card letter">
+      <h3>完整示例① · 预测模拟图表：大学生 AI 辅助学习的主要用途</h3>
+      <p>The chart above<i class="sg">/</i> presents the results of a survey<i class="sg">/</i> concerning the main ways<i class="sg">/</i> college students use AI tools<i class="sg">/</i> in their studies.<i class="sg">/</i> As is clearly shown,<i class="sg">/</i> looking up words and sentences<i class="sg">/</i> accounts for the largest proportion<i class="sg">/</i> at 54.6%,<i class="sg">/</i> closely followed by polishing writing<i class="sg">/</i> at 54.5%,<i class="sg">/</i> while practicing listening and speaking<i class="sg">/</i> and organizing notes<i class="sg">/</i> make up 37.2% and 33.2% respectively.</p>
+      <p class="cn">第一段 · 描述：调查主题 + 四个项目名称，顺序最高→次高→最低；此处百分比为模拟数据，真考照抄真图</p>
+      <p>Several factors<i class="sg">/</i> may account for this phenomenon.<i class="sg">/</i> For one thing,<i class="sg">/</i> AI tools give instant answers,<i class="sg">/</i> so students can clear language problems<i class="sg">/</i> without waiting.<i class="sg">/</i> For another,<i class="sg">/</i> they are always available on phones,<i class="sg">/</i> which fits fragmented study time.<i class="sg">/</i> More importantly,<i class="sg">/</i> many students still lack confidence<i class="sg">/</i> in writing and speaking,<i class="sg">/</i> so they turn to AI<i class="sg">/</i> for quick feedback.</p>
+      <p class="cn">第二段 · 分析：三个原因各一句，解释“为什么前两项排得高”</p>
+      <p>In my view,<i class="sg">/</i> this trend is quite encouraging.<i class="sg">/</i> It is advisable<i class="sg">/</i> that we should use AI as a helper<i class="sg">/</i> rather than a replacement<i class="sg">/</i> for our own thinking.<i class="sg">/</i> Only in this way<i class="sg">/</i> can we make real progress<i class="sg">/</i> while enjoying the convenience of technology.</p>
+      <p class="cn">第三段 · 评论：肯定趋势 + 建议 + 展望；全文落在 140～165 区间</p>
+    </div>
+    <div class="card letter">
+      <h3>完整示例② · 预测模拟图表：大学生课外阅读方式</h3>
+      <p>The chart above<i class="sg">/</i> presents the results of a survey<i class="sg">/</i> concerning the ways<i class="sg">/</i> college students do extracurricular reading.<i class="sg">/</i> As is clearly shown,<i class="sg">/</i> reading digital books<i class="sg">/</i> accounts for the largest proportion<i class="sg">/</i> at 54.6%,<i class="sg">/</i> closely followed by reading printed books<i class="sg">/</i> at 54.5%,<i class="sg">/</i> while watching short knowledge videos<i class="sg">/</i> and listening to audio books<i class="sg">/</i> make up 37.2% and 33.2% respectively.</p>
+      <p class="cn">第一段 · 描述：调查主题 + 四个项目名称，顺序最高→次高→最低；此处百分比为模拟数据，真考照抄真图</p>
+      <p>Several factors<i class="sg">/</i> may account for this phenomenon.<i class="sg">/</i> For one thing,<i class="sg">/</i> digital books and short videos<i class="sg">/</i> are easy to reach on phones,<i class="sg">/</i> so students can read<i class="sg">/</i> in any free minute.<i class="sg">/</i> For another,<i class="sg">/</i> printed books still offer<i class="sg">/</i> a quiet and focused experience,<i class="sg">/</i> which many readers value.<i class="sg">/</i> More importantly,<i class="sg">/</i> audio books fit busy schedules,<i class="sg">/</i> because listening needs<i class="sg">/</i> no quiet corner or fixed time.</p>
+      <p class="cn">第二段 · 分析：三个原因各一句，解释“为什么前两项排得高”</p>
+      <p>In my view,<i class="sg">/</i> this trend is quite encouraging.<i class="sg">/</i> It is advisable<i class="sg">/</i> that we should set aside regular time<i class="sg">/</i> for deep reading<i class="sg">/</i> in whatever form we prefer.<i class="sg">/</i> Only in this way<i class="sg">/</i> can we keep the habit of thinking deeply<i class="sg">/</i> in a fragmented age.</p>
+      <p class="cn">第三段 · 评论：肯定趋势 + 建议 + 展望；全文落在 140～165 区间</p>
+    </div>
+    <div class="card letter">
+      <h3>完整示例③ · 预测模拟图表：居民保持健康的主要方式</h3>
+      <p>The chart above<i class="sg">/</i> presents the results of a survey<i class="sg">/</i> concerning the main ways<i class="sg">/</i> residents keep themselves healthy.<i class="sg">/</i> As is clearly shown,<i class="sg">/</i> doing regular sports<i class="sg">/</i> accounts for the largest proportion<i class="sg">/</i> at 54.6%,<i class="sg">/</i> closely followed by keeping a balanced diet<i class="sg">/</i> at 54.5%,<i class="sg">/</i> while taking health checkups<i class="sg">/</i> and getting enough sleep<i class="sg">/</i> make up 37.2% and 33.2% respectively.</p>
+      <p class="cn">第一段 · 描述：调查主题 + 四个项目名称，顺序最高→次高→最低；此处百分比为模拟数据，真考照抄真图</p>
+      <p>Several factors<i class="sg">/</i> may account for this phenomenon.<i class="sg">/</i> For one thing,<i class="sg">/</i> sports and a good diet cost little<i class="sg">/</i> and can be done every day,<i class="sg">/</i> so they suit most families.<i class="sg">/</i> For another,<i class="sg">/</i> public health campaigns<i class="sg">/</i> have made people realize<i class="sg">/</i> that prevention matters<i class="sg">/</i> more than treatment.<i class="sg">/</i> More importantly,<i class="sg">/</i> checkups and sleep<i class="sg">/</i> often need extra money or time,<i class="sg">/</i> which busy workers<i class="sg">/</i> do not always have.</p>
+      <p class="cn">第二段 · 分析：三个原因各一句，解释“为什么前两项排得高”</p>
+      <p>In my view,<i class="sg">/</i> this trend is quite encouraging.<i class="sg">/</i> It is advisable<i class="sg">/</i> that we should combine several healthy habits<i class="sg">/</i> instead of relying on only one.<i class="sg">/</i> Only in this way<i class="sg">/</i> can we stay strong<i class="sg">/</i> and face work and study with energy.</p>
+      <p class="cn">第三段 · 评论：肯定趋势 + 建议 + 展望；全文落在 140～165 区间</p>
+    </div>
+    <div class="card">
+      <h3>第一段 · 描述（2～3 句）</h3>
+      <p class="en">The chart above<i class="sg">/</i> presents the results of a survey<i class="sg">/</i> concerning ___.<i class="sg">/</i> As is clearly shown,<i class="sg">/</i> ___ accounts for the largest proportion<i class="sg">/</i> at 54.6%,<i class="sg">/</i> closely followed by ___<i class="sg">/</i> at 54.5%,<i class="sg">/</i> while ___ and ___<i class="sg">/</i> make up 37.2% and 33.2% respectively.</p>
+    </div>
+    <div class="card">
+      <h3>第二段 · 分析原因（3～4 句）</h3>
+      <p class="en">Several factors<i class="sg">/</i> may account for this phenomenon.<i class="sg">/</i> For one thing,<i class="sg">/</i> ___. For another,<i class="sg">/</i> ___. More importantly,<i class="sg">/</i> ___.</p>
+    </div>
+    <div class="card">
+      <h3>第三段 · 评论（2 句）</h3>
+      <p class="en">In my view,<i class="sg">/</i> this trend is quite encouraging.<i class="sg">/</i> It is advisable<i class="sg">/</i> that we should ___.<i class="sg">/</i> Only in this way<i class="sg">/</i> can we ___.</p>
+    </div>
+    <p class="hl">近三年 Part B 全是「百分比柱状图 + 中文标签」的调查题，这套骨架可直接套：2024 劳动实践课学生主要收获 | 2025 社区老年人日常休闲活动 | 2026 儿童户外活动看法调查</p>
+  </section>
+
+  <!-- ===== 三、十句万能句 ===== -->
+  <section>
+    <h2>三、十句万能句（今天必须默熟）</h2>
+    <div class="card">
+      <ol class="uni">
+        <li><span>As is vividly depicted<i class="sg">/</i> in the chart, ...</span></li>
+        <li><span>The figures reveal<i class="sg">/</i> that ...</span></li>
+        <li><span>Several factors<i class="sg">/</i> may account for this phenomenon.</span></li>
+        <li><span>This can be attributed<i class="sg">/</i> to the fact that ...</span></li>
+        <li><span>It goes without saying<i class="sg">/</i> that ...</span></li>
+        <li><span>In my view,<i class="sg">/</i> this trend is quite encouraging.</span></li>
+        <li><span>It is advisable<i class="sg">/</i> that we should ...</span></li>
+        <li><span>Only in this way<i class="sg">/</i> can we ...</span></li>
+        <li><span>I would appreciate it<i class="sg">/</i> if you could ...</span></li>
+        <li><span>I am looking forward<i class="sg">/</i> to your early reply.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 四、考场作战 ===== -->
+  <section>
+    <h2>四、考场作战 · 答题顺序与时间分配（180 分钟）</h2>
+    <p class="sec-sub">外语在初试第一天下午 14:00—17:00 ｜ 先写作文，先把 25 分锁住</p>
+    <div class="card">
+      <div class="tblwrap"><table class="tight">
+        <tr><th><span>序</span></th><th><span>题型</span></th><th><span>分值</span></th><th><span>限时</span></th><th><span>累计</span></th></tr>
+        <tr><td><span>1</span></td><td><span>小作文</span></td><td><span>10</span></td><td><span>15分钟</span></td><td><span>0:15</span></td></tr>
+        <tr><td><span>2</span></td><td><span>大作文</span></td><td><span>15</span></td><td><span>30分钟</span></td><td><span>0:45</span></td></tr>
+        <tr><td><span>3</span></td><td><span>阅读 Part A（4篇）</span></td><td><span>40</span></td><td><span>70分钟</span></td><td><span>1:55</span></td></tr>
+        <tr><td><span>4</span></td><td><span>新题型</span></td><td><span>10</span></td><td><span>15分钟</span></td><td><span>2:10</span></td></tr>
+        <tr><td><span>5</span></td><td><span>翻译</span></td><td><span>15</span></td><td><span>20分钟</span></td><td><span>2:30</span></td></tr>
+        <tr><td><span>6</span></td><td><span>完形填空</span></td><td><span>10</span></td><td><span>10分钟</span></td><td><span>2:40</span></td></tr>
+        <tr><td><span>—</span></td><td><span>涂卡+检查</span></td><td><span>—</span></td><td><span>20分钟</span></td><td><span>3:00</span></td></tr>
+      </table></div>
+      <p style="margin-top:10px;font-size:13.5px;color:var(--muted)">每个题型的“累计”时间是硬线：到点无论做没做完都要往后走。做完阅读立刻涂一次卡，不要留到最后。</p>
+    </div>
+  </section>
+
+  <!-- ===== 五、各题型打法 ===== -->
+  <section>
+    <h2>五、各题型打法</h2>
+    <div class="card"><h3>阅读 Part A（40 分，命脉）</h3>
+      <p>先读题干圈关键词、不看选项 → 回原文定位到 1~2 句 → 正确答案一定是对原文的同义改写。排除三类错项：绝对化（must / never / all）、范围扩大、偷换主体。题目顺序≈原文顺序，第2题不会出现在第1题前面。</p></div>
+    <div class="card"><h3>新题型（10 分）</h3>
+      <p>先扫 5 个选项划核心词 → 读空格前后句，找复现词和同义替换 → 拿不准的先跳过，最后用排除法收尾。</p></div>
+    <div class="card"><h3>翻译（15 分）</h3>
+      <p>先通读整段定主题，再逐句译。长句先找主谓宾，定语从句拆成独立短句；被动句改主动或无主句。按句给分，宁可朴素也别漏译，不会的词按上下文猜，不留空。</p></div>
+    <div class="card"><h3>完形（10 分，每题 0.5）</h3>
+      <p>只靠三招：逻辑关系词（however / therefore / besides / instead）、固定搭配、上下文原词复现。先做有把握的 12～15 题，剩下统一涂同一个字母，不要逐题纠结。</p></div>
+    <div class="card"><h3>作文（25 分）</h3>
+      <p>先写作文再写阅读，趁脑子清醒拿分。两篇都不写标题；小作文 90～110 词、大作文 140～165 词；字迹工整、尽量不涂改。</p></div>
+  </section>
+
+  <!-- ===== 六、写作红线 ===== -->
+  <section>
+    <h2>六、写作红线（踩一条就白丢分）</h2>
+    <div class="card">
+      <ul class="tips">
+        <li><span>① 落款一律 Li Ming，绝不写真实姓名；</span></li>
+        <li><span>② 不写标题——题目没要求，写了不加分还占字数；</span></li>
+        <li><span>③ 称呼用题目给的名字，结尾固定 Yours sincerely，+换行 Li Ming；</span></li>
+        <li><span>④ 图表百分比照抄，不自己加总、不改数字；</span></li>
+        <li><span>⑤ 时间不够时优先保大作文完整三段，小作文可压到 12 分钟。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 七、保温 ===== -->
+  <section>
+    <h2>七、最后两天保温与考前 1 小时</h2>
+    <div class="card">
+      <p>这两天每天 40 分钟就够，主力给数学和专业课：睡前 20 分钟闭卷默写两篇模板，另读 1 篇做过的真题阅读；不背新词、不做新题。</p>
+      <p>考前一晚（政治考完那晚）：不翻英语，只花 30 分钟默写模板，然后早睡。</p>
+      <p>进考场前 1 小时：只看本卡第一页和十句万能句，不做任何新题。</p>
+    </div>
+  </section>
+
+  <!-- ===== 八、默写打卡 ===== -->
+  <section>
+    <h2>八、今明两天默写打卡</h2>
+    <p class="sec-sub">勾选保存在本机浏览器，刷新不丢。</p>
+    <div class="card">
+      <div class="tblwrap"><table class="tight">
+        <tr><th><span>默写内容</span></th><th><span>今天</span></th><th><span>明天</span></th></tr>
+        <tr><td><span>小作文全文（三段 + 落款 Li Ming）</span></td><td><label class="ck"><input type="checkbox" data-ck="a1"></label></td><td><label class="ck"><input type="checkbox" data-ck="a2"></label></td></tr>
+        <tr><td><span>大作文三段骨架（描述 / 分析 / 评论）</span></td><td><label class="ck"><input type="checkbox" data-ck="b1"></label></td><td><label class="ck"><input type="checkbox" data-ck="b2"></label></td></tr>
+        <tr><td><span>十句万能句</span></td><td><label class="ck"><input type="checkbox" data-ck="c1"></label></td><td><label class="ck"><input type="checkbox" data-ck="c2"></label></td></tr>
+        <tr><td><span>开头句 6 种切换</span></td><td><label class="ck"><input type="checkbox" data-ck="d1"></label></td><td><label class="ck"><input type="checkbox" data-ck="d2"></label></td></tr>
+        <tr><td><span>考场时间分配：15 / 30 / 70 / 15 / 20 / 10</span></td><td><label class="ck"><input type="checkbox" data-ck="e1"></label></td><td><label class="ck"><input type="checkbox" data-ck="e2"></label></td></tr>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>考研英语二 · 真题练习 ｜ </span><a href="writing-template-cards.pdf"><span>下载 PDF 版</span></a><span> ｜ </span><a href="../"><span>返回站点首页</span></a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'extras_write_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+(function(){
+  /* 意群断句开关：一键全开/全关，状态存本机 */
+  var K = 'extras_write_chunk';
+  var btn = document.getElementById('chunkBtn');
+  function apply(on){
+    document.body.classList.toggle('chunk-on', on);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '断句：开' : '断句：关';
+    try{ localStorage.setItem(K, on ? '1' : '0'); }catch(e){}
+  }
+  var init = false;
+  try{ init = localStorage.getItem(K) === '1'; }catch(e){}
+  apply(init);
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    apply(!document.body.classList.contains('chunk-on'));
+  });
+})();
+(function(){
+  /* 默写打卡本地保存 */
+  var K = 'extras_write_ck';
+  var boxes = document.querySelectorAll('input[data-ck]');
+  var st = {};
+  try{ st = JSON.parse(localStorage.getItem(K) || '{}'); }catch(e){}
+  for(var i=0;i<boxes.length;i++){
+    var b = boxes[i];
+    b.checked = !!st[b.getAttribute('data-ck')];
+    b.addEventListener('change', function(){
+      st[this.getAttribute('data-ck')] = this.checked;
+      try{ localStorage.setItem(K, JSON.stringify(st)); }catch(e){}
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  /* 点词释义：138 词全覆盖，气泡为磨玻璃材质 */
+  var D = {
+    "a":"一个（不定冠词）","about":"关于；大约","above":"上面（the chart above 上面的图表）",
+    "account":"account for 占…比例；解释","accounts":"accounts for 占…比例（三单）",
+    "advisable":"明智的；可取的","all":"全部","also":"也","am":"是（be 动词）","and":"和；并且",
+    "another":"另一个（for another 其次）","apologize":"道歉","appreciate":"感激；欣赏",
+    "appreciated":"被感激（would be appreciated 将不胜感激）","as":"正如（as is shown 正如所示）",
+    "at":"在（at 54.6% 占 54.6%）","attributed":"被归因（be attributed to 归因于）",
+    "b":"B（Part B / 选项 B 的标号）","be":"是；成为","besides":"此外；而且","by":"被；由（followed by 紧随其后）",
+    "can":"能；可以","captured":"捕捉；拍摄（capture 的过去式）","chart":"图表","china":"中国",
+    "city":"城市","clearly":"清楚地","closely":"紧密地（closely followed by 紧随其后）",
+    "concerning":"关于","could":"能（can 的委婉式）","dear":"亲爱的（称呼）","deeply":"深深地",
+    "depicted":"被描绘（as is depicted 如图所示）","early":"早的","email":"电子邮件",
+    "encouraging":"令人鼓舞的","express":"表达","fact":"事实（the fact that …的事实）",
+    "factors":"因素（复数）","family":"家庭；家人","family's":"家人的（所有格）",
+    "figures":"数字；数据","followed":"跟随（followed by 其次是）","food":"食物","for":"为了；对于",
+    "forward":"向前（look forward to 期待）","goes":"走（it goes without saying 不用说）",
+    "greatly":"非常","having":"有着（having a wonderful time 玩得很开心）","honestly":"老实说；说实话",
+    "how":"如何","however":"然而","i":"我","if":"是否；如果","importantly":"重要地（more importantly 更重要的是）",
+    "impressed":"印象深刻的（be impressed by 对…印象深刻）","in":"在…里","inform":"通知；告知",
+    "instead":"代替；反而","introduce":"介绍","invite":"邀请","is":"是","it":"它",
+    "jack":"杰克（人名）","largest":"最大的（large 的最高级）","li":"李（姓氏）","local":"当地的",
+    "looking":"看（looking forward to 期待）","make":"做（make up 构成）","may":"可能",
+    "me":"我（宾格）","ming":"明（名字）","more":"更多","most":"最","must":"必须",
+    "my":"我的","never":"从不","of":"…的（所属）","offer":"提供；提出","one":"一个（for one thing 一方面）",
+    "only":"只有","part":"部分（Part A / Part B 节）","phenomenon":"现象","planned":"规划（plan 的过去式）",
+    "practical":"实用的","presents":"展示；呈现（动词三单）","prompt":"迅速的；及时的",
+    "proportion":"比例；占比","quite":"相当","recommend":"推荐","regarding":"关于",
+    "reply":"回复","respectively":"分别地","results":"结果","reveal":"揭示；显示",
+    "route":"路线；行程","saying":"说（it goes without saying 不言而喻）","scenery":"风景",
+    "seemed":"似乎（seem 的过去式）","several":"几个","share":"分享","shared":"分享（过去式）",
+    "should":"应该","shown":"被展示（as is shown 正如所示）","sincere":"真诚的",
+    "sincerely":"真诚地（Yours sincerely 您真诚的）","some":"一些","suggestions":"建议（复数）",
+    "survey":"调查","tell":"告诉","thanks":"感谢","that":"那个；引导从句","the":"这（定冠词）",
+    "therefore":"因此","thing":"事情（for one thing 一方面）","this":"这","time":"时间",
+    "tips":"小贴士；建议（复数）","to":"去；向（不定式标记）","trend":"趋势","trip":"旅行",
+    "up":"向上（make up 构成）","video":"视频","view":"观点（in my view 在我看来）",
+    "vividly":"生动地","was":"是（is 的过去式）","way":"方式（in this way 只有这样）",
+    "we":"我们","which":"哪个","while":"而；虽然","without":"没有（without saying 不用说）",
+    "wonder":"想知道（I wonder if 我想知道是否）","wonderful":"极好的","would":"会（委婉/假设）",
+    "writing":"写（write 的现在分词）","you":"你；你们","your":"你的；你们的","yours":"你的（Yours sincerely 您真诚的）",
+    /* 三篇预测示例词表（含沿用词） */
+    "always":"总是","are":"是（be 动词复数）","busy":"忙碌的","college":"大学（college students 大学生）",
+    "combine":"结合；组合","confidence":"信心","cost":"花费；成本","do":"做；助动词（do not 不）",
+    "doing":"做（动名词）","easy":"容易的","face":"面对","good":"好的","have":"有","healthy":"健康的",
+    "keep":"保持","listening":"听（动名词）","little":"少；少量","main":"主要的","needs":"需要（三单）",
+    "not":"不","often":"经常","on":"在…上（rely on 依赖）","or":"或者","relying":"依赖（rely on 的现在分词）",
+    "sleep":"睡眠","so":"所以","sports":"运动（复数）","students":"学生（复数）","study":"学习",
+    "use":"使用","ways":"方式（复数）","with":"和；与",
+    "age":"时代；年龄","ai":"人工智能（AI）","answers":"答案（复数）","any":"任何",
+    "aside":"在旁边（set aside 留出）","audio":"音频的","available":"可获得的；有空的",
+    "balanced":"均衡的","because":"因为","books":"书（复数）","campaigns":"运动；宣传活动（复数）",
+    "checkups":"体检（复数）","clear":"清除；解决（动词）","convenience":"便利","corner":"角落",
+    "day":"天；白天","deep":"深的","diet":"饮食","digital":"数字的","done":"被做（do 的过去分词）",
+    "energy":"精力；能量","enjoying":"享受（动名词）","enough":"足够的","every":"每个",
+    "experience":"体验；经验","extra":"额外的","extracurricular":"课外的","families":"家庭（复数）",
+    "feedback":"反馈","fit":"适合","fits":"适合（三单）","fixed":"固定的","focused":"专注的",
+    "form":"形式","fragmented":"碎片化的","free":"空闲的；自由的","getting":"获得（动名词）",
+    "give":"给","habit":"习惯","habits":"习惯（复数）","health":"健康","helper":"帮手",
+    "instant":"即时的","keeping":"保持（动名词）","knowledge":"知识","lack":"缺乏","language":"语言",
+    "made":"使；做（make 的过去式/分词）","many":"许多","matters":"要紧；重要（三单）",
+    "minute":"分钟","money":"钱","need":"需要","no":"没有；不","notes":"笔记（复数）",
+    "organizing":"整理；组织（动名词）","our":"我们的","own":"自己的","people":"人们",
+    "phones":"手机（复数）","polishing":"润色（动名词）","practicing":"练习（动名词）",
+    "prefer":"更喜欢","prevention":"预防","printed":"印刷的；纸质的","problems":"问题（复数）",
+    "progress":"进步","public":"公共的","quick":"快的","quiet":"安静的","rather":"相当（rather than 而不是）",
+    "reach":"触及；获取","read":"读","readers":"读者（复数）","reading":"阅读","real":"真正的",
+    "realize":"意识到","regular":"规律的；定期的","replacement":"替代；替代品",
+    "residents":"居民（复数）","schedules":"日程（复数）","sentences":"句子（复数）",
+    "set":"放置（set aside 留出）","short":"短的","speaking":"说（动名词）","stay":"保持；停留",
+    "still":"仍然","strong":"强壮的","studies":"学业（复数）","suit":"适合","taking":"做；接受（动名词）",
+    "technology":"科技","than":"比（比较）","their":"他们的","themselves":"他们自己","they":"他们",
+    "thinking":"思考","tools":"工具（复数）","treatment":"治疗","turn":"转（turn to 求助于）",
+    "value":"重视；价值","videos":"视频（复数）","waiting":"等待（动名词）","watching":"观看（动名词）",
+    "whatever":"无论什么","words":"词；单词（复数）","work":"工作","workers":"工作者；工人（复数）"
+  };
+  var root = document.querySelector('main');
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      if(!n.nodeValue || !/[A-Za-z]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement;
+      if(!p || p.closest('textarea,script,style')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var frag = document.createDocumentFragment();
+    var parts = n.nodeValue.split(/([A-Za-z][A-Za-z'’-]*)/g);
+    parts.forEach(function(t){
+      if(!t) return;
+      if(/^[A-Za-z]/.test(t)){
+        var s = document.createElement('span');
+        s.className = 'w';
+        s.setAttribute('data-w', t.toLowerCase());
+        s.textContent = t;
+        frag.appendChild(s);
+      }else{
+        frag.appendChild(document.createTextNode(t));
+      }
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+  var bub = document.createElement('div');
+  bub.className = 'wbub';
+  document.body.appendChild(bub);
+  var cur = null;
+  function hide(){
+    bub.classList.remove('show');
+    if(cur){ cur.classList.remove('on'); cur = null; }
+  }
+  /* 美式 IPA 音标，与 D 同键 */
+  var P = {
+    "a":"/ə/","about":"/əˈbaʊt/","above":"/əˈbʌv/","account":"/əˈkaʊnt/","accounts":"/əˈkaʊnts/",
+    "advisable":"/ədˈvaɪzəbl/","all":"/ɔːl/","also":"/ˈɔːlsoʊ/","am":"/æm/","and":"/ænd/",
+    "another":"/əˈnʌðər/","apologize":"/əˈpɑːlədʒaɪz/","appreciate":"/əˈpriːʃieɪt/",
+    "appreciated":"/əˈpriːʃieɪtɪd/","as":"/æz/","at":"/æt/","attributed":"/əˈtrɪbjuːtɪd/",
+    "b":"/biː/","be":"/biː/","besides":"/bɪˈsaɪdz/","by":"/baɪ/","can":"/kæn/",
+    "captured":"/ˈkæptʃərd/","chart":"/tʃɑːrt/","china":"/ˈtʃaɪnə/","city":"/ˈsɪti/",
+    "clearly":"/ˈklɪrli/","closely":"/ˈkloʊsli/","concerning":"/kənˈsɜːrnɪŋ/","could":"/kʊd/",
+    "dear":"/dɪr/","deeply":"/ˈdiːpli/","depicted":"/dɪˈpɪktɪd/","early":"/ˈɜrli/",
+    "email":"/ˈiːmeɪl/","encouraging":"/ɪnˈkɜːrɪdʒɪŋ/","express":"/ɪkˈspres/","fact":"/fækt/",
+    "factors":"/ˈfæktərz/","family":"/ˈfæməli/","family's":"/ˈfæməliz/","figures":"/ˈfɪɡjərz/",
+    "followed":"/ˈfɑːloʊd/","food":"/fuːd/","for":"/fɔːr/","forward":"/ˈfɔːrwərd/",
+    "goes":"/ɡoʊz/","greatly":"/ˈɡreɪtli/","having":"/ˈhævɪŋ/","honestly":"/ˈɑːnɪstli/",
+    "how":"/haʊ/","however":"/haʊˈevər/","i":"/aɪ/","if":"/ɪf/","importantly":"/ɪmˈpɔːrtntli/",
+    "impressed":"/ɪmˈprest/","in":"/ɪn/","inform":"/ɪnˈfɔːrm/","instead":"/ɪnˈsted/",
+    "introduce":"/ˌɪntrəˈduːs/","invite":"/ɪnˈvaɪt/","is":"/ɪz/","it":"/ɪt/","jack":"/dʒæk/",
+    "largest":"/ˈlɑːrdʒɪst/","li":"/liː/","local":"/ˈloʊkl/","looking":"/ˈlʊkɪŋ/",
+    "make":"/meɪk/","may":"/meɪ/","me":"/miː/","ming":"/mɪŋ/","more":"/mɔːr/","most":"/moʊst/",
+    "must":"/mʌst/","my":"/maɪ/","never":"/ˈnevər/","of":"/ʌv/","offer":"/ˈɔːfər/",
+    "one":"/wʌn/","only":"/ˈoʊnli/","part":"/pɑːrt/","phenomenon":"/fəˈnɑːmɪnən/",
+    "planned":"/plænd/","practical":"/ˈpræktɪkl/","presents":"/prɪˈzents/","prompt":"/prɑːmpt/",
+    "proportion":"/prəˈpɔːrʃn/","quite":"/kwaɪt/","recommend":"/ˌrekəˈmend/",
+    "regarding":"/rɪˈɡɑːrdɪŋ/","reply":"/rɪˈplaɪ/","respectively":"/rɪˈspektɪvli/",
+    "results":"/rɪˈzʌlts/","reveal":"/rɪˈviːl/","route":"/ruːt/","saying":"/ˈseɪɪŋ/",
+    "scenery":"/ˈsiːnəri/","seemed":"/siːmd/","several":"/ˈsevrəl/","share":"/ʃer/",
+    "shared":"/ʃerd/","should":"/ʃʊd/","shown":"/ʃoʊn/","sincere":"/sɪnˈsɪr/",
+    "sincerely":"/sɪnˈsɪrli/","some":"/sʌm/","suggestions":"/səɡˈdʒestʃənz/",
+    "survey":"/ˈsɜːrveɪ/","tell":"/tel/","thanks":"/θæŋks/","that":"/ðæt/","the":"/ðə/",
+    "therefore":"/ˈðerfɔːr/","thing":"/θɪŋ/","this":"/ðɪs/","time":"/taɪm/","tips":"/tɪps/",
+    "to":"/tuː/","trend":"/trend/","trip":"/trɪp/","up":"/ʌp/","video":"/ˈvɪdioʊ/",
+    "view":"/vjuː/","vividly":"/ˈvɪvɪdli/","was":"/wʌz/","way":"/weɪ/","we":"/wiː/",
+    "which":"/wɪtʃ/","while":"/waɪl/","without":"/wɪˈðaʊt/","wonder":"/ˈwʌndər/",
+    "wonderful":"/ˈwʌndərfl/","would":"/wʊd/","writing":"/ˈraɪtɪŋ/","you":"/juː/",
+    "your":"/jɔːr/","yours":"/jɔːrz/",
+    /* 三篇预测示例词表（含沿用词） */
+    "always":"/ˈɔːlweɪz/","are":"/ɑːr/","busy":"/ˈbɪzi/","college":"/ˈkɑːlɪdʒ/",
+    "combine":"/kəmˈbaɪn/","confidence":"/ˈkɑːnfɪdəns/","cost":"/kɔːst/","do":"/duː/",
+    "doing":"/ˈduːɪŋ/","easy":"/ˈiːzi/","face":"/feɪs/","good":"/ɡʊd/","have":"/hæv/","healthy":"/ˈhelθi/",
+    "keep":"/kiːp/","listening":"/ˈlɪsnɪŋ/","little":"/ˈlɪtl/","main":"/meɪn/","needs":"/niːdz/",
+    "not":"/nɑːt/","often":"/ˈɔːfn/","on":"/ɑːn/","or":"/ɔːr/","relying":"/rɪˈlaɪɪŋ/",
+    "sleep":"/sliːp/","so":"/soʊ/","sports":"/spɔːrts/","students":"/ˈstuːdnts/","study":"/ˈstʌdi/",
+    "use":"/juːz/","ways":"/weɪz/","with":"/wɪð/",
+    "age":"/eɪdʒ/","ai":"/ˌeɪ ˈaɪ/","answers":"/ˈænsərz/","any":"/ˈeni/",
+    "aside":"/əˈsaɪd/","audio":"/ˈɔːdioʊ/","available":"/əˈveɪləbl/",
+    "balanced":"/ˈbælənst/","because":"/bɪˈkɔːz/","books":"/bʊks/","campaigns":"/kæmˈpeɪnz/",
+    "checkups":"/ˈtʃekʌps/","clear":"/klɪr/","convenience":"/kənˈviːniəns/","corner":"/ˈkɔːrnər/",
+    "day":"/deɪ/","deep":"/diːp/","diet":"/ˈdaɪət/","digital":"/ˈdɪdʒɪtl/","done":"/dʌn/",
+    "energy":"/ˈenərdʒi/","enjoying":"/ɪnˈdʒɔɪɪŋ/","enough":"/ɪˈnʌf/","every":"/ˈevri/",
+    "experience":"/ɪkˈspɪriəns/","extra":"/ˈekstrə/","extracurricular":"/ˌekstrəkəˈrɪkjələr/",
+    "families":"/ˈfæməliz/","feedback":"/ˈfiːdbæk/","fit":"/fɪt/","fits":"/fɪts/","fixed":"/fɪkst/",
+    "focused":"/ˈfoʊkəst/","form":"/fɔːrm/","fragmented":"/ˈfræɡməntɪd/","free":"/friː/",
+    "getting":"/ˈɡetɪŋ/","give":"/ɡɪv/","habit":"/ˈhæbɪt/","habits":"/ˈhæbɪts/","health":"/helθ/",
+    "helper":"/ˈhelpər/","instant":"/ˈɪnstənt/","keeping":"/ˈkiːpɪŋ/","knowledge":"/ˈnɑːlɪdʒ/",
+    "lack":"/læk/","language":"/ˈlæŋɡwɪdʒ/","made":"/meɪd/","many":"/ˈmeni/","matters":"/ˈmætərz/",
+    "minute":"/ˈmɪnɪt/","money":"/ˈmʌni/","need":"/niːd/","no":"/noʊ/","notes":"/noʊts/",
+    "organizing":"/ˈɔːrɡənaɪzɪŋ/","our":"/ɑːr/","own":"/oʊn/","people":"/ˈpiːpl/",
+    "phones":"/foʊnz/","polishing":"/ˈpɑːlɪʃɪŋ/","practicing":"/ˈpræktɪsɪŋ/",
+    "prefer":"/prɪˈfɜːr/","prevention":"/prɪˈvenʃn/","printed":"/ˈprɪntɪd/","problems":"/ˈprɑːbləmz/",
+    "progress":"/ˈprɑːɡres/","public":"/ˈpʌblɪk/","quick":"/kwɪk/","quiet":"/ˈkwaɪət/","rather":"/ˈræðər/",
+    "reach":"/riːtʃ/","read":"/riːd/","readers":"/ˈriːdərz/","reading":"/ˈriːdɪŋ/","real":"/ˈriːəl/",
+    "realize":"/ˈriːəlaɪz/","regular":"/ˈreɡjələr/","replacement":"/rɪˈpleɪsmənt/",
+    "residents":"/ˈrezɪdənts/","schedules":"/ˈskedʒuːlz/","sentences":"/ˈsentənsɪz/",
+    "set":"/set/","short":"/ʃɔːrt/","speaking":"/ˈspiːkɪŋ/","stay":"/steɪ/",
+    "still":"/stɪl/","strong":"/strɔːŋ/","studies":"/ˈstʌdiz/","suit":"/suːt/","taking":"/ˈteɪkɪŋ/",
+    "technology":"/tekˈnɑːlədʒi/","than":"/ðæn/","their":"/ðer/","themselves":"/ðəmˈselvz/","they":"/ðeɪ/",
+    "thinking":"/ˈθɪŋkɪŋ/","tools":"/tuːlz/","treatment":"/ˈtriːtmənt/","turn":"/tɜːrn/",
+    "value":"/ˈvæljuː/","videos":"/ˈvɪdioʊz/","waiting":"/ˈweɪtɪŋ/","watching":"/ˈwɑːtʃɪŋ/",
+    "whatever":"/wʌtˈevər/","words":"/wɜːrdz/","work":"/wɜːrk/","workers":"/ˈwɜːrkərz/"
+  };
+  /* 发音：有道美音音频，失败回退系统 TTS */
+  function tts(w){
+    if(!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+  function play(w){
+    var base = w.replace(/'s$/, '');
+    try{
+      var a = new Audio('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(base) + '&type=2');
+      a.onerror = function(){ tts(base); };
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){ tts(base); });
+    }catch(e){ tts(base); }
+  }
+  function show(span){
+    var w = span.getAttribute('data-w');
+    var m = D[w] || D[w.replace(/'s$/, '')] || '暂无注释';
+    bub.textContent = '';
+    var b = document.createElement('b'); b.textContent = w;
+    var ip = document.createElement('span'); ip.className = 'ipa'; ip.textContent = P[w] || '';
+    var say = document.createElement('button'); say.className = 'say'; say.type = 'button';
+    say.textContent = '🔊'; say.setAttribute('aria-label', '播放发音');
+    say.addEventListener('click', function(e){ e.stopPropagation(); play(w); });
+    var sp = document.createElement('span'); sp.className = 'mean'; sp.textContent = m;
+    bub.appendChild(b); bub.appendChild(ip); bub.appendChild(say); bub.appendChild(sp);
+    bub.classList.add('show');
+    var r = span.getBoundingClientRect();
+    var bw = bub.offsetWidth, bh = bub.offsetHeight;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), window.innerWidth - bw - 8);
+    var top = r.top - bh - 8;
+    if(top < 8) top = r.bottom + 8;
+    bub.style.left = left + 'px';
+    bub.style.top = top + 'px';
+    if(cur) cur.classList.remove('on');
+    cur = span; span.classList.add('on');
+  }
+  root.addEventListener('click', function(e){
+    var s = e.target.closest('.w');
+    if(!s) return;
+    e.stopPropagation();
+    if(cur === s) hide(); else show(s);
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.wbub')) hide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, {passive:true});
+  window.addEventListener('resize', hide);
+})();
+</script>
+</body>
+</html>

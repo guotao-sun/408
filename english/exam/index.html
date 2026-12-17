@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="考研英语二历年真题 PDF（2010–2026）与在线交互练习：点选项即判分，逐题中文解析。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>考研英语二 · 真题练习</title>
+<style>
+  /* ===== 设计变量：浅色 / 深色 ===== */
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#f5f5f7;
+    --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+    --accent:#0071e3; --accent-soft:rgba(0,113,227,.1);
+    --border:rgba(0,0,0,.08); --border-strong:rgba(0,0,0,.16);
+    --nav-bg:rgba(255,255,255,.65);
+    --glass:rgba(255,255,255,.6);
+    --glass-edge:rgba(255,255,255,.6);
+    --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+    --shadow-md:0 2px 6px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08);
+    --shadow-lg:0 4px 12px rgba(0,0,0,.06),0 24px 48px rgba(0,0,0,.12);
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e;
+      --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+      --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+      --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.22);
+      --nav-bg:rgba(22,22,23,.65);
+      --glass:rgba(28,28,30,.55);
+      --glass-edge:rgba(255,255,255,.12);
+      --wash-a:rgba(41,151,255,.22); --wash-b:rgba(191,90,242,.18);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 2px 6px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.45);
+      --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55);
+    }
+  }
+
+  /* ===== 基础：系统字体、正文行距 ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:100%/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a{color:inherit; text-decoration:none}
+  /* ===== 磨玻璃：固定底色晕，供半透明卡片透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:60rem; margin:0 auto; padding:0 1.25rem}
+
+  /* ===== 吸顶半透明导航：内容从下方滚过 ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s var(--ease), background .3s var(--ease);
+  }
+  .nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; max-width:60rem; margin:0 auto}
+  .brand{display:inline-flex; align-items:center; gap:.5rem; font-weight:650; font-size:.95rem; letter-spacing:-.01em}
+  .brand svg{color:var(--accent)}
+  .nav-links{display:flex; align-items:center; gap:.25rem}
+  .navlink{
+    display:inline-flex; align-items:center; padding:.35rem .65rem; border-radius:8px;
+    font-size:.85rem; color:var(--text-2);
+    transition:color .2s, background .2s, transform .1s ease-out;
+  }
+  .navlink:hover{color:var(--text); background:var(--accent-soft)}
+  .navlink:active{transform:scale(.97)}
+
+  /* ===== 入场：轻微上浮，克制无回弹 ===== */
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .rise{animation:rise .55s var(--ease) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+
+  /* ===== Hero：大标题负字距、紧行距 ===== */
+  .hero{padding:4.25rem 0 2.75rem}
+  .badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-size:.78rem; font-weight:550; letter-spacing:.01em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.3rem .8rem; border-radius:999px;
+  }
+  h1{
+    margin:.9rem 0 0; font-size:clamp(2.4rem,7vw,3.6rem);
+    line-height:1.05; letter-spacing:-.02em; font-weight:700; font-optical-sizing:auto;
+  }
+  .lead{margin:1rem 0 0; max-width:34rem; font-size:clamp(1rem,2.5vw,1.15rem); line-height:1.6; color:var(--text-2)}
+  .cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.45rem;
+    padding:.8rem 1.5rem; border-radius:999px; font-size:.95rem; font-weight:600;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s;
+  }
+  .btn:active{transform:scale(.97); transition:transform .1s ease-out}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:var(--shadow-md)}
+  .btn-ghost{border:1px solid var(--border-strong); color:var(--text)}
+  .btn-ghost:hover{background:var(--surface); transform:translateY(-1px)}
+
+  /* ===== 区块 ===== */
+  section{scroll-margin-top:4.5rem; margin-top:3.25rem}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  h2{margin:0; font-size:1.35rem; font-weight:650; letter-spacing:-.015em; line-height:1.2}
+  .sec-sub{font-size:.85rem; color:var(--text-3)}
+
+  /* ===== 练习主卡：大表面 = 更厚阴影 ===== */
+  .feature{
+    display:block; margin-top:1.25rem; padding:1.75rem 1.5rem;
+    background:var(--surface); border:1px solid var(--border); border-radius:1.25rem;
+    box-shadow:var(--shadow-md);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  }
+  .feature:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--border-strong)}
+  .feature:active{transform:scale(.97); transition:transform .1s ease-out}
+  .feature-top{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+  .feature-title{font-size:1.2rem; font-weight:650; letter-spacing:-.01em}
+  .arrow{
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+    width:2.1rem; height:2.1rem; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
+    transition:transform .3s var(--ease);
+  }
+  .feature:hover .arrow{transform:translateX(3px)}
+  .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem}
+  .chip{
+    font-size:.75rem; color:var(--text-2);
+    background:var(--surface-2); border:1px solid var(--border);
+    padding:.25rem .7rem; border-radius:999px;
+  }
+  .feature-desc{margin:.9rem 0 0; font-size:.9rem; line-height:1.6; color:var(--text-2)}
+
+  /* ===== 真题年份网格 ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:.75rem; margin-top:1.25rem}
+  .tile{
+    position:relative; display:flex; flex-direction:column;
+    padding:1rem 1.5rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow-sm);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .tile:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+  .tile:active{transform:scale(.97); transition:transform .1s ease-out}
+  .year{font-size:1.3rem; font-weight:650; letter-spacing:-.01em; line-height:1.2}
+  .tile-label{margin-top:.15rem; font-size:.78rem; color:var(--text-3)}
+  .tag{
+    align-self:flex-start; margin-top:.65rem;
+    font-size:.68rem; font-weight:600; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.15rem .5rem; border-radius:6px;
+  }
+  .new{
+    position:absolute; top:1rem; right:1.5rem;
+    font-size:.65rem; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); padding:.1rem .45rem; border-radius:999px;
+  }
+
+  /* ===== 说明与页脚 ===== */
+  .note{
+    display:flex; gap:.75rem; align-items:flex-start;
+    margin-top:3rem; padding:1rem 1.25rem;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:1rem;
+    font-size:.85rem; line-height:1.6; color:var(--text-2);
+  }
+  .note svg{flex-shrink:0; margin-top:.15rem; color:var(--text-3)}
+  /* ===== 磨玻璃卡片：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .tile,.note{
+    background-color:var(--glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 var(--glass-edge);
+  }
+  .tile:hover{box-shadow:var(--shadow-md), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .tile,.note{background:var(--surface); background-image:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+  }
+  footer{
+    margin-top:3rem; border-top:1px solid var(--border);
+    padding:2rem 0 2.75rem; font-size:.8rem; color:var(--text-3);
+  }
+  .foot-in{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  footer a{color:var(--text-2); transition:color .2s}
+  footer a:hover{color:var(--accent)}
+
+  /* ===== 无障碍：减弱动效 / 减弱透明 / 高对比 ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rise{animation:fade .2s ease both}
+    .feature,.tile,.btn,.navlink,.arrow{transition:opacity .2s ease}
+    .feature:hover,.tile:hover,.btn:hover,.feature:hover .arrow{transform:none}
+    .feature:active,.tile:active,.btn:active,.navlink:active{transform:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    .tile,.note{background:var(--surface); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+  }
+  @media (prefers-contrast: more){
+    :root{--border:rgba(0,0,0,.4); --border-strong:rgba(0,0,0,.6); --text-2:#3a3a3c; --text-3:#48484a}
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    .tile,.note{background:var(--surface); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--shadow-sm)}
+    body::before{display:none}
+    .feature,.tile,.note{border-width:1.5px}
+  }
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark){
+    :root{--border:rgba(255,255,255,.5); --border-strong:rgba(255,255,255,.7); --text-2:#d1d1d6; --text-3:#c7c7cc}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 吸顶导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>考研英语二</span>
+    </a>
+    <nav class="nav-links" aria-label="站内导航">
+      <a class="navlink" href="#practice"><span>交互练习</span></a>
+      <a class="navlink" href="#papers"><span>真题 PDF</span></a>
+      <a class="navlink" href="#extras"><span>备考资料</span></a>
+      <a class="navlink" href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <div class="wrap">
+    <div class="hero rise d1">
+      <span class="badge"><span>2027 考研 · 英语（二）</span></span>
+      <h1>历年真题</h1>
+      <p class="lead">2010–2026 年 17 套全卷交互练习：点选项即判分，逐题给出依据句与中文解析；另存原卷真题 PDF。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#practice">
+          <span>开始交互练习</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#papers"><span>浏览历年真题</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 交互练习 ===== -->
+  <section id="practice" class="wrap rise d2">
+    <div class="sec-head">
+      <h2>交互练习</h2>
+      <span class="sec-sub">按原卷结构还原 · 点选判分 · 逐题中文解析</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="practice/2026-english2-practice.html"><span class="new">最新</span><span class="year">2026</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2025-english2-practice.html"><span class="year">2025</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2024-english2-practice.html"><span class="year">2024</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2023-english2-practice.html"><span class="year">2023</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2022-english2-practice.html"><span class="year">2022</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2021-english2-practice.html"><span class="year">2021</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2020-english2-practice.html"><span class="year">2020</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2019-english2-practice.html"><span class="year">2019</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2018-english2-practice.html"><span class="year">2018</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2017-english2-practice.html"><span class="year">2017</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2016-english2-practice.html"><span class="year">2016</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2015-english2-practice.html"><span class="year">2015</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2014-english2-practice.html"><span class="year">2014</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2013-english2-practice.html"><span class="year">2013</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2012-english2-practice.html"><span class="year">2012</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2011-english2-practice.html"><span class="year">2011</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+      <a class="tile" href="practice/2010-english2-practice.html"><span class="year">2010</span><span class="tile-label">全卷交互练习</span><span class="tag">交互</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 原始真题 PDF ===== -->
+  <section id="papers" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>原始真题 PDF</h2>
+      <span class="sec-sub">2010–2026 · 纯试题，无答案解析</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="papers/2026-english2.pdf"><span class="new">最新</span><span class="year">2026</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2025-english2.pdf"><span class="year">2025</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2024-english2.pdf"><span class="year">2024</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2023-english2.pdf"><span class="year">2023</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2022-english2.pdf"><span class="year">2022</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2021-english2.pdf"><span class="year">2021</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2020-english2.pdf"><span class="year">2020</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2019-english2.pdf"><span class="year">2019</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2018-english2.pdf"><span class="year">2018</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2017-english2.pdf"><span class="year">2017</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2016-english2.pdf"><span class="year">2016</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2015-english2.pdf"><span class="year">2015</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2014-english2.pdf"><span class="year">2014</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2013-english2.pdf"><span class="year">2013</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2012-english2.pdf"><span class="year">2012</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2011-english2.pdf"><span class="year">2011</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2010-english2.pdf"><span class="year">2010</span><span class="tile-label">英语（二）真题</span><span class="tag">PDF</span></a>
+      <a class="tile" href="papers/2010-2022-english2-combined.pdf"><span class="year">2010–2022</span><span class="tile-label">逐年合并本</span><span class="tag">PDF</span></a>
+    </div>
+
+    <div class="note rise d4">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>练习页的作答记录保存在各自浏览器本地（localStorage），刷新不丢，但换设备不共享，也不会上传到任何服务器。真题 PDF 为纯试题；2010–2026 各年的答案与解析已内置在对应交互练习页中。</span>
+    </div>
+  </section>
+
+  <!-- ===== 备考资料 ===== -->
+  <section id="extras" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>备考资料</h2>
+      <span class="sec-sub">作文模板 · 阅读救命词 · 网页版 / PDF 双版本</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="extras/writing-template-cards.html"><span class="year">作文</span><span class="tile-label">模板速记卡 · 网页版</span><span class="tag">HTML</span></a>
+      <a class="tile" href="extras/writing-template-cards.pdf"><span class="year">作文</span><span class="tile-label">模板速记卡 · PDF</span><span class="tag">PDF</span></a>
+      <a class="tile" href="extras/reading-lifesaving-words.html"><span class="year">阅读</span><span class="tile-label">救命词表 · 网页版</span><span class="tag">HTML</span></a>
+      <a class="tile" href="extras/reading-lifesaving-words.pdf"><span class="year">阅读</span><span class="tile-label">救命词表 · PDF</span><span class="tag">PDF</span></a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot-in">
+    <span>guotao-sun / 408 · 由 GitHub Pages 托管</span>
+    <a href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>查看仓库 ↗</span></a>
+  </div>
+</footer>
+
+<script>
+  // 滚动边缘效果：内容滚过导航时加深分离，不用生硬分割线
+  (function(){
+    var nav = document.getElementById('nav');
+    var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+</body>
+</html>

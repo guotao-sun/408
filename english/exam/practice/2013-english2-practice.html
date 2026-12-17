@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2013 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2013_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2013 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2013 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Given the advantages of electronic money, you might think that we would move quickly to the cashless society in which all payments are made electronically. ___1___ , a true cashless society is probably not around the corner. Indeed, predictions have been ___2___ for two decades but have not yet come to fruition. For example, Business Week predicted in 1975 that electronic means of payment would soon \"revolutionize the very ___3___ of money itself,\" only to ___4___ itself several years later. Why has the movement to a cashless society been so ___5___ in coming?",
+    "Although electronic means of payment may be more efficient than a payments system based on paper, several factors work ___6___ the disappearance of the paper system. First, it is very ___7___ to set up the computer, card reader, and telecommunications networks necessary to make electronic money the ___8___ form of payment. Second, paper checks have the advantage that they ___9___ receipts, something that many consumers are unwilling to ___10___ . Third, the use of paper checks gives consumers several days of \"float\" – it takes several days ___11___ a check is cashed and funds are ___12___ from the issuer's account, which means that the writer of the check can earn interest on the funds in the meantime. ___13___ electronic payments are immediate, they eliminate the float for the consumer.",
+    "Fourth, electronic means of payment may ___14___ security and privacy concerns. We often hear media reports that an unauthorized hacker has been able to access a computer database and to alter information ___15___ there. The fact that this is not an ___16___ occurrence means that dishonest persons might be able to access bank accounts in electronic payments systems and ___17___ from someone else's accounts. The ___18___ of this type of fraud is no easy task, and a new field of computer science is developing to ___19___ security issues. A further concern is that the use of electronic means of payment leaves an electronic ___20___ that contains a large amount of personal data. There are concerns that government, employers, and marketers might be able to access these data, thereby violating our privacy."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "Moreover",
+      "However",
+      "Therefore",
+      "Otherwise"
+     ],
+     "ans": "B",
+     "ev": "you might think that we would move quickly to the cashless society ... ___1___ , a true cashless society is probably not around the corner.",
+     "why": "前句“本以为很快”、后句“其实不远才怪”→转折 However。",
+     "trap": "Moreover 递进、Therefore 因果、Otherwise 否则，均不构成预期与现实的转折。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "off",
+      "back",
+      "over",
+      "around"
+     ],
+     "ans": "D",
+     "ev": "predictions have been ___2___ for two decades but have not yet come to fruition.",
+     "why": "be around = 存在、流传，预言已存在二十年。",
+     "trap": "off/back/over 不与 have been 构成“存在”义（be over 是结束，与 for two decades 矛盾）。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "power",
+      "concept",
+      "history",
+      "role"
+     ],
+     "ans": "B",
+     "ev": "electronic means of payment would soon \"revolutionize the very ___3___ of money itself,\"",
+     "why": "革命化货币本身的“概念”，concept 与 very（正是）强调搭配。",
+     "trap": "power/history/role 虽可搭配，但原文谈支付方式改变货币定义，concept 最贴切。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "reverse",
+      "resist",
+      "resume",
+      "reward"
+     ],
+     "ans": "A",
+     "ev": "only to ___4___ itself several years later.",
+     "why": "only to 表意外结果：几年后自我“推翻/收回”预言，reverse itself。",
+     "trap": "resist 抵抗、resume 恢复、reward 回报，均不合“预言落空自打脸”。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "silent",
+      "sudden",
+      "slow",
+      "steady"
+     ],
+     "ans": "C",
+     "ev": "Why has the movement to a cashless society been so ___5___ in coming?",
+     "why": "全文解释为何迟迟不来→slow in coming。",
+     "trap": "sudden 反义；silent/steady 不修饰到来的速度。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "for",
+      "against",
+      "with",
+      "on"
+     ],
+     "ans": "B",
+     "ev": "several factors work ___6___ the disappearance of the paper system.",
+     "why": "work against = 阻碍，若干因素阻碍纸系统消失。",
+     "trap": "for 促进反义；with/on 不构成 work against 的阻碍义。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "expensive",
+      "imaginative",
+      "sensitive",
+      "productive"
+     ],
+     "ans": "A",
+     "ev": "it is very ___7___ to set up the computer, card reader, and telecommunications networks",
+     "why": "铺设硬件网络“昂贵”，是阻碍因素之一。",
+     "trap": "imaginative/sensitive/productive 均不表成本障碍。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "similar",
+      "original",
+      "temporary",
+      "dominant"
+     ],
+     "ans": "D",
+     "ev": "necessary to make electronic money the ___8___ form of payment.",
+     "why": "使电子货币成为“主导”支付方式，dominant 与 cashless society 目标同向。",
+     "trap": "similar/original/temporary 均不表取代纸币的主导地位。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "collect",
+      "copy",
+      "provide",
+      "print"
+     ],
+     "ans": "C",
+     "ev": "paper checks have the advantage that they ___9___ receipts",
+     "why": "支票“提供”收据凭证，provide receipts。",
+     "trap": "collect 收集（方向反）、copy 复制、print 打印（支票本身即凭证，不是打印收据）。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "give up",
+      "take over",
+      "bring back",
+      "pass down"
+     ],
+     "ans": "A",
+     "ev": "something that many consumers are unwilling to ___10___ .",
+     "why": "消费者不愿“放弃”收据这一好处，give up。",
+     "trap": "take over 接管、bring back 带回、pass down 传承，均不合。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "before",
+      "after",
+      "since",
+      "when"
+     ],
+     "ans": "A",
+     "ev": "it takes several days ___11___ a check is cashed and funds are ___12___ from the issuer's account",
+     "why": "支票兑现“之前”需数天→形成 float 浮存期。",
+     "trap": "after/since/when 都会取消“兑现前资金仍生息”的逻辑。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "kept",
+      "borrowed",
+      "withdrawn",
+      "released"
+     ],
+     "ans": "C",
+     "ev": "funds are ___12___ from the issuer's account",
+     "why": "资金从开票人账户“提取”，withdraw from account 为银行搭配。",
+     "trap": "kept 保留反义；borrowed 借入方向反；released 释放不用于账户扣款。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "Unless",
+      "Because",
+      "Until",
+      "Though"
+     ],
+     "ans": "B",
+     "ev": "___13___ electronic payments are immediate, they eliminate the float for the consumer.",
+     "why": "“因为”电子支付即时到账，所以消除浮存期，因果 Because。",
+     "trap": "Unless/Until 条件时间、Though 让步，均与因果逻辑不符。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "hide",
+      "express",
+      "ease",
+      "raise"
+     ],
+     "ans": "D",
+     "ev": "electronic means of payment may ___14___ security and privacy concerns.",
+     "why": "raise concerns = 引发担忧，固定搭配。",
+     "trap": "hide/ease 掩盖/缓解反义；express concerns 主语通常是人。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "analyzed",
+      "shared",
+      "stored",
+      "displayed"
+     ],
+     "ans": "C",
+     "ev": "access a computer database and to alter information ___15___ there.",
+     "why": "数据库里“存储”的信息，stored there。",
+     "trap": "analyzed/shared/displayed 虽可修饰信息，但数据库语境强调存储。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "unsafe",
+      "unnatural",
+      "unclear",
+      "uncommon"
+     ],
+     "ans": "D",
+     "ev": "The fact that this is not an ___16___ occurrence means that dishonest persons might be able to access bank accounts",
+     "why": "not an uncommon occurrence = 屡见不鲜，双重否定表常见。",
+     "trap": "unsafe/unnatural/unclear 与 occurrence 搭配不构成“常见”义。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "steal",
+      "choose",
+      "benefit",
+      "return"
+     ],
+     "ans": "A",
+     "ev": "dishonest persons might be able to access bank accounts in electronic payments systems and ___17___ from someone else's accounts.",
+     "why": " dishonest persons→从他人账户“偷窃”，steal from。",
+     "trap": "choose/benefit/return 均不含非法占有义（benefit from 中性）。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "consideration",
+      "prevention",
+      "manipulation",
+      "justification"
+     ],
+     "ans": "B",
+     "ev": "The ___18___ of this type of fraud is no easy task",
+     "why": "“防范”此类欺诈非易事，prevention 与下句 security issues 同向。",
+     "trap": "consideration 考虑、manipulation 操纵、justification 辩护，均不合防范语境。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "call for",
+      "fight against",
+      "adapt to",
+      "cope with"
+     ],
+     "ans": "D",
+     "ev": "a new field of computer science is developing to ___19___ security issues.",
+     "why": "新学科发展以“应对”安全问题，cope with issues 为中性处理搭配。",
+     "trap": "fight against 后接敌人/犯罪而非 issues；call for 呼吁、adapt to 适应（被动顺应）语义不符。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "chunk",
+      "chip",
+      "trail",
+      "path"
+     ],
+     "ans": "C",
+     "ev": "leaves an electronic ___20___ that contains a large amount of personal data.",
+     "why": "电子“痕迹”trail，含大量个人数据，与隐私担忧对应。",
+     "trap": "chunk 块、chip 芯片、path 路径，均不表遗留的数据痕迹。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "In an essay entitled \"Making It in America,\" the author Adam Davidson relates a joke from cotton country about just how much a modern textile mill has been automated: The average mill has only two employees today, \"a man and a dog. The man is there to feed the dog, and the dog is there to keep the man away from the machines.\"",
+    "Davidson's article is one of a number of pieces that have recently appeared making the point that the reason we have such stubbornly high unemployment and declining middle-class incomes today is largely because of the big drop in demand because of the Great Recession, but it is also because of the advances in both globalization and the information technology revolution, which are more rapidly than ever replacing labor with machines or foreign workers.",
+    "In the past, workers with average skills, doing an average job, could earn an average lifestyle. But, today, average is officially over. Being average just won't earn you what it used to. It can't when so many more employers have so much more access to so much more above average cheap foreign labor, cheap robotics, cheap software, cheap automation and cheap geniuses. Therefore, everyone needs to find their extra – their unique value contribution that makes them stand out in whatever is their field of employment.",
+    "Yes, new technology has been eating jobs forever, and always will. But there's been an acceleration. As Davidson notes, \"In the 10 years ending in 2009, [U.S.] factories shed workers so fast that they erased almost all the gains of the previous 70 years; roughly one out of every three manufacturing jobs – about 6 million in total – disappeared.\"",
+    "There will always be change – new jobs, new products, new services. But the one thing we know for sure is that with each advance in globalization and the I. T. revolution, the best jobs will require workers to have more and better education to make themselves above average.",
+    "In a world where average is officially over, there are many things we need to do to support employment, but nothing would be more important than passing some kind of G. I. Bill for the 21st century that ensures that every American has access to post-high school education."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "The joke in Paragraph 1 is used to illustrate ____.",
+     "o": [
+      "the impact of technological advances",
+      "the alleviation of job pressure",
+      "the shrinkage of textile mills",
+      "the decline of middle-class incomes"
+     ],
+     "ans": "A",
+     "ev": "a joke from cotton country about just how much a modern textile mill has been automated",
+     "why": "笑话说明自动化程度之高→技术进步的影响。",
+     "trap": "B 缓解就业压力反义；C 工厂规模缩小无依据（是用人少）；D 中产收入下降是第二段论点，非笑话直接说明对象。"
+    },
+    {
+     "n": 22,
+     "stem": "According to Paragraph 3, to be a successful employee, one has to ____.",
+     "o": [
+      "work on cheap software",
+      "ask for a moderate salary",
+      "adopt an average lifestyle",
+      "contribute something unique"
+     ],
+     "ans": "D",
+     "ev": "everyone needs to find their extra – their unique value contribution that makes them stand out",
+     "why": "unique value contribution = 贡献独特价值。",
+     "trap": "A 偷换 cheap software 为雇主可用的替代资源；B/C 与 average is over 主旨相反。"
+    },
+    {
+     "n": 23,
+     "stem": "The quotation in Paragraph 4 explains that ____.",
+     "o": [
+      "gains of technology have been erased",
+      "job opportunities are disappearing at a high speed",
+      "factories are making much less money than before",
+      "new jobs and services have been offered"
+     ],
+     "ans": "B",
+     "ev": "factories shed workers so fast that they erased almost all the gains of the previous 70 years; roughly one out of every three manufacturing jobs – about 6 million in total – disappeared.",
+     "why": "十年抹掉七十年就业增量、三分之一岗位消失→岗位高速消失。",
+     "trap": "A 偷换：被抹掉的是就业 gains 不是技术收益；C 利润无依据；D 是第五段内容。"
+    },
+    {
+     "n": 24,
+     "stem": "According to the author, to reduce unemployment, the most important is ____.",
+     "o": [
+      "to accelerate the I.T. revolution",
+      "to ensure more education for people",
+      "to advance economic globalization",
+      "to pass more bills in the 21st century"
+     ],
+     "ans": "B",
+     "ev": "nothing would be more important than passing some kind of G. I. Bill for the 21st century that ensures that every American has access to post-high school education.",
+     "why": "最重要=保障人人获得高中后教育。",
+     "trap": "A/C 是加剧替代的因素；D 偷换：是“某种 G.I. 法案”而非更多法案。"
+    },
+    {
+     "n": 25,
+     "stem": "Which of the following would be the most appropriate title for the text?",
+     "o": [
+      "New Law Takes Effect.",
+      "Technology Goes Cheap.",
+      "Average Is Over.",
+      "Recession Is Bad."
+     ],
+     "ans": "C",
+     "ev": "But, today, average is officially over. ... In a world where average is officially over",
+     "why": "average is officially over 首尾复现，为全文主旨句。",
+     "trap": "A 法案尚未通过；B 只覆盖第三段部分论据；D 衰退只是背景之一。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "A century ago, the immigrants from across the Atlantic included settlers and sojourners. Along with the many folks looking to make a permanent home in the United States came those who had no intention to stay, and who would make some money and then go home. Between 1908 and 1915, about 7 million people arrived while about 2 million departed. About a quarter of all Italian immigrants, for example, eventually returned to Italy for good. They even had an affectionate nickname, \"uccelli di passaggio,\" birds of passage.",
+    "Today, we are much more rigid about immigrants. We divide newcomers into two categories: legal or illegal, good or bad. We hail them as Americans in the making, or brand them as aliens to be kicked out. That framework has contributed mightily to our broken immigration system and the long political paralysis over how to fix it. We don't need more categories, but we need to change the way we think about categories. We need to look beyond strict definitions of legal and illegal. To start, we can recognize the new birds of passage, those living and thriving in the gray areas. We might then begin to solve our immigration challenges.",
+    "Crop pickers, violinists, construction workers, entrepreneurs, engineers, home health-care aides and physicists are among today's birds of passage. They are energetic participants in a global economy driven by the flow of work, money and ideas. They prefer to come and go as opportunity calls them. They can manage to have a job in one place and a family in another.",
+    "With or without permission, they straddle laws, jurisdictions and identities with ease. We need them to imagine the United States as a place where they can be productive for a while without committing themselves to staying forever. We need them to feel that home can be both here and there and that they can belong to two nations honorably.",
+    "Accommodating this new world of people in motion will require new attitudes on both sides of the immigration battle. Looking beyond the culture war logic of right or wrong means opening up the middle ground and understanding that managing immigration today requires multiple paths and multiple outcomes, including some that are not easy to accomplish legally in the existing system."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "\"Birds of passage\" refers to those who ____.",
+     "o": [
+      "stay in a foreign country temporarily",
+      "leave their home countries for good",
+      "immigrate across the Atlantic",
+      "find permanent jobs overseas"
+     ],
+     "ans": "A",
+     "ev": "came those who had no intention to stay, and who would make some money and then go home.",
+     "why": "候鸟=暂居外国、赚完钱就回家的人。",
+     "trap": "B 反：for good 是定居者；C 只描述跨大西洋这一历史场景；D permanent 反义。"
+    },
+    {
+     "n": 27,
+     "stem": "It is implied in Paragraph 2 that the current immigration system in the US ____.",
+     "o": [
+      "needs new immigrant categories",
+      "has loosened control over immigrants",
+      "should be adapted to meet challenges",
+      "has been fixed via political means"
+     ],
+     "ans": "C",
+     "ev": "We don't need more categories, but we need to change the way we think about categories. ... We might then begin to solve our immigration challenges.",
+     "why": "需要改变分类思维、承认灰色地带→制度应调整以应对挑战。",
+     "trap": "A 反：don't need more categories；B 反：much more rigid；D 反：long political paralysis 说明未修好。"
+    },
+    {
+     "n": 28,
+     "stem": "According to the author, today's birds of passage want ____.",
+     "o": [
+      "financial incentives",
+      "a global recognition",
+      "the freedom to stay and leave",
+      "opportunities to get regular jobs"
+     ],
+     "ans": "C",
+     "ev": "They prefer to come and go as opportunity calls them.",
+     "why": "come and go as opportunity calls = 来去自由。",
+     "trap": "A 金钱激励、B 全球认可、D 固定工作，均非原文诉求（他们恰恰不要永久绑定）。"
+    },
+    {
+     "n": 29,
+     "stem": "The author suggests that the birds of passage today should be treated ____.",
+     "o": [
+      "as faithful partners",
+      "with legal tolerance",
+      "with economic favors",
+      "as mighty rivals"
+     ],
+     "ans": "B",
+     "ev": "We need to look beyond strict definitions of legal and illegal. ... managing immigration today requires multiple paths and multiple outcomes, including some that are not easy to accomplish legally in the existing system.",
+     "why": "超越合法/非法的严格定义、容纳现有法律难以覆盖的路径→法律上的宽容。",
+     "trap": "A 忠实伙伴、C 经济优待、D 强大对手，均无依据。"
+    },
+    {
+     "n": 30,
+     "stem": "The most appropriate title for this text would be ____.",
+     "o": [
+      "Come and Go: Big Mistake",
+      "Living and Thriving: Great Risk",
+      "With or Without: Great Risk",
+      "Legal or Illegal: Big Mistake"
+     ],
+     "ans": "D",
+     "ev": "We divide newcomers into two categories: legal or illegal, good or bad. ... That framework has contributed mightily to our broken immigration system",
+     "why": "全文批“合法/非法”二分框架→该二分是大错误。",
+     "trap": "A 反：来去自由被作者肯定；B/C 的 risk 与 living and thriving / with or without permission 的正面描述矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "Scientists have found that although we are prone to snap overreactions, if we take a moment and think about how we are likely to react, we can reduce or even eliminate the negative effects of our quick, hard-wired responses.",
+    "Snap decisions can be important defense mechanisms; if we are judging whether someone is dangerous, our brains and bodies are hard-wired to react very quickly, within milliseconds. But we need more time to assess other factors. To accurately tell whether someone is sociable, studies show, we need at least a minute, preferably five. It takes a while to judge complex aspects of personality, like neuroticism or open-mindedness.",
+    "But snap decisions in reaction to rapid stimuli aren't exclusive to the interpersonal realm. Psychologists at the University of Toronto found that viewing a fast-food logo for just a few milliseconds primes us to read 20 percent faster, even though reading has little to do with eating. We unconsciously associate fast food with speed and impatience and carry those impulses into whatever else we're doing, Subjects exposed to fast-food flashes also tend to think a musical piece lasts too long.",
+    "Yet we can reverse such influences. If we know we will overreact to consumer products or housing options when we see a happy face (one reason good sales representatives and real estate agents are always smiling), we can take a moment before buying. If we know female job screeners are more likely to reject attractive female applicants, we can help screeners understand their biases – or hire outside screeners.",
+    "John Gottman, the marriage expert, explains that we quickly \"thin slice\" information reliably only after we ground such snap reactions in \"thick sliced\" long-term study. When Dr. Gottman really wants to assess whether a couple will stay together, he invites them to his island retreat for a much longer evaluation: two days, not two seconds.",
+    "Our ability to mute our hard-wired reactions by pausing is what differentiates us from animals: dogs can think about the future only intermittently or for a few minutes. But historically we have spent about 12 percent of our days contemplating the longer term. Although technology might change the way we react, it hasn't changed our nature. We still have the imaginative capacity to rise above temptation and reverse the high-speed trend."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "The time needed in making decisions may ____.",
+     "o": [
+      "predetermine the accuracy of our judgment",
+      "prove the complexity of our brain reaction",
+      "depend on the importance of the assessment",
+      "vary according to the urgency of the situation"
+     ],
+     "ans": "D",
+     "ev": "if we are judging whether someone is dangerous, our brains and bodies are hard-wired to react very quickly, within milliseconds. But we need more time to assess other factors.",
+     "why": "危险判断毫秒级、社交判断一分钟以上→所需时间随情境紧急程度变化。",
+     "trap": "A predetermine 过强（时间不预先决定准确性）；B 证明复杂性无依据；C 重要性≠紧急性，原文按危险/社交等情境区分。"
+    },
+    {
+     "n": 32,
+     "stem": "Our reaction to a fast-food logo shows that snap decisions ____.",
+     "o": [
+      "can be associative",
+      "are not unconscious",
+      "can be dangerous",
+      "are not impulsive"
+     ],
+     "ans": "A",
+     "ev": "We unconsciously associate fast food with speed and impatience and carry those impulses into whatever else we're doing",
+     "why": "把快餐与速度联想并带入阅读→快速决策具有联想性。",
+     "trap": "B 反：unconsciously；C 危险无依据；D 反：impulses 正是冲动。"
+    },
+    {
+     "n": 33,
+     "stem": "To reverse the negative influences of snap decisions, we should ____.",
+     "o": [
+      "trust our first impression",
+      "think before we act",
+      "do as people usually do",
+      "ask for expert advice"
+     ],
+     "ans": "B",
+     "ev": "we can take a moment before buying. ... if we take a moment and think about how we are likely to react, we can reduce or even eliminate the negative effects",
+     "why": "买前停一停、先想再反应→三思后行。",
+     "trap": "A 反：第一印象正是偏差源；C 从众无依据；D 专家建议是 screeners 一例的手段，非普遍建议。"
+    },
+    {
+     "n": 34,
+     "stem": "John Gottman says that reliable snap reactions are based on ____.",
+     "o": [
+      "critical assessment",
+      "\"thin sliced\" study",
+      "adequate information",
+      "sensible explanation"
+     ],
+     "ans": "C",
+     "ev": "we quickly \"thin slice\" information reliably only after we ground such snap reactions in \"thick sliced\" long-term study.",
+     "why": "薄切可靠的前提是厚切的长期研究=充分信息打底。",
+     "trap": "B 反：thin sliced 是被 grounding 的对象；A/D 批判性评估/合理解释无依据。"
+    },
+    {
+     "n": 35,
+     "stem": "The author's attitude toward reversing the high-speed trend is ____.",
+     "o": [
+      "tolerant",
+      "optimistic",
+      "uncertain",
+      "Doubtful"
+     ],
+     "ans": "B",
+     "ev": "We still have the imaginative capacity to rise above temptation and reverse the high-speed trend.",
+     "why": "still have the capacity→对逆转趋势持乐观态度。",
+     "trap": "A 容忍、C 不确定、D 怀疑，均与末句肯定语气矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "Europe is not a gender-equality heaven. In particular, the corporate workplace will never be completely family-friendly until women are part of senior management decisions, and Europe's top corporate-governance positions remain overwhelmingly male. Indeed, women hold only 14 per cent of positions on European corporate boards.",
+    "The European Union is now considering legislation to compel corporate boards to maintain a certain proportion of women – up to 60 per cent. This proposed mandate was born of frustration. Last year, European Commission Vice President Viviane Reding issued a call to voluntary action. Reding invited corporations to sign up for gender balance goals of 40 per cent female board membership. But her appeal was considered a failure: only 24 companies took it up.",
+    "Do we need quotas to ensure that women can continue to climb the corporate ladder fairly as they balance work and family?",
+    "\"Personally, I don't like quotas,\" Reding said recently. \"But I like what the quotas do.\" Quotas get action: they \"open the way to equality and they break through the glass ceiling,\" according to Reding, a result seen in France and other countries with legally binding provisions on placing women in top business positions.",
+    "I understand Reding's reluctance – and her frustration. I don't like quotas either; they run counter to my belief in meritocracy, governance by the capable. But, when one considers the obstacles to achieving the meritocratic ideal, it does look as if a fairer world must be temporarily ordered.",
+    "After all, four decades of evidence has now shown that corporations in Europe as well as the US are evading the meritocratic hiring and promotion of women to top positions – no matter how much \"soft pressure\" is put upon them. When women do break through to the summit of corporate power – as, for example, Sheryl Sandberg recently did at Facebook – they attract massive attention precisely because they remain the exception to the rule.",
+    "If appropriate public policies were in place to help all women – whether CEOs or their children's caregivers – and all families, Sandberg would be no more newsworthy than any other highly capable person living in a more just society."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "In the European corporate workplace, generally ____.",
+     "o": [
+      "women take the lead",
+      "men have the final say",
+      "corporate governance is overwhelmed",
+      "senior management is family-friendly"
+     ],
+     "ans": "B",
+     "ev": "Europe's top corporate-governance positions remain overwhelmingly male. Indeed, women hold only 14 per cent of positions on European corporate boards.",
+     "why": "高层压倒性男性→男人说了算。",
+     "trap": "A 反；C 偷换 overwhelmed 修饰男性占比而非治理本身；D 反：never completely family-friendly。"
+    },
+    {
+     "n": 37,
+     "stem": "The European Union's intended legislation is ____.",
+     "o": [
+      "a reflection of gender balance",
+      "a response to Reding's call",
+      "a reluctant choice",
+      "a voluntary action"
+     ],
+     "ans": "C",
+     "ev": "This proposed mandate was born of frustration. ... I understand Reding's reluctance – and her frustration. ... it does look as if a fairer world must be temporarily ordered.",
+     "why": "立法源于自愿号召失败后的挫败与不情愿→不得已的选择。",
+     "trap": "A 现状恰恰不平衡；B 号召是自愿行动且已失败，立法是对失败的回应而非对号召的响应；D 反：立法是强制。注：个别机构给 A/B，本页按 C 并在此标出分歧。"
+    },
+    {
+     "n": 38,
+     "stem": "According to Reding, quotas may help women ____.",
+     "o": [
+      "get top business positions",
+      "see through the glass ceiling",
+      "balance work and family",
+      "anticipate legal results"
+     ],
+     "ans": "A",
+     "ev": "they \"open the way to equality and they break through the glass ceiling,\" ... a result seen in France and other countries with legally binding provisions on placing women in top business positions.",
+     "why": "打破玻璃天花板=进入高层职位。",
+     "trap": "B 偷换：break through 不是 see through（看穿）；C 是第三段疑问句内容非 Reding 论断；D 无依据。"
+    },
+    {
+     "n": 39,
+     "stem": "The author's attitude toward Reding's appeal is one of ____.",
+     "o": [
+      "skepticism",
+      "objectiveness",
+      "indifference",
+      "approval"
+     ],
+     "ans": "D",
+     "ev": "I understand Reding's reluctance – and her frustration. ... it does look as if a fairer world must be temporarily ordered.",
+     "why": "理解其不情愿与挫败、并认同配额暂时必要→支持/赞成。",
+     "trap": "A/C 与理解认同矛盾；B 客观中立忽略作者明确站队（must be temporarily ordered）。"
+    },
+    {
+     "n": 40,
+     "stem": "Women entering top management become headlines due to the lack of ____.",
+     "o": [
+      "more social justice",
+      "massive media attention",
+      "suitable public policies",
+      "greater \"soft pressure\""
+     ],
+     "ans": "C",
+     "ev": "If appropriate public policies were in place to help all women ... Sandberg would be no more newsworthy than any other highly capable person living in a more just society.",
+     "why": "虚拟语气反推：正因为缺合适公共政策，女性高管才成为新闻。",
+     "trap": "A 社会公正是政策落实后的结果层面；B 反：attention 是结果不是原因；D 反：soft pressure 已证明无效。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and answer the questions by choosing the most suitable subheading from the list A-G for each of the numbered paragraphs (41-45). There are two extra subheadings which you do not need to use. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "Live like a peasant"
+    ],
+    [
+     "B",
+     "Balance your diet"
+    ],
+    [
+     "C",
+     "Shopkeepers are your friends"
+    ],
+    [
+     "D",
+     "Remember to treat yourself"
+    ],
+    [
+     "E",
+     "Stick to what you need"
+    ],
+    [
+     "F",
+     "Planning is everything"
+    ],
+    [
+     "G",
+     "Waste not, want not"
+    ]
+   ],
+   "paras": [
+    "The hugely popular blog the Skint Foodie chronicles how Tony balances his love of good food with living on benefits. After bills, Tony has £60 a week to spend, £40 of which goes on food, but 10 years ago he was earning £130,000 a year working in corporate communications and eating at London's best restaurants at least twice a week. Then his marriage failed, his career burned out and his drinking became serious. \"The community mental health team saved my life. And I felt like that again, to a certain degree, when people responded to the blog so well. It gave me the validation and confidence that I'd lost. But it's still a day-by-day thing.\" Now he's living in a council flat and fielding offers from literary agents. He's feeling positive, but he'll carry on blogging – not about eating as cheaply as you can – \"there are so many people in a much worse state, with barely any money to spend on food\" – but eating well on a budget. Here's his advice for economical foodies."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "Impulsive spending isn't an option, so plan your week's menu in advance, making shopping lists for your ingredients in their exact quantities. I have an Excel template for a week of breakfast, lunch and dinner. Stop laughing: it's not just cost effective but helps you balance your diet. It's also a good idea to shop daily instead of weekly, because, being human, you'll sometimes change your mind about what you fancy."
+     ],
+     "ans": "F",
+     "ev": "plan your week's menu in advance, making shopping lists for your ingredients in their exact quantities.",
+     "why": "全段围绕提前计划菜单与清单→Planning is everything。",
+     "trap": "B balance your diet 只是计划的好处之一，非段落主旨。"
+    },
+    {
+     "n": 42,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "This is where supermarkets and their anonymity come in handy. With them, there's not the same embarrassment as when buying one carrot in a little greengrocer. And if you plan properly, you'll know that you only need, say, 350g of shin of beef and six rashers of bacon, not whatever weight is pre-packed in the supermarket chiller."
+     ],
+     "ans": "E",
+     "ev": "you only need, say, 350g of shin of beef and six rashers of bacon, not whatever weight is pre-packed in the supermarket chiller.",
+     "why": "只买需要的精确分量、不买预包装多余量→Stick to what you need。",
+     "trap": "C 店主朋友是下一段（肉铺鱼铺）内容；F 计划只是前提一句。"
+    },
+    {
+     "n": 43,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "You may proudly claim to only have frozen peas in the freezer – that's not good enough. Mine is filled with leftovers, bread, stock, meat and fish. Planning ahead should eliminate wastage, but if you have surplus vegetables you'll do a vegetable soup, and all fruits threatening to \"go off\" will be cooked or juiced."
+     ],
+     "ans": "G",
+     "ev": "if you have surplus vegetables you'll do a vegetable soup, and all fruits threatening to \"go off\" will be cooked or juiced.",
+     "why": "剩菜做汤、快坏的水果煮汁→不浪费就不匮乏，Waste not, want not。",
+     "trap": "F 计划只一句带过；B 均衡饮食未提。"
+    },
+    {
+     "n": 44,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "Everyone says this, but it really is a top tip for frugal eaters. Shop at butchers, delis and fish-sellers regularly, even for small things, and be super friendly. Soon you'll feel comfortable asking if they've any knuckles of ham for soups and stews, or beef bones, chicken carcasses and fish heads for stock which, more often than not, they'll let you have for free."
+     ],
+     "ans": "C",
+     "ev": "Shop at butchers, delis and fish-sellers regularly, even for small things, and be super friendly. ... they'll let you have for free.",
+     "why": "常去光顾、混熟店主→免费拿骨头鱼头，Shopkeepers are your friends。",
+     "trap": "E 按需购买不是本段重点；G 不浪费无依据。"
+    },
+    {
+     "n": 45,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "You won't be eating out a lot, but save your pennies and once every few months treat yourself to a set lunch at a good restaurant – £1.75 a week for three months gives you £21 – more than enough for a three-course lunch at Michelin-starred Arbutus. It's £16.95 there – or £12.99 for a large pizza from Domino's: I know which I'd rather eat."
+     ],
+     "ans": "D",
+     "ev": "once every few months treat yourself to a set lunch at a good restaurant",
+     "why": "攒钱偶尔款待自己一顿好午餐→Remember to treat yourself。",
+     "trap": "A 像农民一样生活与本段“下馆子”相反；E 按需无依据。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "I can pick a date from the past 53 years and know instantly where I was, what happened in the news and even the day of the week. I've been able to do this since I was four.",
+    "I never feel overwhelmed with the amount of information my brain absorbs. My mind seems to be able to cope and the information is stored away neatly. When I think of a sad memory, I do what everybody does – try to put it to one side. I don't think it's harder for me just because my memory is clearer. Powerful memory doesn't make my emotions any more acute or vivid. I can recall the day my grandfather died and the sadness I felt when we went to the hospital the day before. I also remember that the musical play Hair opened on Broadway on the same day – they both just pop into my mind in the same way."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>从过去 53 年里任选一个日期，我都能立刻知道自己当时身在何处、新闻里发生了什么，甚至那天是星期几。我从四岁起就有这种能力。</p><p>我从不因大脑吸收的信息量而感到不堪重负。我的头脑似乎应付得来，信息都被整整齐齐地归档存放。想起悲伤的往事时，我和所有人一样——尽量把它搁到一边。我不认为记忆更清晰就让我更难受。强大的记忆力并没有使我的情绪更敏锐或更鲜活。我能回忆起祖父去世那天，以及前一天我们去医院时我的悲伤；我也记得音乐剧《 Hair 》同一天在百老汇首演——这两件事都以同样的方式跃入我的脑海。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose your class is to hold a charity sale for kids in need of help. Write your classmates an email to</p><p class=\"ind2\">1) inform them about the details, and</p><p class=\"ind2\">2) encourage them to participate.</p><p class=\"ind\">You should write about 100 words on the ANSWER SHEET.</p><p class=\"ind\">Do not use your own name. Use “Li Ming” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Classmates,</p><p>I am writing to tell you that our class will hold a charity sale next Saturday, from 9 a.m. to 4 p.m., on the playground, to raise money for children in need of help. We will sell second-hand books, handmade crafts and baked goods, and all proceeds will go to a local children's welfare home.</p><p>Everyone is welcome to join: you can donate items, volunteer at the stalls, or simply come and buy something. Even a small purchase makes a real difference to those kids. Let's turn our spare time into warmth for others!</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the following chart. In your writing, you should</p><p class=\"ind2\">1) interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">某高校学生兼职情况</div><div class=\"bar-row\"><span class=\"bar-label\">大一</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:67.77%\"></span></span><span class=\"bar-val\">67.77%</span></div><div class=\"bar-row\"><span class=\"bar-label\">大二</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:71.13%\"></span></span><span class=\"bar-val\">71.13%</span></div><div class=\"bar-row\"><span class=\"bar-label\">大三</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:71.93%\"></span></span><span class=\"bar-val\">71.93%</span></div><div class=\"bar-row\"><span class=\"bar-label\">大四</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:88.24%\"></span></span><span class=\"bar-val\">88.24%</span></div><div class=\"chart-note\">纵轴为人数百分比。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The bar chart above illustrates the proportion of students taking part-time jobs at a certain university, grade by grade. As is clearly shown, the percentage rises steadily from 67.77% among freshmen to 71.13% and 71.93% among sophomores and juniors, and jumps to 88.24% among seniors.</p><p>Several factors may account for this trend. For one thing, as students advance in grade, they feel increasing pressure to gain practical experience and prepare for employment, and part-time jobs offer exactly such a bridge. For another, seniors face immediate financial and career needs, such as internships and living costs, which pushes the figure to its peak. Meanwhile, underclassmen are still adapting to campus life, so their participation is relatively lower.</p><p>In my view, part-time work is beneficial if properly balanced with study. Universities should offer guidance so that students earn experience without sacrificing academic performance.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2013_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2013 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2013_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

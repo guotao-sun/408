@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2018 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2018_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2018 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2018 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Why do people read negative Internet comments and do other things that will obviously be painful? Because humans have an inherent need to ___1___ uncertainty, according to a recent study in Psychological Science. The new research reveals that the need to know is so strong that people will ___2___ to satisfy their curiosity even when it is clear the answer will ___3___ .",
+    "In a series of four experiments, behavioral scientists at the University of Chicago and the Wisconsin School of Business tested students' willingness to ___4___ themselves to unpleasant stimuli in an effort to satisfy curiosity. For one ___5___ , each participant was shown a pile of pens that the researcher claimed were from a previous experiment. The twist? Half of the pens would ___6___ an electric shock when clicked.",
+    "Twenty-seven students were told which pens were electrified; another twenty-seven were told only that some were electrified. ___7___ left alone in the room, the students who did not know which ones would shock them clicked more pens and incurred more shocks than the students who knew what would ___8___ . Subsequent experiments reproduced this effect with other stimuli, ___9___ the sound of fingernails on a chalkboard and photographs of disgusting insects.",
+    "The drive to ___10___ is deeply rooted in humans, much the same as the basic drives for ___11___ or shelter, says Christopher Hsee of the University of Chicago. Curiosity is often considered a good instinct – it can ___12___ new scientific advances, for instance – but sometimes such ___13___ can backfire. The insight that curiosity can drive you to do ___14___ things is a profound one.",
+    "Unhealthy curiosity is possible to ___15___ , however. In a final experiment, participants who were encouraged to ___16___ how they would feel after viewing an unpleasant picture were less likely to ___17___ to see such an image. These results suggest that imagining the ___18___ of following through on one's curiosity ahead of time can help determine ___19___ it is worth the endeavor. \"Thinking about long-term ___20___ is key to reducing the possible negative effects of curiosity,\" Hsee says. In other words, don't read online comments."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "protect",
+      "resolve",
+      "discuss",
+      "ignore"
+     ],
+     "ans": "B",
+     "ev": "humans have an inherent need to ___1___ uncertainty",
+     "why": "resolve uncertainty = 消除不确定性，与 need to know 同向。",
+     "trap": "protect 保护、discuss 讨论、ignore 忽视（反义：忽视就不必知道了）。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "refuse",
+      "wait",
+      "regret",
+      "seek"
+     ],
+     "ans": "D",
+     "ev": "the need to know is so strong that people will ___2___ to satisfy their curiosity",
+     "why": "seek to = 设法/追求，需求强到主动寻求满足。",
+     "trap": "refuse 反义；wait 等待（被动不符 so strong）；regret 后悔（时序反）。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "hurt",
+      "last",
+      "mislead",
+      "rise"
+     ],
+     "ans": "A",
+     "ev": "even when it is clear the answer will ___3___ .",
+     "why": "首句 painful 复现→答案会“伤人”，hurt。",
+     "trap": "last 持续、mislead 误导、rise 上升，均不表痛苦。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "alert",
+      "tie",
+      "treat",
+      "expose"
+     ],
+     "ans": "D",
+     "ev": "tested students' willingness to ___4___ themselves to unpleasant stimuli",
+     "why": "expose oneself to = 使自己暴露于，实验固定搭配。",
+     "trap": "alert 警觉、tie 绑、treat 对待，均不接 to stimuli 的暴露义。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "message",
+      "review",
+      "trial",
+      "concept"
+     ],
+     "ans": "C",
+     "ev": "For one ___5___ , each participant was shown a pile of pens",
+     "why": "四组实验之一→trial 试验。",
+     "trap": "message/review/concept 均非实验单位。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "remove",
+      "weaken",
+      "interrupt",
+      "deliver"
+     ],
+     "ans": "D",
+     "ev": "Half of the pens would ___6___ an electric shock when clicked.",
+     "why": "deliver a shock = 放出电击，固定搭配。",
+     "trap": "remove/weaken/interrupt 均与“按下即被电”相反或无关。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "When",
+      "If",
+      "Though",
+      "Unless"
+     ],
+     "ans": "A",
+     "ev": "___7___ left alone in the room, the students who did not know which ones would shock them clicked more pens",
+     "why": "“当”被单独留下时→时间状语 When。",
+     "trap": "If/Unless 条件（实验已发生非假设）；Though 让步无转折义。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "continue",
+      "happen",
+      "disappear",
+      "change"
+     ],
+     "ans": "B",
+     "ev": "than the students who knew what would ___8___ .",
+     "why": "知道会发生什么→happen 与 uncertainty 对照。",
+     "trap": "continue/disappear/change 均不表“结果未知”的对照。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "rather than",
+      "regardless of",
+      "such as",
+      "owing to"
+     ],
+     "ans": "C",
+     "ev": "reproduced this effect with other stimuli, ___9___ the sound of fingernails on a chalkboard and photographs of disgusting insects.",
+     "why": "列举其他刺激→such as。",
+     "trap": "rather than 取舍、regardless of 不顾、owing to 因果，均不构成举例。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "discover",
+      "forgive",
+      "forget",
+      "disagree"
+     ],
+     "ans": "A",
+     "ev": "The drive to ___10___ is deeply rooted in humans",
+     "why": "好奇心=探索发现的驱力，discover 与 need to know 同向。",
+     "trap": "forgive/forget/disagree 均非好奇驱力。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "pay",
+      "marriage",
+      "schooling",
+      "food"
+     ],
+     "ans": "D",
+     "ev": "much the same as the basic drives for ___11___ or shelter",
+     "why": "basic drives 与 shelter 并列→food 食物（基本生存需求）。",
+     "trap": "pay/marriage/schooling 均非基本生理驱力。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "lead to",
+      "rest on",
+      "learn from",
+      "begin with"
+     ],
+     "ans": "A",
+     "ev": "it can ___12___ new scientific advances, for instance",
+     "why": "好奇心“带来”科学进步，lead to 因果。",
+     "trap": "rest on 依赖、learn from 学习、begin with 始于，均不合“推动产生”。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "withdrawal",
+      "persistence",
+      "inquiry",
+      "diligence"
+     ],
+     "ans": "C",
+     "ev": "but sometimes such ___13___ can backfire.",
+     "why": "such 指代好奇探究→inquiry 探究。",
+     "trap": "withdrawal 退缩反义；persistence 坚持、diligence 勤奋，均非好奇本体。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "self-reliant",
+      "self-destructive",
+      "self-evident",
+      "self-deceptive"
+     ],
+     "ans": "B",
+     "ev": "curiosity can drive you to do ___14___ things",
+     "why": "backfire/电击自己→自我毁灭的 self-destructive。",
+     "trap": "self-reliant 自立、self-evident 自明、self-deceptive 自欺，均不合自害义。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "define",
+      "resist",
+      "replace",
+      "trace"
+     ],
+     "ans": "B",
+     "ev": "Unhealthy curiosity is possible to ___15___ , however.",
+     "why": "however 转折+末段干预实验→可以“抵制”，resist。",
+     "trap": "define/replace/trace 均不合“可被克制”的转折。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "overlook",
+      "predict",
+      "design",
+      "conceal"
+     ],
+     "ans": "B",
+     "ev": "participants who were encouraged to ___16___ how they would feel after viewing an unpleasant picture",
+     "why": "事前“预测”感受，与 imagining ahead of time 呼应。",
+     "trap": "overlook/conceal 反义（忽视/隐藏感受）；design 设计无依据。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "remember",
+      "promise",
+      "choose",
+      "pretend"
+     ],
+     "ans": "C",
+     "ev": "were less likely to ___17___ to see such an image.",
+     "why": "choose to = 选择去，预测后果后更不愿选择看。",
+     "trap": "remember/promise/pretend 均不合“主动选择观看”。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "relief",
+      "plan",
+      "duty",
+      "outcome"
+     ],
+     "ans": "D",
+     "ev": "imagining the ___18___ of following through on one's curiosity ahead of time",
+     "why": "预想满足好奇的“结果”，outcome 与 how they would feel 对应。",
+     "trap": "relief 宽慰片面；plan/duty 均非结果。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "why",
+      "whether",
+      "where",
+      "how"
+     ],
+     "ans": "B",
+     "ev": "can help determine ___19___ it is worth the endeavor.",
+     "why": "determine whether = 判断是否值得。",
+     "trap": "why/where/how 均不接 worth 的是否判断。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "consequences",
+      "investments",
+      "strategies",
+      "limitations"
+     ],
+     "ans": "A",
+     "ev": "Thinking about long-term ___20___ is key to reducing the possible negative effects of curiosity",
+     "why": "长远“后果”与 negative effects 同向，consequences。",
+     "trap": "investments/strategies/limitations 均不表后果。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "It is curious that Stephen Koziatek feels almost as though he has to justify his efforts to give his students a better future.",
+    "Mr. Koziatek is part of something pioneering. He is a teacher at a New Hampshire high school where learning is not something of books and tests and mechanical memorization, but practical. When did it become accepted wisdom that students should be able to name the 13th president of the United States but be utterly overwhelmed by a broken bike chain?",
+    "As Koziatek knows, there is learning in just about everything. Nothing is necessarily gained by forcing students to learn geometry at a graffitied desk stuck with generations of discarded chewing gum. They can also learn geometry by assembling a bicycle.",
+    "But he's also found a kind of insidious prejudice. Working with your hands is seen as almost a mark of inferiority. Schools in the family of vocational education \"have that stereotype…that it's for kids who can't make it academically,\" he says.",
+    "On one hand, that viewpoint is a logical product of America's evolution. Manufacturing is not the economic engine that it once was. The job security that the US economy once offered to high school graduates has largely evaporated. More education is the new principle. We want more for our kids, and rightfully so.",
+    "But the headlong push into bachelor's degrees for all – and the subtle devaluing of anything less – misses an important point: That's not the only thing the American economy needs. Yes, a bachelor's degree opens more doors. But even now, 54 percent of the jobs in the country are middle-skill jobs, such as construction and high-skill manufacturing. But only 44 percent of workers are adequately trained.",
+    "In other words, at a time when the working class has turned the country on its political head, frustrated that the opportunity that once defined America is vanishing, one obvious solution is staring us in the face. There is a gap in working-class jobs, but the workers who need those jobs most aren't equipped to do them. Koziatek's Manchester School of Technology High School is trying to fill that gap.",
+    "Koziatek's school is a wake-up call. When education becomes one-size-fits-all, it risks overlooking a nation's diversity of gifts."
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "A broken bike chain is mentioned to show students' lack of ____.",
+     "o": [
+      "practical ability",
+      "academic training",
+      "pioneering spirit",
+      "mechanical memorization"
+     ],
+     "ans": "A",
+     "ev": "students should be able to name the 13th president of the United States but be utterly overwhelmed by a broken bike chain?",
+     "why": "能背总统却修不了车链→缺实践能力。",
+     "trap": "B/D 是书本教育已有之物；C 开拓精神无依据。"
+    },
+    {
+     "n": 22,
+     "stem": "There exists the prejudice that vocational education is for kids who ____.",
+     "o": [
+      "have a stereotyped mind",
+      "have no career motivation",
+      "are not academically successful",
+      "are financially disadvantaged"
+     ],
+     "ans": "C",
+     "ev": "that it's for kids who can't make it academically",
+     "why": "原句直接对应：学业上不成功的孩子。",
+     "trap": "A 偷换 stereotype 修饰偏见本身；B/D 无依据。"
+    },
+    {
+     "n": 23,
+     "stem": "We can infer from Paragraph 5 that high school graduates ____.",
+     "o": [
+      "used to have big financial concerns",
+      "used to have more job opportunities",
+      "are reluctant to work in manufacturing",
+      "are entitled to more educational privileges"
+     ],
+     "ans": "B",
+     "ev": "The job security that the US economy once offered to high school graduates has largely evaporated.",
+     "why": "曾有的工作保障已蒸发→过去机会更多。",
+     "trap": "A 反：曾有保障；C 不愿进制造业无依据；D 教育特权无依据。"
+    },
+    {
+     "n": 24,
+     "stem": "The headlong push into bachelor's degrees for all ____.",
+     "o": [
+      "helps create a lot of middle-skill jobs",
+      "may narrow the gap in working-class jobs",
+      "is expected to yield a better-trained workforce",
+      "indicates the overvaluing of higher education"
+     ],
+     "ans": "D",
+     "ev": "the headlong push into bachelor's degrees for all – and the subtle devaluing of anything less – misses an important point: That's not the only thing the American economy needs.",
+     "why": "人人本科+贬低其余→高估高等教育。",
+     "trap": "A/B/C 均与“缺口仍在、训练不足”相反。"
+    },
+    {
+     "n": 25,
+     "stem": "The author's attitude toward Koziatek's school can be described as ____.",
+     "o": [
+      "supportive",
+      "tolerant",
+      "disappointed",
+      "cautious"
+     ],
+     "ans": "A",
+     "ev": "Koziatek's school is a wake-up call. ... one obvious solution is staring us in the face.",
+     "why": "wake-up call/obvious solution→支持态度。",
+     "trap": "B 容忍含勉强；C/D 贬义或保留与褒义措辞矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "While fossil fuels – coal, oil, gas – still generate roughly 85 percent of the world's energy supply, it's clearer than ever that the future belongs to renewable sources such as wind and solar. The move to renewables is picking up momentum around the world: They now account for more than half of new power sources going on line.",
+    "Some growth stems from a commitment by governments and farsighted businesses to fund cleaner energy sources. But increasingly the story is about the plummeting prices of renewables, especially wind and solar. The cost of solar panels has dropped by 80 percent and the cost of wind turbines by close to one-third in the past eight years.",
+    "In many parts of the world renewable energy is already a principal energy source. In Scotland, for example, wind turbines provide enough electricity to power 95 percent of homes. While the rest of the world takes the lead, notably China and Europe, the United States is also seeing a remarkable shift. In March, for the first time, wind and solar power accounted for more than 10 percent of the power generated in the US, reported the US Energy Information Administration.",
+    "President Trump has underlined fossil fuels – especially coal – as the path to economic growth. In a recent speech in Iowa, he dismissed wind power as an unreliable energy source. But that message did not play well with many in Iowa, where wind turbines dot the fields and provide 36 percent of the state's electricity generation – and where tech giants like Microsoft are being attracted by the availability of clean energy to power their data centers.",
+    "The question \"what happens when the wind doesn't blow or the sun doesn't shine?\" has provided a quick put-down for skeptics. But a boost in the storage capacity of batteries is making their ability to keep power flowing around the clock more likely.",
+    "The advance is driven in part by vehicle manufacturers, who are placing big bets on battery-powered electric vehicles. Although electric cars are still a rarity on roads now, this massive investment could change the picture rapidly in coming years.",
+    "While there's a long way to go, the trend lines for renewables are spiking. The pace of change in energy sources appears to be speeding up – perhaps just in time to have a meaningful effect in slowing climate change. What Washington does – or doesn't do – to promote alternative energy may mean less and less at a time of a global shift in thought."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "The word \"plummeting\" (Line 3, Para. 2) is closest in meaning to ____.",
+     "o": [
+      "stabilizing",
+      "changing",
+      "falling",
+      "rising"
+     ],
+     "ans": "C",
+     "ev": "The cost of solar panels has dropped by 80 percent and the cost of wind turbines by close to one-third",
+     "why": "下句 dropped 复现→骤降 falling。",
+     "trap": "stabilizing/rising 反义；changing 过泛不表方向。"
+    },
+    {
+     "n": 27,
+     "stem": "According to Paragraph 3, the use of renewable energy in America ____.",
+     "o": [
+      "is progressing notably",
+      "is as extensive as in Europe",
+      "faces many challenges",
+      "has proved to be impractical"
+     ],
+     "ans": "A",
+     "ev": "the United States is also seeing a remarkable shift. In March, for the first time, wind and solar power accounted for more than 10 percent",
+     "why": "remarkable shift+首次破 10%→进展显著。",
+     "trap": "B 反：中欧领先；C/D 与向好数据相反。"
+    },
+    {
+     "n": 28,
+     "stem": "It can be learned that in Iowa, ____.",
+     "o": [
+      "wind is a widely used energy source",
+      "wind energy has replaced fossil fuels",
+      "tech giants are investing in clean energy",
+      "there is a shortage of clean energy supply"
+     ],
+     "ans": "A",
+     "ev": "where wind turbines dot the fields and provide 36 percent of the state's electricity generation",
+     "why": "风机遍布+供电 36%→风电被广泛使用。",
+     "trap": "B replaced 过强（36% 非全部）；C 偷换：巨头被清洁能源吸引来建数据中心，非投资清洁能源；D 反：availability 充足。"
+    },
+    {
+     "n": 29,
+     "stem": "Which of the following is true about clean energy according to Paragraphs 5&6?",
+     "o": [
+      "Its application has boosted battery storage.",
+      "It is commonly used in car manufacturing.",
+      "Its continuous supply is becoming a reality.",
+      "Its sustainable exploitation will remain difficult."
+     ],
+     "ans": "C",
+     "ev": "a boost in the storage capacity of batteries is making their ability to keep power flowing around the clock more likely.",
+     "why": "储能提升使全天候供电更可能→持续供应正成为现实。",
+     "trap": "A 因果倒置（是电动车投资推动储能）；B 反：electric cars still a rarity；D 反义。"
+    },
+    {
+     "n": 30,
+     "stem": "It can be inferred from the last paragraph that renewable energy ____.",
+     "o": [
+      "will bring the US closer to other countries",
+      "will accelerate global environmental change",
+      "is not really encouraged by the US government",
+      "is not competitive enough with regard to its cost"
+     ],
+     "ans": "C",
+     "ev": "What Washington does – or doesn't do – to promote alternative energy may mean less and less at a time of a global shift in thought.",
+     "why": "华盛顿推动与否越来越不重要+前文 Trump 贬风电→政府并不真正鼓励。",
+     "trap": "A 拉近他国无依据；B 反：slowing climate change；D 反：成本骤降。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "The power and ambition of the giants of the digital economy are astonishing—Amazon has just announced the purchase of the upmarket grocery chain Whole Foods for $13.5bn, but two years ago Facebook paid even more than that to acquire the WhatsApp messaging service, which doesn't have any physical product at all. What WhatsApp offered Facebook was an intricate and finely detailed web of its users' friendships and social lives.",
+    "Facebook promised the European commission then that it would not link phone numbers to Facebook identities, but it broke the promise almost as soon as the deal went through. Even without knowing what was in the messages, the knowledge of who sent them and to whom was enormously revealing and still could be. What political journalist, what party whip, would not want to know the makeup of the WhatsApp groups in which Theresa May's enemies are currently plotting? It may be that the value of Whole Foods to Amazon is not so much the 460 shops it owns, but the records of which customers have purchased what.",
+    "Competition law appears to be the only way to address these imbalances of power. But it is clumsy. For one thing, it is very slow compared to the pace of change within the digital economy. By the time a problem has been addressed and remedied it may have vanished in the marketplace, to be replaced by new abuses of power. But there is a deeper conceptual problem, too. Competition law as presently interpreted deals with financial disadvantage to consumers and this is not obvious when the users of these services don't pay for them. The users of their services are not their customers. That would be the people who buy advertising from them – and Facebook and Google, the two virtual giants, dominate digital advertising to the disadvantage of all other media and entertainment companies.",
+    "The product they're selling is data, and we, the users, convert our lives to data for the benefit of the digital giants. Just as some ants farm the bugs called aphids for the honeydew they produce when they feed, so Google farms us for the data that our digital lives yield. Ants keep predatory insects away from where their aphids feed; Gmail keeps the spammers out of our inboxes. It doesn't feel like a human or democratic relationship, even if both sides benefit."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "According to Paragraph 1, Facebook acquired WhatsApp for its ____.",
+     "o": [
+      "digital products",
+      "user information",
+      "physical assets",
+      "quality service"
+     ],
+     "ans": "B",
+     "ev": "What WhatsApp offered Facebook was an intricate and finely detailed web of its users' friendships and social lives.",
+     "why": "用户社交关系网→用户信息。",
+     "trap": "A 偷换 digital products（原文说无 physical product，但买的是数据非产品）；C 反：no physical product；D 服务质量无依据。"
+    },
+    {
+     "n": 32,
+     "stem": "Linking phone numbers to Facebook identities may ____.",
+     "o": [
+      "worsen political disputes",
+      "mess up customer records",
+      "pose a risk to Facebook users",
+      "mislead the European commission"
+     ],
+     "ans": "C",
+     "ev": "the knowledge of who sent them and to whom was enormously revealing and still could be. What political journalist, what party whip, would not want to know the makeup of the WhatsApp groups",
+     "why": "通信关系暴露隐私、可被政治利用→对用户构成风险。",
+     "trap": "A 政治 disputes 无依据（只是被窥探）；B 客户记录是 Whole Foods 例；D 误导委员会是违约而非链接后果。"
+    },
+    {
+     "n": 33,
+     "stem": "According to the author, competition law ____.",
+     "o": [
+      "should serve the new market powers",
+      "may worsen the economic imbalance",
+      "should not provide just one legal solution",
+      "cannot keep pace with the changing market"
+     ],
+     "ans": "D",
+     "ev": "it is very slow compared to the pace of change within the digital economy. By the time a problem has been addressed and remedied it may have vanished",
+     "why": "慢于数字经济变化→跟不上市场。",
+     "trap": "A 反：应制约而非服务；B 恶化失衡无依据；C 偷换 only way 是现状描述非规范主张。"
+    },
+    {
+     "n": 34,
+     "stem": "Competition law as presently interpreted can hardly protect Facebook users because ____.",
+     "o": [
+      "they are not defined as customers",
+      "they are not financially reliable",
+      "the services are generally digital",
+      "the services are paid for by advertisers"
+     ],
+     "ans": "A",
+     "ev": "Competition law as presently interpreted deals with financial disadvantage to consumers ... The users of their services are not their customers.",
+     "why": "法律只护消费者而用户不算客户→无法保护。",
+     "trap": "B 财务可靠无依据；C 数字化非原因；D 广告主付费是事实但非“难保护”的直接逻辑（核心是用户≠客户）。"
+    },
+    {
+     "n": 35,
+     "stem": "The ants analogy is used to illustrate ____.",
+     "o": [
+      "a win-win business model between digital giants",
+      "a typical competition pattern among digital giants",
+      "the benefits provided for digital giants' customers",
+      "the relationship between digital giants and their users"
+     ],
+     "ans": "D",
+     "ev": "Just as some ants farm the bugs called aphids for the honeydew they produce when they feed, so Google farms us for the data that our digital lives yield.",
+     "why": "蚂蚁养蚜虫=Google 养用户取数据→巨头与用户的关系。",
+     "trap": "A 巨头之间反（是巨头与用户）；B 竞争模式无依据；C 偷换 customers（用户非客户）。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "To combat the trap of putting a premium on being busy, Cal Newport, author of Deep Work: Rules for Focused Success in a Distracted World, recommends building a habit of \"deep work\" – the ability to focus without distraction.",
+    "There are a number of approaches to mastering the art of deep work – be it lengthy retreats dedicated to a specific task; developing a daily ritual; or taking a \"journalistic\" approach to seizing moments of deep work when you can throughout the day. Whichever approach, the key is to determine your length of focus time and stick to it.",
+    "Newport also recommends \"deep scheduling\" to combat constant interruptions and get more done in less time. \"At any given point, I should have deep work scheduled for roughly the next month. Once on the calendar, I protect this time like I would a doctor's appointment or important meeting\", he writes.",
+    "Another approach to getting more done in less time is to rethink how you prioritise your day – in particular how we craft our to-do lists. Tim Harford, author of Messy: The Power of Disorder to Transform Our Lives, points to a study in the early 1980s that divided undergraduates into two groups: some were advised to set out monthly goals and study activities; others were told to plan activities and goals in much more detail, day by day.",
+    "While the researchers assumed that the well-structured daily plans would be most effective when it came to the execution of tasks, they were wrong: the detailed daily plans demotivated students. Harford argues that inevitable distractions often render the daily to-do list ineffective, while leaving room for improvisation in such a list can reap the best results.",
+    "In order to make the most of our focus and energy, we also need to embrace downtime, or as Newport suggests, \"be lazy\".",
+    "\"Idleness is not just a vacation, an indulgence or a vice; it is as indispensable to the brain as vitamin D is to the body…[idleness] is, paradoxically, necessary to getting any work done,\" he argues.",
+    "Srini Pillay, an assistant professor of psychiatry at Harvard Medical School, believes this counterintuitive link between downtime and productivity may be due to the way our brains operate. When our brains switch between being focused and unfocused on a task, they tend to be more efficient.",
+    "\"What people don't realise is that in order to complete these tasks they need to use both the focus and unfocus circuits in their brain,\" says Pillay."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "The key to mastering the art of deep work is to ____.",
+     "o": [
+      "keep to your focus time",
+      "list your immediate tasks",
+      "make specific daily plans",
+      "seize every minute to work"
+     ],
+     "ans": "A",
+     "ev": "Whichever approach, the key is to determine your length of focus time and stick to it.",
+     "why": "stick to it = 守住专注时长。",
+     "trap": "B/C 是被反思的 to-do 细节；D 反：需 downtime。"
+    },
+    {
+     "n": 37,
+     "stem": "The study in the early 1980s cited by Harford shows that ____.",
+     "o": [
+      "distractions may actually increase efficiency",
+      "daily schedules are indispensable to studying",
+      "students are hardly motivated by monthly goals",
+      "detailed plans may not be as fruitful as expected"
+     ],
+     "ans": "D",
+     "ev": "the researchers assumed that the well-structured daily plans would be most effective ... they were wrong: the detailed daily plans demotivated students.",
+     "why": "预期最有效却挫伤积极性→细计划不如预期有效。",
+     "trap": "A 分心增效无依据；B 反：daily plans demotivated；C 偷换：被挫伤的是 daily 组非 monthly 组。"
+    },
+    {
+     "n": 38,
+     "stem": "According to Newport, idleness is ____.",
+     "o": [
+      "a desirable mental state for busy people",
+      "a major contributor to physical health",
+      "an effective way to save time and energy",
+      "an essential factor in accomplishing any work"
+     ],
+     "ans": "D",
+     "ev": "[idleness] is, paradoxically, necessary to getting any work done",
+     "why": "necessary to getting any work done→完成任何工作的必需因素。",
+     "trap": "A 心理状态片面；B 偷换 vitamin D 比喻（ indispensable to brain 非身体健康）；C 省时间无依据。"
+    },
+    {
+     "n": 39,
+     "stem": "Pillay believes that our brains' shift between being focused and unfocused ____.",
+     "o": [
+      "can result in psychological well-being",
+      "can bring about greater efficiency",
+      "is aimed at better balance in work",
+      "is driven by task urgency"
+     ],
+     "ans": "B",
+     "ev": "When our brains switch between being focused and unfocused on a task, they tend to be more efficient.",
+     "why": "more efficient 直接对应。",
+     "trap": "A 心理健康无依据；C 平衡无依据；D 任务紧迫无依据。"
+    },
+    {
+     "n": 40,
+     "stem": "This text is mainly about ____.",
+     "o": [
+      "ways to relieve the tension of busy life",
+      "approaches to getting more done in less time",
+      "the key to eliminating distractions",
+      "the cause of the lack of focus time"
+     ],
+     "ans": "B",
+     "ev": "Newport also recommends \"deep scheduling\" to combat constant interruptions and get more done in less time. ... Another approach to getting more done in less time",
+     "why": "全文列举深度工作、深度排程、留白清单、休息等“少时多产”方法。",
+     "trap": "A 减压片面；C 消除分心过强（是管理而非消除）；D 原因非主旨。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "ptitle": "Five ways to make conversation with anyone",
+   "dirs": [
+    "Directions:",
+    "Read the following text and answer the questions by choosing the most suitable subheading from the list A-G for each of the numbered paragraphs (41-45). There are two extra subheadings which you do not need to use. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "Just say it"
+    ],
+    [
+     "B",
+     "Be present"
+    ],
+    [
+     "C",
+     "Pay a unique compliment"
+    ],
+    [
+     "D",
+     "Name, places, things"
+    ],
+    [
+     "E",
+     "Find the \"me too\"s"
+    ],
+    [
+     "F",
+     "Skip the small talk"
+    ],
+    [
+     "G",
+     "Ask for an opinion"
+    ]
+   ],
+   "paras": [
+    "Conversations are links, which means when you have a conversation with a new person a link gets formed and every conversation you have after that moment will strengthen the link.",
+    "You meet new people every day: the grocery worker, the cab driver, new people at work or the security guard at the door. Simply starting a conversation with them will form a link.",
+    "Here are five simple ways that you can make the first move and start a conversation with strangers."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "Suppose you are in a room with someone you don't know and something within you says \"I want to talk with this person\" – this is something that mostly happens with all of us. You wanted to say something – the first word – but it just won't come out, it feels like it is stuck somewhere. I know the feeling and here is my advice: just get it out.",
+      "Just think: what is the worst that could happen? They won't talk with you? Well, they are not talking with you now! So keep it simple: \"Hi\", \"Hey\" or \"Hello\" – do the best you can to gather all of the enthusiasm and energy you can, put on a big smile and say \"Hi\"."
+     ],
+     "ans": "A",
+     "ev": "here is my advice: just get it out. ... put on a big smile and say \"Hi\".",
+     "why": "把第一句话说出口→Just say it。",
+     "trap": "F 跳过寒暄是下一段（本段恰恰主张说 Hi）。"
+    },
+    {
+     "n": 42,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "It is a problem all of us face; you have limited time with the person that you want to talk with and you want to make this talk memorable.",
+      "Honestly, if we got stuck in the rut of \"hi\", \"hello\", \"how are you?\" and \"what is going on?\", you will fail to give the initial jolt to the conversation that can make it so memorable.",
+      "So don't be afraid to ask more personal questions. Trust me, you'll be surprised to see how much people are willing to share if you just ask."
+     ],
+     "ans": "F",
+     "ev": "if we got stuck in the rut of \"hi\", \"hello\", \"how are you?\" ... So don't be afraid to ask more personal questions.",
+     "why": "别困在寒暄套路、问更私人的问题→Skip the small talk。",
+     "trap": "G 征求意见无依据（是 personal questions 非 opinion）。"
+    },
+    {
+     "n": 43,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "When you meet a person for the first time, make an effort to find the things which you and that person have in common so that you can build the conversation from that point. When you start conversation from there and then move outwards, you'll find all of a sudden that the conversation becomes a lot easier."
+     ],
+     "ans": "E",
+     "ev": "make an effort to find the things which you and that person have in common",
+     "why": "找共同点→“我也是”时刻，Find the \"me too\"s。",
+     "trap": "C 独特赞美无依据。"
+    },
+    {
+     "n": 44,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "Imagine you are pouring your heart out to someone and they are just busy on their phone, and if you ask for their attention you get the response \"I can multitask\".",
+      "So when someone tries to communicate with you, just be in that communication wholeheartedly. Make eye contact. Trust me, eye contact is where all the magic happens. When you make eye contact, you can feel the conversation."
+     ],
+     "ans": "B",
+     "ev": "just be in that communication wholeheartedly. Make eye contact.",
+     "why": "全心在场、眼神交流→Be present。",
+     "trap": "G 征求意见无依据；C 赞美无依据。"
+    },
+    {
+     "n": 45,
+     "stem": "_________________________",
+     "o": [],
+     "para": [
+      "You all came into a conversation where you first met the person, but after some time you may have met again and have forgotten their name. Isn't that awkward! So, remember the little details of the people you met or you talked with; perhaps the places they have been to, the places they want to go, the things they like, the things they hate – whatever you talk about.",
+      "When you remember such things you can automatically become an investor in their wellbeing. So they feel a responsibility to you to keep that relationship going."
+     ],
+     "ans": "D",
+     "ev": "remember the little details ... perhaps the places they have been to, the places they want to go, the things they like, the things they hate",
+     "why": "名字、地点、事物细节→Name, places, things。",
+     "trap": "C 赞美、G 意见均无依据。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "A fifth grader gets a homework assignment to select his future career path from a list of occupations. He ticks \"astronaut\" but quickly adds \"scientist\" to the list and selects it as well. The boy is convinced that if he reads enough, he can explore as many career paths as he likes. And so he reads – everything from encyclopedias to science fiction novels. He reads so passionately that his parents have to institute a \"no reading policy\" at the dinner table.",
+    "That boy was Bill Gates, and he hasn't stopped reading yet – not even after becoming one of the most successful people on the planet. Nowadays, his reading material has changed from science fiction and reference books: recently, he revealed that he reads at least 50 nonfiction books a year. Gates chooses nonfiction titles because they explain how the world works. \"Each book opens up new avenues of knowledge to explore\", Gates says."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>一个五年级学生接到一份作业：从职业清单中选出自己未来的职业道路。他勾选了“宇航员”，又迅速在清单上添上“科学家”并一并选中。男孩坚信，只要读得足够多，就能想探索多少条职业路就探索多少条。于是他读——从百科全书到科幻小说，无所不读。他读得如此痴迷，以至于父母不得不在餐桌上立下“禁读规定”。</p><p>那个男孩就是比尔·盖茨，而他至今没有停止阅读——即便已成为地球上最成功的人之一。如今他的读物已从科幻小说和工具书转变：最近他透露，自己每年至少读 50 本非虚构类图书。盖茨选择非虚构类书籍，因为它们解释世界如何运转。“每一本书都开辟了可供探索的新知识路径，”盖茨说。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose you have to cancel your travel plan and will not be able to visit Professor Smith. Write him an email to</p><p class=\"ind2\">1) apologize and explain the situation, and</p><p class=\"ind2\">2) suggest a future meeting.</p><p class=\"ind\">You should write about 100 words on the ANSWER SHEET.</p><p class=\"ind\">Do not use your own name. Use “Li Ming” instead.</p><p class=\"ind\">Do not write your address. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Professor Smith,</p><p>I am writing to apologize for having to cancel my travel plan and my visit to you next week. An urgent family matter has arisen: my father is hospitalized and I must stay to take care of him, so I cannot leave the city as scheduled.</p><p>I wonder whether we could rearrange our meeting for sometime next month, when the situation settles down. I would also be happy to talk with you online in the meantime if that is convenient.</p><p>Sorry again for any inconvenience caused, and thank you for your understanding.</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the chart below. In your writing, you should</p><p class=\"ind2\">1) interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">2017年某市消费者选择餐厅时的关注因素</div><div class=\"pie-wrap\"><div class=\"pie-disc\" style=\"background:conic-gradient(#f8c88c 0 8.4%, #90ee90 8.4% 32.2%, #64a8f0 32.2% 59%, #f89898 59% 95.3%, #b8b8e8 95.3% 100%)\"></div><div class=\"pie-leg\"><span><i style=\"background:#f89898\"></i>特色 36.30%</span><span><i style=\"background:#64a8f0\"></i>服务 26.80%</span><span><i style=\"background:#90ee90\"></i>环境 23.80%</span><span><i style=\"background:#f8c88c\"></i>价格 8.40%</span><span><i style=\"background:#b8b8e8\"></i>其他 4.70%</span></div></div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The pie chart above illustrates the factors consumers in a certain city cared about when choosing restaurants in 2017. As is clearly shown, distinctive features rank first at 36.3%, followed by service (26.8%) and environment (23.8%), while price and other factors account for only 8.4% and 4.7% respectively.</p><p>Several factors may account for this pattern. For one thing, with rising living standards, diners now pursue unique experiences and quality service rather than merely filling their stomachs cheaply. For another, a pleasant environment and a restaurant's speciality have become key signals of quality in a competitive catering market.</p><p>In my view, this shift reflects consumers' upgrading demand. Restaurant owners should therefore cultivate their own specialities and improve service and ambiance, instead of relying on price wars, so as to win lasting customer loyalty.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2018_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2018 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2018_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>

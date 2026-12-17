@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读救命词表 · 考研英语二</title>
+<style>
+  /* ===== 六套主题变量（与练习页同口径） ===== */
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --tag-line:#a8d4ae; --tag-bg:#dff2e1; --okbg:#d9f0e0;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px; text-decoration:none; color:inherit}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .acts{display:flex; gap:8px; align-items:center}
+  button{cursor:pointer; font-family:inherit}
+  .acts button,.acts a.btn{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .acts button:hover,.acts a.btn:hover{border-color:var(--hover-line)}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge);
+    padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  main{max-width:880px; margin:0 auto; padding:22px 16px 60px}
+  h1{font-size:22px; letter-spacing:.5px; margin:4px 0 2px; text-align:center}
+  .page-sub{text-align:center; font-size:13px; color:var(--muted); margin:0 0 22px}
+  section{margin-bottom:30px; scroll-margin-top:80px}
+  h2{font-size:18px; margin:0 0 4px; letter-spacing:.3px}
+  .sec-sub{font-size:13px; color:var(--muted); margin:0 0 12px}
+  .card{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;
+    box-shadow:inset 0 1px 0 var(--glass-edge);
+  }
+  .card h3{margin:0 0 8px; font-size:15px; color:var(--accent)}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .en{font-family:Georgia,"Times New Roman",serif}
+  .hl{background:var(--tag-bg); border:1px solid var(--tag-line); border-radius:12px; padding:10px 14px; font-size:14px; margin:0 0 12px}
+  /* 词条卡网格：手机单列、桌面多列 */
+  .wgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
+  .wcard{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+    box-shadow:inset 0 1px 0 var(--glass-edge);
+  }
+  .wcard b{display:block; font-size:16.5px; font-family:Georgia,serif; letter-spacing:.2px}
+  .wcard .m{display:block; font-size:13px; color:var(--muted); margin:2px 0 6px}
+  .wcard .e{display:block; font-size:13.5px; font-family:Georgia,serif; line-height:1.65}
+  textarea{
+    width:100%; min-height:130px; resize:vertical;
+    background:var(--opt-bg); color:var(--ink); border:1px solid var(--line); border-radius:10px;
+    padding:10px 12px; font:inherit; font-size:14.5px; line-height:1.7;
+  }
+  textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; font-size:14px}
+  th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+  th{font-size:12px; color:var(--muted); letter-spacing:.5px; white-space:nowrap}
+  table.tight{min-width:430px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  footer a{color:var(--accent)}
+  @media (max-width:640px){
+    body{font-size:15.5px}
+    .card{padding:14px 14px}
+    .wgrid{grid-template-columns:1fr}
+    h1{font-size:20px}
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .card,.wcard,.themepanel{background:var(--card); background-image:none}
+    header.bar{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .card,.wcard,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    body::before{display:none}
+    header.bar,.themepanel,.acts{display:none}
+    .card,.wcard{background:#fff; background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('extras_words_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><b>阅读救命词表</b><span>考研英语二 · 网页版</span></a>
+  <div class="acts">
+    <a class="btn" href="reading-lifesaving-words.pdf"><span>PDF 版</span></a>
+    <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+  </div>
+</header>
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<main>
+  <h1>阅读救命词表</h1>
+  <p class="page-sub">逻辑词管句子往哪拐 · 态度词管作者夸还是骂 · 题干动词管题目在问什么</p>
+
+  <!-- ===== 逻辑词 ===== -->
+  <section>
+    <h2>逻辑词（12）</h2>
+    <p class="sec-sub">看到就往后拐，句子方向由它决定</p>
+    <div class="wgrid">
+      <div class="wcard"><b>while</b><span class="m">虽然；而（对比）</span><span class="e">"While books are at the heart of any library, a multitude of other services are offered."</span></div>
+      <div class="wcard"><b>yet</b><span class="m">然而（句首转折）</span><span class="e">"Yet still our libraries are often overlooked and underappreciated."</span></div>
+      <div class="wcard"><b>despite</b><span class="m">尽管（后接名词）</span><span class="e">"Despite the turnout, gate donations reached their lowest point in our history."</span></div>
+      <div class="wcard"><b>although</b><span class="m">尽管（后接从句）</span><span class="e">"Although the data is incomplete, the overall trend is clear."</span></div>
+      <div class="wcard"><b>rather than</b><span class="m">而不是</span><span class="e">"It is really about people rather than what gets planted in the ground."</span></div>
+      <div class="wcard"><b>instead</b><span class="m">相反；代替</span><span class="e">"Cities are not building more roads; they are investing in trains instead."</span></div>
+      <div class="wcard"><b>therefore</b><span class="m">因此</span><span class="e">"The rule was unclear; therefore, few farmers applied for it."</span></div>
+      <div class="wcard"><b>otherwise</b><span class="m">否则</span><span class="e">"People need to be ready. Otherwise, you miss the boat and lose all the seed."</span></div>
+      <div class="wcard"><b>in turn</b><span class="m">进而；反过来</span><span class="e">"Better seeds lead, in turn, to higher yields and steadier incomes."</span></div>
+      <div class="wcard"><b>in fact</b><span class="m">事实上（常表转折）</span><span class="e">"In fact, "becoming more efficient" is part of the problem."</span></div>
+      <div class="wcard"><b>after all</b><span class="m">毕竟</span><span class="e">"After all, if everyone you know is going to college, it seems silly to stay back."</span></div>
+      <div class="wcard"><b>on the contrary</b><span class="m">恰恰相反</span><span class="e">"The results were not disappointing; on the contrary, they exceeded expectations."</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 态度词 ===== -->
+  <section>
+    <h2>态度词（16）</h2>
+    <p class="sec-sub">决定作者是夸还是骂，推断题和态度题全靠它</p>
+    <div class="wgrid">
+      <div class="wcard"><b>overlook</b><span class="m">忽视</span><span class="e">"Yet still our libraries are often overlooked and underappreciated."</span></div>
+      <div class="wcard"><b>underappreciate</b><span class="m">低估；不重视</span><span class="e">"Yet still our libraries are often overlooked and underappreciated."</span></div>
+      <div class="wcard"><b>decline</b><span class="m">下降；衰退</span><span class="e">"The decline in American manufacturing is a common refrain."</span></div>
+      <div class="wcard"><b>recommend</b><span class="m">建议；推荐</span><span class="e">"Newport also recommends "deep scheduling" to combat constant interruptions."</span></div>
+      <div class="wcard"><b>concern</b><span class="m">担忧；关切</span><span class="e">"There are growing concerns over the loss of public spaces."</span></div>
+      <div class="wcard"><b>criticize</b><span class="m">批评</span><span class="e">"Critics argue that the policy mainly benefits large firms."</span></div>
+      <div class="wcard"><b>skeptical</b><span class="m">怀疑的</span><span class="e">"Some economists remain skeptical about the forecast."</span></div>
+      <div class="wcard"><b>promising</b><span class="m">有前景的</span><span class="e">"The early results are promising, but more trials are needed."</span></div>
+      <div class="wcard"><b>reluctant</b><span class="m">不情愿的</span><span class="e">"Many young workers are reluctant to work in manufacturing."</span></div>
+      <div class="wcard"><b>undermine</b><span class="m">削弱；损害</span><span class="e">"Any comments that undermine those feelings of self-worth can be uncomfortable."</span></div>
+      <div class="wcard"><b>favor</b><span class="m">偏爱；支持</span><span class="e">"Students who stand out in one activity will be favored by top-tier institutions."</span></div>
+      <div class="wcard"><b>oppose</b><span class="m">反对</span><span class="e">"Local residents opposed the plan to close the library."</span></div>
+      <div class="wcard"><b>dismiss</b><span class="m">否定；不屑一顾</span><span class="e">"In a recent speech he dismissed wind power as an unreliable energy source."</span></div>
+      <div class="wcard"><b>warn</b><span class="m">警告</span><span class="e">"Researchers warn that the gap between rich and poor schools may widen."</span></div>
+      <div class="wcard"><b>doubt</b><span class="m">怀疑（动词）</span><span class="e">"Few doubt that the change is necessary; the question is how fast."</span></div>
+      <div class="wcard"><b>praise</b><span class="m">称赞</span><span class="e">"The report praises the scheme for reaching children in rural areas."</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 自留空白 ===== -->
+  <section>
+    <div class="card">
+      <h3>↓ 这块空白留给你自己</h3>
+      <p class="sec-sub" style="margin:0 0 8px">做错的题、总是反应不过来的词，随手写在这里，明天只看这一块。内容保存在本机浏览器。</p>
+      <textarea id="noteBox" placeholder="例如：2024 Text 3 第 32 题，dismiss 没反应过来……"></textarea>
+    </div>
+  </section>
+
+  <!-- ===== 题干动词 ===== -->
+  <section>
+    <h2>题干动词（12）</h2>
+    <p class="sec-sub">看不懂它就不知道题目在问什么</p>
+    <div class="wgrid">
+      <div class="wcard"><b>argue</b><span class="m">主张；论证</span><span class="e">“Coyle argues in her new book that economic growth should be redefined.”</span></div>
+      <div class="wcard"><b>suggest</b><span class="m">表明；建议</span><span class="e">“The data suggests that the trend has already begun to slow.”</span></div>
+      <div class="wcard"><b>imply</b><span class="m">暗示</span><span class="e">“What does the author imply about the existing health privacy law?”</span></div>
+      <div class="wcard"><b>indicate</b><span class="m">表明</span><span class="e">“The survey conducted by Harris Poll indicates that attitudes are shifting.”</span></div>
+      <div class="wcard"><b>cite</b><span class="m">引用；举…为例</span><span class="e">“Radesky cites the “still face experiment” to show that infants react to screens.”</span></div>
+      <div class="wcard"><b>attribute</b><span class="m">把…归因于</span><span class="e">“Economists attribute the rise in prices to higher transport costs.”</span></div>
+      <div class="wcard"><b>illustrate</b><span class="m">说明；例证</span><span class="e">“The ants analogy is used to illustrate how the system fails.”</span></div>
+      <div class="wcard"><b>justify</b><span class="m">证明…正当</span><span class="e">“It is hard to justify the extra cost on environmental grounds.”</span></div>
+      <div class="wcard"><b>note</b><span class="m">指出；注意到</span><span class="e">“While admitting that climate is a key element, Moritz notes that money matters more.”</span></div>
+      <div class="wcard"><b>hold</b><span class="m">认为；主张</span><span class="e">“Kotharkar holds that a vulnerability map can help cities prepare.”</span></div>
+      <div class="wcard"><b>suspect</b><span class="m">猜想；怀疑</span><span class="e">“Eric Schwitzgebel suspects that the students’ change in behavior is temporary.”</span></div>
+      <div class="wcard"><b>intend</b><span class="m">打算；旨在</span><span class="e">“The additional regulations under the CCPA are intended to protect users.”</span></div>
+    </div>
+  </section>
+
+  <p class="hl">时间不够就只背这 8 个：but / however / yet • overlook • decline • recommend • suggest • imply • cite —— 转折、态度、题干三类里最高频的都在里面，其余的三十二个是锦上添花。</p>
+
+  <!-- ===== 实战 walkthrough ===== -->
+  <section>
+    <h2>拿这三组词读一篇（以 2026 年 Text 1 为例）</h2>
+    <div class="card">
+      <h3>① 先找转折词</h3>
+      <p class="en">“While books are, and should always be, at the heart of any library, a multitude of other services are offered.”</p>
+      <p>后半句才是重心：图书馆不只是书，还有一堆别的服务。第22题的答案就在这里。</p>
+    </div>
+    <div class="card">
+      <h3>② 再圈态度词</h3>
+      <p class="en">“Yet still our libraries are often overlooked and underappreciated. There is an overall decline in visits.”</p>
+      <p>三个词连起来就是 “被忽视、被低估、人还越来越少” = 作者在替图书馆说话。第 23 题选 “该被更多关注”。</p>
+    </div>
+    <div class="card">
+      <h3>③ 最后看题干动词</h3>
+      <p class="en">“What was the author commissioned to do about English public libraries?”</p>
+      <p>commissioned to do = 被委托做什么，回原文就是 “conduct an independent review”，第 21 题选 look into。</p>
+    </div>
+  </section>
+
+  <!-- ===== 判废五类 ===== -->
+  <section>
+    <h2>拿到四个选项，先按这五类判废</h2>
+    <div class="card">
+      <div class="tblwrap"><table class="tight">
+        <tr><td><span>绝对化 must / never / all / only</span></td><td><span>→ 原文语气没这么硬，直接排</span></td></tr>
+        <tr><td><span>范围扩大 some → all、两座城市 → nationwide</span></td><td><span>→ 把局部说成整体</span></td></tr>
+        <tr><td><span>偷换主体 动作的人或对象被换了</span></td><td><span>→ 原文是 “部门委托我”，选项说 “读者提意见”</span></td></tr>
+        <tr><td><span>原词拼贴 原词很多，逻辑对不上</span></td><td><span>→ memberships → lifetime memberships</span></td></tr>
+        <tr><td><span>跨段错位 拿上一段的说法回答这一段</span></td><td><span>→ 建议在最后一段，融资在第 5 段</span></td></tr>
+      </table></div>
+    </div>
+    <p class="hl">两小时背法：上午 30 分钟通读一遍，只求眼熟；晚上遮住释义自测，卡壳的抄一遍；明天早上只看抄过的那几个。三组词各管一件事——逻辑词管句子往哪拐，态度词管作者夸还是骂，题干动词管题目在问什么。</p>
+  </section>
+</main>
+
+<footer>
+  <span>考研英语二 · 真题练习 ｜ </span><a href="reading-lifesaving-words.pdf"><span>下载 PDF 版</span></a><span> ｜ </span><a href="../"><span>返回站点首页</span></a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'extras_words_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+(function(){
+  /* 自留笔记本地保存 */
+  var K = 'extras_words_note';
+  var box = document.getElementById('noteBox');
+  try{ box.value = localStorage.getItem(K) || ''; }catch(e){}
+  box.addEventListener('input', function(){
+    try{ localStorage.setItem(K, box.value); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

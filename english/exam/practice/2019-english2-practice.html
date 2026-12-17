@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2019 英语二真题 · 点选项出答案</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fffdf9; --ink:#20201d; --muted:#8a857c;
+    --line:#e2dcd2; --accent:#1f6f5c; --ok:#1f7a4d; --okbg:#e8f5ee;
+    --bad:#b4372e; --badbg:#fbeae8; --mark:#fff6d6;
+    --bar-bg:rgba(255,253,249,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f7fbf9;
+    --hover-line:#c9c1b3; --qn-bg:#efeae1; --qn-ink:#5a544a; --pn-bg:#f1ede5;
+    --track:#f1ede5; --fill:#7fae9d; --barval:#5a544a; --tag-line:#cfe0d9; --tag-bg:#eef6f3;
+    --trap:#7a4a20; --bline:#8a857c;
+    --card-glass:rgba(255,253,249,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(196,164,105,.26);
+    --glass-edge:rgba(255,255,255,.55);
+  }
+  html[data-theme="white"]{
+    --bg:#ffffff; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+    --bar-bg:rgba(255,255,255,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f5f5f7;
+    --hover-line:#b9b9c0; --qn-bg:#f0f0f2; --qn-ink:#48484a; --pn-bg:#f0f0f2;
+    --track:#ececef; --barval:#48484a; --bline:#8e8e93;
+    --card-glass:rgba(255,255,255,.60); --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="black"]{
+    --bg:#393436; --card:#403b3d; --ink:#a9a5a4; --muted:#8b8786; --line:#555052;
+    --accent:#4cc38a; --ok:#30d158; --okbg:rgba(48,209,88,.16);
+    --bad:#ff6961; --badbg:rgba(255,105,97,.16); --mark:rgba(255,214,10,.2);
+    --bar-bg:rgba(75,71,72,.60); --btn-bg:#575254; --opt-bg:#4b4748; --opt-hover:#575254;
+    --hover-line:#6b6668; --qn-bg:#575254; --qn-ink:#c6c2c1; --pn-bg:#4b4748;
+    --track:#575254; --fill:#4cc38a; --barval:#c6c2c1; --tag-line:#3f5a4e; --tag-bg:#37473f;
+    --trap:#e0a878; --bline:#8b8786;
+    --card-glass:rgba(64,59,61,.60); --wash-a:rgba(76,195,138,.26); --wash-b:rgba(140,120,160,.28);
+    --glass-edge:rgba(255,255,255,.10);
+  }
+  html[data-theme="green"]{
+    --bg:#c7edcc; --card:#eaf7ec; --ink:#1f2a22; --muted:#5f7a66; --line:#a8d4ae;
+    --bar-bg:rgba(234,247,236,.62); --btn-bg:#f4fbf4; --opt-bg:#f4fbf4; --opt-hover:#ffffff;
+    --hover-line:#7fbf8a; --qn-bg:#d8efdb; --qn-ink:#3c5a44; --pn-bg:#d8efdb;
+    --track:#d8efdb; --fill:#5da271; --barval:#3c5a44; --tag-line:#a8d4ae; --tag-bg:#dff2e1;
+    --okbg:#d9f0e0; --bline:#5f7a66;
+    --card-glass:rgba(234,247,236,.60); --wash-a:rgba(31,111,92,.22); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="yellow"]{
+    --bg:#faf3d9; --card:#fffbe9; --ink:#2b2718; --muted:#8a8158; --line:#e0d5ac;
+    --bar-bg:rgba(255,251,233,.62); --btn-bg:#fffdf2; --opt-bg:#fffdf2; --opt-hover:#ffffff;
+    --hover-line:#c9bc85; --qn-bg:#f1e8c8; --qn-ink:#5f5738; --pn-bg:#f1e8c8;
+    --track:#f1e8c8; --barval:#5f5738; --tag-line:#d8cc9c; --tag-bg:#f6efd2;
+    --mark:#ffefb8; --bline:#8a8158;
+    --card-glass:rgba(255,251,233,.60); --wash-a:rgba(214,178,66,.26); --wash-b:rgba(255,255,255,.5);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  html[data-theme="gray"]{
+    --bg:#e8e8ed; --card:#f7f7fa; --ink:#1d1d1f; --muted:#6e6e73; --line:#c7c7cc;
+    --bar-bg:rgba(247,247,250,.62); --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#f0f0f5;
+    --hover-line:#a1a1a6; --qn-bg:#dcdce2; --qn-ink:#48484a; --pn-bg:#dcdce2;
+    --track:#dcdce2; --fill:#8e8e93; --barval:#48484a; --tag-line:#c7c7cc; --tag-bg:#ececf1;
+    --bline:#8e8e93;
+    --card-glass:rgba(247,247,250,.60); --wash-a:rgba(0,113,227,.14); --wash-b:rgba(94,92,230,.12);
+    --glass-edge:rgba(255,255,255,.6);
+  }
+  .themewrap{position:relative}
+  #themeBtn{display:inline-flex; align-items:center; gap:6px}
+  .tdot{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); background:var(--bg)}
+  .themepanel{
+    display:none; position:fixed; right:16px; top:64px; z-index:40; width:196px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18); padding:10px; transform-origin:top right;
+  }
+  .themepanel.open{display:block; animation:tpop .16s ease-out}
+  @keyframes tpop{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:none}}
+  .tp-title{display:block; font-size:11px; color:var(--muted); letter-spacing:.5px; margin:0 0 6px 2px}
+  .tp-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .themepanel .swbtn{
+    display:flex; align-items:center; gap:7px; width:100%;
+    border:1px solid transparent; background:transparent; border-radius:8px;
+    padding:6px 8px; font-size:13px; color:var(--ink);
+  }
+  .themepanel .swbtn:hover{background:var(--opt-hover); border-color:var(--line)}
+  .themepanel .swbtn:active{transform:scale(.97)}
+  .themepanel .swbtn.sel{border-color:var(--accent); background:var(--tag-bg); font-weight:600}
+  .sw{flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){
+    .themepanel.open{animation:none}
+    .themepanel .swbtn:active{transform:none}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  /* ===== 磨玻璃：固定底色晕，供半透明表面透模糊 ===== */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  /* ===== 吸顶条 ===== */
+  header.bar{
+    position:sticky; top:0; z-index:20; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px);
+    backdrop-filter:saturate(180%) blur(28px); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; flex:1 1 220px}
+  .brand b{font-size:16px; letter-spacing:.5px}
+  .brand span{font-size:12px; color:var(--muted)}
+  .stats{display:flex; gap:16px; flex-wrap:wrap}
+  .stat{display:flex; flex-direction:column; line-height:1.2}
+  .stat .k{font-size:11px; color:var(--muted); letter-spacing:.5px}
+  .stat .v{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .acts{display:flex; gap:8px}
+  button{cursor:pointer; font-family:inherit}
+  .acts button{
+    border:1px solid var(--line); background:var(--btn-bg); color:var(--ink);
+    border-radius:999px; padding:5px 12px; font-size:13px;
+  }
+  .acts button:hover{border-color:var(--hover-line)}
+  /* ===== 目录 ===== */
+  nav.chips{
+    position:sticky; top:57px; z-index:19; background:var(--bar-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(28px); backdrop-filter:saturate(180%) blur(28px);
+    padding:10px 16px 8px; display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  nav.chips a{
+    white-space:nowrap; text-decoration:none; color:var(--ink); font-size:13px;
+    border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px;
+  }
+  nav.chips a:hover{border-color:var(--accent); color:var(--accent)}
+  /* ===== 主体 ===== */
+  main{max-width:880px; margin:0 auto; padding:22px 16px 80px}
+  section{margin-bottom:38px; scroll-margin-top:120px}
+  .sec-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .sec-h h2{margin:0; font-size:21px; letter-spacing:.3px}
+  .sec-h .tag{font-size:12px; color:var(--accent); border:1px solid var(--tag-line); background:var(--tag-bg); border-radius:999px; padding:2px 9px}
+  .sec-sub{margin:2px 0 14px; font-size:13px; color:var(--muted)}
+  /* 原文 */
+  .passage{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin-bottom:20px;
+  }
+  .passage p{margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em}
+  .passage p:last-child{margin-bottom:0}
+  .pn{
+    display:inline-block; font-family:-apple-system,"Segoe UI",sans-serif; font-size:10.5px;
+    font-weight:700; color:var(--muted); background:var(--pn-bg); border-radius:4px;
+    padding:0 5px; margin-right:7px; vertical-align:2px; letter-spacing:.5px;
+  }
+  /* 小标题列表 */
+  .heads{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px 14px; margin:0 0 16px}
+  .heads div{font-family:Georgia,serif; font-size:15.5px}
+  .heads b{display:inline-block; width:18px; color:var(--accent)}
+  /* 题目 */
+  .q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .qh{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+  .qn{
+    flex:0 0 auto; min-width:26px; height:26px; border-radius:8px; background:var(--qn-bg);
+    color:var(--qn-ink); font-size:12.5px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; margin-top:2px; padding:0 5px;
+  }
+  .q.done-ok .qn{background:var(--okbg); color:var(--ok)}
+  .q.done-bad .qn{background:var(--badbg); color:var(--bad)}
+  .stem{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.65}
+  .opts{display:flex; flex-direction:column; gap:8px}
+  .opts.grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .opt{
+    display:flex; gap:9px; align-items:flex-start; text-align:left; width:100%;
+    border:1px solid var(--line); background:var(--opt-bg); border-radius:10px;
+    padding:8px 12px; font-size:15.5px; color:var(--ink); line-height:1.55;
+    font-family:Georgia,"Times New Roman",serif; transition:border-color .12s, background .12s;
+  }
+  .opt .k{flex:0 0 auto; font-weight:700; color:var(--muted); font-family:-apple-system,sans-serif; font-size:13px; padding-top:2px}
+  .opt:hover:not(.lock){border-color:var(--accent); background:var(--opt-hover)}
+  .opt.lock{cursor:default}
+  .opt.correct{border-color:var(--ok); background:var(--okbg)}
+  .opt.correct .k{color:var(--ok)}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .k{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opt .mk{margin-left:auto; font-size:13px; font-family:-apple-system,sans-serif; font-weight:700}
+  /* 解析 */
+  .exp{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px; font-size:14.5px; line-height:1.75}
+  .exp.show{display:block}
+  .exp .row{margin-bottom:8px}
+  .exp .row:last-child{margin-bottom:0}
+  .exp .lb{font-size:11.5px; color:var(--muted); letter-spacing:.5px; display:block; margin-bottom:2px}
+  .exp .ev{font-family:Georgia,serif; background:var(--mark); padding:1px 4px; border-radius:3px}
+  .exp .trap{color:var(--trap)}
+  .redo{
+    margin-top:10px; border:1px solid var(--line); background:var(--btn-bg); border-radius:999px;
+    padding:3px 11px; font-size:12.5px; color:var(--muted);
+  }
+  .redo:hover{color:var(--ink); border-color:var(--hover-line)}
+  /* 图表（原卷中文标签） */
+  .chart{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px}
+  .chart-title{font-size:14px; font-weight:700; text-align:center; margin-bottom:12px}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .bar-label{flex:0 0 52px; font-size:13.5px; text-align:right}
+  .bar-track{flex:1 1 auto; height:16px; background:var(--track); border-radius:4px; overflow:hidden}
+  .bar-fill{display:block; height:100%; background:var(--fill); border-radius:4px}
+  .bar-val{flex:0 0 62px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--barval)}
+  .chart-note{font-size:12px; color:var(--muted); margin-top:8px}
+  /* 参考译文 / 范文折叠 */
+  details.ref{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 18px; margin-bottom:14px}
+  details.ref summary{cursor:pointer; font-size:13.5px; color:var(--accent); font-weight:600}
+  details.ref .refbody{margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14.5px; line-height:1.85}
+  details.ref .refbody p{margin:0 0 10px}
+  details.ref .refbody p:last-child{margin-bottom:0}
+  details.ref .refen p{font-family:Georgia,"Times New Roman",serif; font-size:15.5px}
+
+  /* ===== 原卷版式 ===== */
+  .paper-title{text-align:center; font-size:20px; font-weight:700; letter-spacing:1px; margin:4px 0 26px}
+  .pre{text-align:center; font-size:17px; font-weight:700; line-height:1.7; margin:30px 0 4px; font-family:Georgia,"Times New Roman",serif}
+  .sec-h{justify-content:center}
+  .sec-h h2{font-size:17px; font-family:Georgia,"Times New Roman",serif}
+  .dirs{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.75; margin:8px 0 14px}
+  .dirs p{margin:0 0 4px}
+  .dirs .ind{text-indent:2em}
+  .dirs .ind2{text-indent:4em}
+  .ptitle{text-align:center; font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; margin:0 0 12px}
+  .opts.cloze{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .bblank{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bnum{font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:16.5px}
+  .q.done-ok .bnum{color:var(--ok)}
+  .q.done-bad .bnum{color:var(--bad)}
+  .bline{flex:0 0 110px; border-bottom:1.5px solid var(--bline); height:1.1em}
+  .bltrs{display:flex; gap:6px; flex-wrap:wrap}
+  .bmatch{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+  .bstem{font-family:Georgia,serif; font-size:15.5px; font-weight:600; flex:1 1 260px}
+  .ctable{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:6px}
+  .ctable th,.ctable td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  .ctable th{background:var(--card); font-weight:700}
+  .pie-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center}
+  .pie-disc{width:190px; height:190px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto}
+  .pie-leg{display:grid; gap:6px; font-size:13.5px}
+  .pie-leg i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+  .line-svg{width:100%; height:auto; display:block}
+  .line-svg text{fill:currentColor; font-size:12px; font-family:Georgia,serif}
+  .line-svg .grid{stroke:var(--line); stroke-width:1}
+  .opt.ltr{width:auto; min-width:38px; justify-content:center; padding:5px 10px}
+  .opt.ltr .k{padding-top:0; font-size:14px}
+  .bpara{font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.85; text-align:justify; text-indent:2em; margin:0 0 12px}
+  .wpart{margin-bottom:22px}
+  .wpart-h{font-weight:700; font-family:Georgia,"Times New Roman",serif; font-size:16px; margin:16px 0 6px}
+  footer{max-width:880px; margin:0 auto; padding:0 16px 60px; font-size:12.5px; color:var(--muted); line-height:1.9}
+  @media (max-width:640px){
+    .opts.grid{grid-template-columns:1fr}
+    .opts.cloze{grid-template-columns:1fr 1fr}
+    .passage p{font-size:16px}
+    nav.chips{top:auto; position:static}
+  }
+  /* ===== 磨玻璃表面：重模糊+提饱和+细噪点+顶缘高光（iOS 材质感） ===== */
+  .passage,.q,.chart,details.ref,.themepanel{
+    background-color:var(--card-glass);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+  }
+  .passage,.q,.chart,details.ref{box-shadow:inset 0 1px 0 var(--glass-edge)}
+  .themepanel{box-shadow:0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-edge)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none}
+    header.bar,nav.chips{background:var(--card)}
+    body::before{display:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar,nav.chips{background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+  @media print{
+    html[data-theme]{--bg:#fff; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+      --bar-bg:#fff; --btn-bg:#fff; --opt-bg:#fff; --opt-hover:#fff; --qn-bg:#f0f0f2; --qn-ink:#48484a;
+      --pn-bg:#f0f0f2; --track:#ececef; --barval:#48484a; --mark:#fff6d6; --okbg:#e8f5ee; --badbg:#fbeae8;
+      --trap:#7a4a20; --tag-bg:#eef6f3; --tag-line:#cfe0d9; --accent:#1f6f5c; --ok:#1f7a4d; --bad:#b4372e;
+      --fill:#7fae9d; --bline:#8e8e93; --card-glass:#fff}
+    body::before{display:none}
+    .passage,.q,.chart,details.ref,.themepanel{background:var(--card); background-image:none; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+    header.bar, nav.chips, .redo{display:none}
+    .exp{display:block}
+    .q{break-inside:avoid}
+  }
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('exam2019_en2_theme');if(t&&t!=='default')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><b>2019 英语二真题</b><span>全卷还原 · 点选项出答案</span></div>
+  <div class="stats">
+    <div class="stat"><span class="k">用时</span><span class="v" id="clock">00:00</span></div>
+    <div class="stat"><span class="k">已答</span><span class="v" id="prog">0 / 45</span></div>
+    <div class="stat"><span class="k">正确</span><span class="v" id="right">0</span></div>
+    <div class="stat"><span class="k">正确率</span><span class="v" id="rate">—</span></div>
+  </div>
+  <div class="acts">
+    <button id="pause">暂停</button>
+    <button id="reset">全部重做</button>
+    <div class="themewrap">
+      <button id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="tdot"></span><span>背景</span></button>
+    </div>
+  </div>
+</header>
+<!-- 主题面板挂在 body 下：避免嵌套在带 backdrop-filter 的吸顶条内导致 iOS 模糊失效 -->
+<div class="themepanel" id="themePanel" role="menu" aria-label="背景颜色">
+  <span class="tp-title">背景颜色</span>
+  <div class="tp-grid">
+    <button class="swbtn" data-theme="default" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#f6f4ef"></span><span>默认</span></button>
+    <button class="swbtn" data-theme="white" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#ffffff"></span><span>白色</span></button>
+    <button class="swbtn" data-theme="black" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#393436"></span><span>黑色</span></button>
+    <button class="swbtn" data-theme="green" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#c7edcc"></span><span>浅绿</span></button>
+    <button class="swbtn" data-theme="yellow" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#faf3d9"></span><span>浅黄</span></button>
+    <button class="swbtn" data-theme="gray" role="menuitemradio" aria-checked="false"><span class="sw" style="background:#e8e8ed"></span><span>灰色</span></button>
+  </div>
+</div>
+
+<nav class="chips" id="chips"></nav>
+<main id="app"></main>
+<footer>
+  按原卷顺序排列：完形（1–20）→ 阅读 Text 1–4（21–40）→ 新题型（41–45）→ 翻译（46）→ 作文（47、48）。选择题共 45 题，点选项即判分；翻译与作文写完后点开参考译文 / 范文对照。答案按 2019 年原卷逐题回原文核对，并与公开解析对照过；个别题目不同机构存在争议，已在解析里标出。<br>
+  建议节奏：完形 15 分钟、阅读每篇 17 分钟、新题型 15 分钟、翻译 20 分钟、小作文 15 分钟、大作文 30 分钟。做完再看解析，不要边做边点。
+</footer>
+
+<script id="payload" type="application/json">{
+ "sections": [
+  {
+   "id": "c",
+   "label": "完形",
+   "title": "Section I  Use of English",
+   "layout": "cloze",
+   "dirs": [
+    "Directions:",
+    "Read the following text. Choose the best word(s) for each numbered blank and mark A, B, C or D on the ANSWER SHEET. (10 points)"
+   ],
+   "paras": [
+    "Weighing yourself regularly is a wonderful way to stay aware of any significant weight fluctuations. ___1___ , when done too often, this habit can sometimes hurt more than it ___2___ .",
+    "As for me, weighing myself every day caused me to shift my focus from being generally healthy and physically active, to focusing ___3___ on the scale. That was bad for my overall fitness goals. I had gained weight in the form of muscle mass, but thinking only of ___4___ the number on the scale, I altered my training program. That conflicted with how I needed to train to ___5___ my goals.",
+    "I also found that weighing myself daily did not provide an accurate ___6___ of the hard work and progress I was making in the gym. It takes about three weeks to a month to notice significant changes in your weight ___7___ altering your training program. The most ___8___ changes will be observed in skill level, strength and inches lost.",
+    "For these ___9___ , I stopped weighing myself every day and switched to a bimonthly weighing schedule ___10___ . Since weight loss is not my goal, it is less important for me to ___11___ my weight each week. Weighing every other week allows me to observe and ___12___ any significant weight changes. That tells me whether I need to ___13___ my training program.",
+    "I use my bimonthly weigh-in ___14___ to get information about my nutrition as well. If my training intensity remains the same, but I'm constantly ___15___ and dropping weight, this is a ___16___ that I need to increase my daily caloric intake.",
+    "The ___17___ to stop weighing myself every day has done wonders for my overall health, fitness and well-being. I'm experiencing increased zeal for working out since I no longer carry the burden of a ___18___ morning weigh-in. I've also experienced greater success in achieving my specific fitness goals, ___19___ I'm training according to those goals, not the numbers on a scale.",
+    "Rather than ___20___ over the scale, turn your focus to how you look, feel, how your clothes fit and your overall energy level."
+   ],
+   "qs": [
+    {
+     "n": 1,
+     "stem": "",
+     "o": [
+      "Besides",
+      "Therefore",
+      "Otherwise",
+      "However"
+     ],
+     "ans": "D",
+     "ev": "Weighing yourself regularly is a wonderful way ... ___1___ , when done too often, this habit can sometimes hurt",
+     "why": "好处→过频则有害，转折 However。",
+     "trap": "Besides 递进、Therefore 因果、Otherwise 否则，均不构成转折。"
+    },
+    {
+     "n": 2,
+     "stem": "",
+     "o": [
+      "helps",
+      "cares",
+      "warns",
+      "reduces"
+     ],
+     "ans": "A",
+     "ev": "this habit can sometimes hurt more than it ___2___ .",
+     "why": "hurt more than it helps = 弊大于利，固定对照。",
+     "trap": "cares/warns/reduces 均不与 hurt 构成利害对照。"
+    },
+    {
+     "n": 3,
+     "stem": "",
+     "o": [
+      "initially",
+      "solely",
+      "occasionally",
+      "formally"
+     ],
+     "ans": "B",
+     "ev": "shift my focus from being generally healthy and physically active, to focusing ___3___ on the scale.",
+     "why": "from 整体健康 to 只盯秤→solely 仅仅。",
+     "trap": "initially 起初（时序反）、occasionally 偶尔（弱化）、formally 正式地，均不合“只”。"
+    },
+    {
+     "n": 4,
+     "stem": "",
+     "o": [
+      "recording",
+      "lowering",
+      "explaining",
+      "accepting"
+     ],
+     "ans": "B",
+     "ev": "I had gained weight in the form of muscle mass, but thinking only of ___4___ the number on the scale, I altered my training program.",
+     "why": "增肌却只想“压低”读数→lowering，与健身目标冲突。",
+     "trap": "recording 记录（中性不构成冲突）、explaining/accepting 均不合减重执念。"
+    },
+    {
+     "n": 5,
+     "stem": "",
+     "o": [
+      "modify",
+      "set",
+      "review",
+      "reach"
+     ],
+     "ans": "D",
+     "ev": "That conflicted with how I needed to train to ___5___ my goals.",
+     "why": "reach goals = 达成目标，固定搭配。",
+     "trap": "modify/set/review goals 均非“训练以达成”的目的。"
+    },
+    {
+     "n": 6,
+     "stem": "",
+     "o": [
+      "definition",
+      "depiction",
+      "distribution",
+      "prediction"
+     ],
+     "ans": "B",
+     "ev": "weighing myself daily did not provide an accurate ___6___ of the hard work and progress",
+     "why": "体重秤不能准确“描绘”努力与进步，depiction。",
+     "trap": "definition 定义、distribution 分布、prediction 预测，均不合“反映呈现”。"
+    },
+    {
+     "n": 7,
+     "stem": "",
+     "o": [
+      "due to",
+      "regardless of",
+      "aside from",
+      "along with"
+     ],
+     "ans": "A",
+     "ev": "It takes about three weeks to a month to notice significant changes in your weight ___7___ altering your training program.",
+     "why": "“由于”改变训练才见体重变化，due to 因果。",
+     "trap": "regardless of 不顾、aside from 除…外、along with 伴随，均不合因果。"
+    },
+    {
+     "n": 8,
+     "stem": "",
+     "o": [
+      "orderly",
+      "rigid",
+      "precise",
+      "immediate"
+     ],
+     "ans": "D",
+     "ev": "The most ___8___ changes will be observed in skill level, strength and inches lost.",
+     "why": "体重慢而技能/力量/围度变化“即时”，immediate 与三周滞后对照。",
+     "trap": "orderly/rigid/precise 均不表时间快慢对照。"
+    },
+    {
+     "n": 9,
+     "stem": "",
+     "o": [
+      "claims",
+      "judgments",
+      "reasons",
+      "methods"
+     ],
+     "ans": "C",
+     "ev": "For these ___9___ , I stopped weighing myself every day",
+     "why": "上文两条弊端=“原因”，for these reasons。",
+     "trap": "claims 主张、judgments 判断、methods 方法，均不概括前述理由。"
+    },
+    {
+     "n": 10,
+     "stem": "",
+     "o": [
+      "instead",
+      "though",
+      "again",
+      "indeed"
+     ],
+     "ans": "A",
+     "ev": "switched to a bimonthly weighing schedule ___10___ .",
+     "why": "停每日、改隔周→instead 取而代之。",
+     "trap": "though 让步、again 再次、indeed 的确，均不表替代。"
+    },
+    {
+     "n": 11,
+     "stem": "",
+     "o": [
+      "track",
+      "overlook",
+      "conceal",
+      "report"
+     ],
+     "ans": "A",
+     "ev": "Since weight loss is not my goal, it is less important for me to ___11___ my weight each week.",
+     "why": "track = 跟踪记录，与 weigh-in 监测同向。",
+     "trap": "overlook/conceal 反义（忽视/隐藏）；report 汇报无依据。"
+    },
+    {
+     "n": 12,
+     "stem": "",
+     "o": [
+      "depend on",
+      "approve of",
+      "hold onto",
+      "account for"
+     ],
+     "ans": "D",
+     "ev": "Weighing every other week allows me to observe and ___12___ any significant weight changes.",
+     "why": "account for = 解释/说明（变化原因），与 observe 并列递进。",
+     "trap": "depend on 依赖、approve of 赞成、hold onto 抓住，均不合“观察并解释”。"
+    },
+    {
+     "n": 13,
+     "stem": "",
+     "o": [
+      "share",
+      "adjust",
+      "confirm",
+      "prepare"
+     ],
+     "ans": "B",
+     "ev": "That tells me whether I need to ___13___ my training program.",
+     "why": "体重变化提示是否“调整”训练，adjust 与 altered 呼应。",
+     "trap": "share/confirm/prepare 均不合依变化而改的逻辑。"
+    },
+    {
+     "n": 14,
+     "stem": "",
+     "o": [
+      "results",
+      "features",
+      "rules",
+      "tests"
+     ],
+     "ans": "A",
+     "ev": "I use my bimonthly weigh-in ___14___ to get information about my nutrition as well.",
+     "why": "称重“结果”提供营养信息，results。",
+     "trap": "features/rules/tests 均非称重产出。"
+    },
+    {
+     "n": 15,
+     "stem": "",
+     "o": [
+      "bored",
+      "anxious",
+      "hungry",
+      "sick"
+     ],
+     "ans": "C",
+     "ev": "but I'm constantly ___15___ and dropping weight, this is a ___16___ that I need to increase my daily caloric intake.",
+     "why": "需增热量→ constantly hungry 与掉重同向。",
+     "trap": "bored/anxious/sick 均不指向热量不足。"
+    },
+    {
+     "n": 16,
+     "stem": "",
+     "o": [
+      "principle",
+      "secret",
+      "belief",
+      "sign"
+     ],
+     "ans": "D",
+     "ev": "this is a ___16___ that I need to increase my daily caloric intake.",
+     "why": "饿+掉重是需增摄入的“信号”，sign。",
+     "trap": "principle/secret/belief 均不表身体信号。"
+    },
+    {
+     "n": 17,
+     "stem": "",
+     "o": [
+      "request",
+      "necessity",
+      "decision",
+      "wish"
+     ],
+     "ans": "C",
+     "ev": "The ___17___ to stop weighing myself every day has done wonders",
+     "why": "主动停止每日称重是“决定”，decision 与 switched 呼应。",
+     "trap": "request 请求、necessity 必要、wish 愿望，均非已执行的抉择。"
+    },
+    {
+     "n": 18,
+     "stem": "",
+     "o": [
+      "disappointing",
+      "surprising",
+      "restricting",
+      "consuming"
+     ],
+     "ans": "A",
+     "ev": "I no longer carry the burden of a ___18___ morning weigh-in.",
+     "why": "burden+前文误导→令人失望的晨称，disappointing。",
+     "trap": "surprising 中性；restricting/consuming 不与 burden 的情绪义搭配。"
+    },
+    {
+     "n": 19,
+     "stem": "",
+     "o": [
+      "if",
+      "unless",
+      "until",
+      "because"
+     ],
+     "ans": "D",
+     "ev": "greater success in achieving my specific fitness goals, ___19___ I'm training according to those goals, not the numbers on a scale.",
+     "why": "“因为”按目标而非数字训练→因果 because。",
+     "trap": "if/unless 条件、until 时间，均不合解释成功原因。"
+    },
+    {
+     "n": 20,
+     "stem": "",
+     "o": [
+      "obsessing",
+      "dominating",
+      "puzzling",
+      "triumphing"
+     ],
+     "ans": "A",
+     "ev": "Rather than ___20___ over the scale, turn your focus to how you look, feel",
+     "why": "obsess over = 痴迷纠结，与全文戒每日称重同向。",
+     "trap": "dominating 支配、puzzling 困惑（不接 over）、triumphing  triumph over 是战胜（反义）。"
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "label": "Text 1",
+   "title": "Text 1",
+   "pre": [
+    "Section II  Reading Comprehension",
+    "Part A"
+   ],
+   "dirs": [
+    "Directions:",
+    "Read the following four texts. Answer the questions after each text by choosing A, B, C or D. Mark your answers on the ANSWER SHEET. (40 points)"
+   ],
+   "paras": [
+    "Unlike so-called basic emotions such as sadness, fear, and anger, guilt emerges a little later, in conjunction with a child's growing grasp of social and moral norms. Children aren't born knowing how to say \"I'm sorry\"; rather, they learn over time that such statements appease parents and friends – and their own consciences. This is why researchers generally regard so-called moral guilt, in the right amount, to be a good thing.",
+    "In the popular imagination, of course, guilt still gets a bad rap. It is deeply uncomfortable – it's the emotional equivalent of wearing a jacket weighted with stones. Yet this understanding is outdated. \"There has been a kind of revival or a rethinking about what guilt is and what role guilt can serve,\" says Amrisha Vaish, a psychology researcher at the University of Virginia, adding that this revival is part of a larger recognition that emotions aren't binary – feelings that may be advantageous in one context may be harmful in another. Jealousy and anger, for example, may have evolved to alert us to important inequalities. Too much happiness can be destructive.",
+    "And guilt, by prompting us to think more deeply about our goodness, can encourage humans to make up for errors and fix relationships. Guilt, in other words, can help hold a cooperative species together. It is a kind of social glue.",
+    "Viewed in this light, guilt is an opportunity. Work by Tina Malti, a psychology professor at the University of Toronto, suggests that guilt may compensate for an emotional deficiency. In a number of studies, Malti and others have shown that guilt and sympathy may represent different pathways to cooperation and sharing. Some kids who are low in sympathy may make up for that shortfall by experiencing more guilt, which can rein in their nastier impulses. And vice versa: High sympathy can substitute for low guilt.",
+    "In a 2014 study, for example, Malti looked at 244 children. Using caregiver assessments and the children's self-observations, she rated each child's overall sympathy level and his or her tendency to feel negative emotions after moral transgressions. Then the kids were handed chocolate coins, and given a chance to share them with an anonymous child. For the low-sympathy kids, how much they shared appeared to turn on how inclined they were to feel guilty. The guilt-prone ones shared more, even though they hadn't magically become more sympathetic to the other child's deprivation.",
+    "\"That's good news,\" Malti says. \"We can be prosocial because we caused harm and we feel regret.\""
+   ],
+   "qs": [
+    {
+     "n": 21,
+     "stem": "Researchers think that guilt can be a good thing because it may help ____.",
+     "o": [
+      "regulate a child's basic emotions",
+      "improve a child's intellectual ability",
+      "foster a child's moral development",
+      "intensify a child's positive feelings"
+     ],
+     "ans": "C",
+     "ev": "guilt emerges a little later, in conjunction with a child's growing grasp of social and moral norms. ... researchers generally regard so-called moral guilt, in the right amount, to be a good thing.",
+     "why": "内疚伴随道德规范掌握而生→促进道德发展。",
+     "trap": "A 基本情绪反（guilt 非 basic）；B 智力无依据；D 正面情绪反（内疚是负面但有功能）。"
+    },
+    {
+     "n": 22,
+     "stem": "According to Paragraph 2, many people still consider guilt to be ____.",
+     "o": [
+      "deceptive",
+      "burdensome",
+      "addictive",
+      "inexcusable"
+     ],
+     "ans": "B",
+     "ev": "It is deeply uncomfortable – it's the emotional equivalent of wearing a jacket weighted with stones.",
+     "why": "坠石夹克比喻→沉重负担。",
+     "trap": "A 欺骗、C 上瘾、D 不可饶恕，均不表负担义。"
+    },
+    {
+     "n": 23,
+     "stem": "Vaish holds that the rethinking about guilt comes from an awareness that ____.",
+     "o": [
+      "emotions are context-independent",
+      "emotions are socially constructive",
+      "emotional stability can benefit health",
+      "an emotion can play opposing roles"
+     ],
+     "ans": "D",
+     "ev": "emotions aren't binary – feelings that may be advantageous in one context may be harmful in another.",
+     "why": "同一情绪在不同情境利弊相反→可扮演对立角色。",
+     "trap": "A 反：context-dependent；B 社会建设性片面；C 情绪稳定健康无依据。"
+    },
+    {
+     "n": 24,
+     "stem": "Malti and others have shown that cooperation and sharing ____.",
+     "o": [
+      "may help correct emotional deficiencies",
+      "can result from either sympathy or guilt",
+      "can bring about emotional satisfaction",
+      "may be the outcome of impulsive acts"
+     ],
+     "ans": "B",
+     "ev": "guilt and sympathy may represent different pathways to cooperation and sharing. ... High sympathy can substitute for low guilt.",
+     "why": "两条路径→同情或内疚皆可导致合作分享。",
+     "trap": "A 因果倒置（内疚补同情缺口）；C 情绪满足无依据；D 冲动反（guilt rein in impulses）。"
+    },
+    {
+     "n": 25,
+     "stem": "The word \"transgressions\" (Line 4, Para. 5) is closest in meaning to ____.",
+     "o": [
+      "teachings",
+      "discussions",
+      "restrictions",
+      "wrongdoings"
+     ],
+     "ans": "D",
+     "ev": "his or her tendency to feel negative emotions after moral transgressions. ... We can be prosocial because we caused harm and we feel regret.",
+     "why": "道德越轨后产生负面情绪→过错 wrongdoings。",
+     "trap": "teachings/discussions/restrictions 均不表犯错。"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "label": "Text 2",
+   "title": "Text 2",
+   "paras": [
+    "Forests give us shade, quiet and one of the harder challenges in the fight against climate change. Even as we humans count on forests to soak up a good share of the carbon dioxide we produce, we are threatening their ability to do so. The climate change we are hastening could one day leave us with forests that emit more carbon than they absorb.",
+    "Thankfully, there is a way out of this trap – but it involves striking a subtle balance. Helping forests flourish as valuable \"carbon sinks\" long into the future may require reducing their capacity to absorb carbon now. California is leading the way, as it does on so many climate efforts, in figuring out the details.",
+    "The state's proposed Forest Carbon Plan aims to double efforts to thin out young trees and clear brush in parts of the forest. This temporarily lowers carbon-carrying capacity. But the remaining trees draw a greater share of the available moisture, so they grow and thrive, restoring the forest's capacity to pull carbon from the air. Healthy trees are also better able to fend off insects. The landscape is rendered less easily burnable. Even in the event of a fire, fewer trees are consumed.",
+    "The need for such planning is increasingly urgent. Already, since 2010, drought and insects have killed over 100 million trees in California, most of them in 2016 alone, and wildfires have burned hundreds of thousands of acres.",
+    "California plans to treat 35,000 acres of forest a year by 2020, and 60,000 by 2030 – financed from the proceeds of the state's emissions-permit auctions. That's only a small share of the total acreage that could benefit, about half a million acres in all, so it will be vital to prioritize areas at greatest risk of fire or drought.",
+    "The strategy also aims to ensure that carbon in woody material removed from the forests is locked away in the form of solid lumber or burned as biofuel in vehicles that would otherwise run on fossil fuels. New research on transportation biofuels is already under way.",
+    "State governments are well accustomed to managing forests, but traditionally they've focused on wildlife, watersheds and opportunities for recreation. Only recently have they come to see the vital part forests will have to play in storing carbon. California's plan, which is expected to be finalized by the governor next year, should serve as a model."
+   ],
+   "qs": [
+    {
+     "n": 26,
+     "stem": "By saying \"one of the harder challenges,\" the author implies that ____.",
+     "o": [
+      "global climate change may get out of control",
+      "people may misunderstand global warming",
+      "extreme weather conditions may arise",
+      "forests may become a potential threat"
+     ],
+     "ans": "D",
+     "ev": "The climate change we are hastening could one day leave us with forests that emit more carbon than they absorb.",
+     "why": "森林可能排碳多于吸碳→从碳汇变潜在威胁。",
+     "trap": "A 失控过泛；B 误解无依据；C 极端天气无依据。"
+    },
+    {
+     "n": 27,
+     "stem": "To maintain forests as valuable \"carbon sinks,\" we may need to ____.",
+     "o": [
+      "preserve the diversity of species in them",
+      "accelerate the growth of young trees",
+      "strike a balance among different plants",
+      "lower their present carbon-absorbing capacity"
+     ],
+     "ans": "D",
+     "ev": "Helping forests flourish as valuable \"carbon sinks\" long into the future may require reducing their capacity to absorb carbon now.",
+     "why": "原句直接对应：降低当下吸碳能力。",
+     "trap": "A 物种多样性无依据；B 反：thin out young trees；C 偷换 balance（是当下与长远的平衡非植物间）。"
+    },
+    {
+     "n": 28,
+     "stem": "California's Forest Carbon Plan endeavors to ____.",
+     "o": [
+      "cultivate more drought-resistant trees",
+      "reduce the density of some of its forests",
+      "find more effective ways to kill insects",
+      "restore its forests quickly after wildfires"
+     ],
+     "ans": "B",
+     "ev": "aims to double efforts to thin out young trees and clear brush in parts of the forest.",
+     "why": "疏伐幼树清灌木→降低部分森林密度。",
+     "trap": "A 抗旱树种无依据；C 杀虫方法无依据（健康树自身抗虫）；D 火后快速恢复无依据。"
+    },
+    {
+     "n": 29,
+     "stem": "What is essential to California's plan according to Paragraph 5?",
+     "o": [
+      "To handle the areas in serious danger first.",
+      "To carry it out before the year of 2020.",
+      "To perfect the emissions-permit auctions.",
+      "To obtain enough financial support."
+     ],
+     "ans": "A",
+     "ev": "it will be vital to prioritize areas at greatest risk of fire or drought.",
+     "why": "vital to prioritize→先处理高危区域。",
+     "trap": "B 2020 是阶段目标非前提；C/D 拍卖资金是来源非 essential 点。"
+    },
+    {
+     "n": 30,
+     "stem": "The author's attitude to California's plan can best be described as ____.",
+     "o": [
+      "ambiguous",
+      "tolerant",
+      "supportive",
+      "cautious"
+     ],
+     "ans": "C",
+     "ev": "California's plan ... should serve as a model.",
+     "why": "should serve as a model→支持。",
+     "trap": "A 含糊反；B 容忍含勉强；D 谨慎与明确褒义矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "label": "Text 3",
+   "title": "Text 3",
+   "paras": [
+    "American farmers have been complaining of labor shortages for several years. The complaints are unlikely to stop without an overhaul of immigration rules for farm workers.",
+    "Congress has obstructed efforts to create a more straightforward visa for agricultural workers that would let foreign workers stay longer in the U.S. and change jobs within the industry. If this doesn't change, American businesses, communities, and consumers will be the losers.",
+    "Perhaps half of U.S. farm laborers are undocumented immigrants. As fewer such workers enter the country, the characteristics of the agricultural workforce are changing. Today's farm laborers, while still predominantly born in Mexico, are more likely to be settled rather than migrating and more likely to be married than single. They're also aging. At the start of this century, about one-third of crop workers were over the age of 35. Now more than half are. And picking crops is hard on older bodies. One oft-debated cure for this labor shortage remains as implausible as it's been all along: Native U.S. workers won't be returning to the farm.",
+    "Mechanization isn't the answer, either – not yet, at least. Production of corn, cotton, rice, soybeans, and wheat has been largely mechanized, but many high-value, labor-intensive crops, such as strawberries, need labor. Even dairy farms, where robots do a small share of milking, have a long way to go before they're automated.",
+    "As a result, farms have grown increasingly reliant on temporary guest workers using the H-2A visa to fill the gaps in the workforce. Starting around 2012, requests for the visas rose sharply; from 2011 to 2016 the number of visas issued more than doubled.",
+    "The H-2A visa has no numerical cap, unlike the H-2B visa for nonagricultural work, which is limited to 66,000 a year. Even so, employers complain they aren't given all the workers they need. The process is cumbersome, expensive, and unreliable. One survey found that bureaucratic delays led the average H-2A worker to arrive on the job 22 days late. The shortage is compounded by federal immigration raids, which remove some workers and drive others underground.",
+    "In a 2012 survey, 71 percent of tree-fruit growers and almost 80 percent of raisin and berry growers said they were short of labor. Some western farmers have responded by moving operations to Mexico. From 1998 to 2000, 14.5 percent of the fruit Americans consumed was imported. Little more than a decade later, the share of imports was 25.8 percent.",
+    "In effect, the U.S. can import food or it can import the workers who pick it."
+   ],
+   "qs": [
+    {
+     "n": 31,
+     "stem": "What problem should be addressed according to the first two paragraphs?",
+     "o": [
+      "Discrimination against foreign workers in the U.S.",
+      "Biased laws in favor of some American businesses.",
+      "Flaws in U.S. immigration rules for farm workers.",
+      "Decline of job opportunities in U.S. agriculture."
+     ],
+     "ans": "C",
+     "ev": "The complaints are unlikely to stop without an overhaul of immigration rules for farm workers. Congress has obstructed efforts to create a more straightforward visa",
+     "why": "需 overhaul 移民规则→规则缺陷。",
+     "trap": "A 歧视无依据；B 偏袒企业无依据；D 反：是缺工非缺岗位。"
+    },
+    {
+     "n": 32,
+     "stem": "One trouble with U.S. agricultural workforce is ____.",
+     "o": [
+      "the rising number of illegal immigrants",
+      "the high mobility of crop workers",
+      "the lack of experienced laborers",
+      "the aging of immigrant farm workers"
+     ],
+     "ans": "D",
+     "ev": "They're also aging. At the start of this century, about one-third of crop workers were over the age of 35. Now more than half are.",
+     "why": "35 岁以上占比过半→老龄化。",
+     "trap": "A 反：fewer such workers enter；B 反：settled rather than migrating；C 经验缺乏无依据。"
+    },
+    {
+     "n": 33,
+     "stem": "What is the much-argued solution to the labor shortage in U.S. farming?",
+     "o": [
+      "To attract younger laborers to farm work.",
+      "To get native U.S. workers back to farming.",
+      "To use more robots to grow high-value crops.",
+      "To strengthen financial support for farmers."
+     ],
+     "ans": "B",
+     "ev": "One oft-debated cure for this labor shortage remains as implausible as it's been all along: Native U.S. workers won't be returning to the farm.",
+     "why": "oft-debated cure=让本国人回农场（作者认为不可行）。",
+     "trap": "A 年轻劳力无依据；C 机器人被否（not yet）；D 资金支持无依据。"
+    },
+    {
+     "n": 34,
+     "stem": "Agricultural employers complain about the H-2A visa for its ____.",
+     "o": [
+      "slow granting procedures",
+      "limit on duration of stay",
+      "tightened requirements",
+      "control of annual admissions"
+     ],
+     "ans": "A",
+     "ev": "The process is cumbersome, expensive, and unreliable. ... bureaucratic delays led the average H-2A worker to arrive on the job 22 days late.",
+     "why": "官僚延误 22 天→审批程序慢。",
+     "trap": "B 停留期限无依据；C 要求收紧无依据；D 反：H-2A no numerical cap。"
+    },
+    {
+     "n": 35,
+     "stem": "Which of the following could be the best title for this text?",
+     "o": [
+      "U.S. Agriculture in Decline?",
+      "Import Food or Labor?",
+      "America Saved by Mexico?",
+      "Manpower vs. Automation?"
+     ],
+     "ans": "B",
+     "ev": "In effect, the U.S. can import food or it can import the workers who pick it.",
+     "why": "末句点题：进口食品还是进口劳工。",
+     "trap": "A 衰退问号非主旨；C 墨西哥拯救无依据；D 人力vs自动化只覆盖一段。"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "label": "Text 4",
+   "title": "Text 4",
+   "paras": [
+    "Arnold Schwarzenegger, Dia Mirza and Adrian Grenier have a message for you: It's easy to beat plastic. They're part of a bunch of celebrities starring in a new video for World Environment Day – encouraging you, the consumer, to swap out your single-use plastic staples like straws and cutlery to combat the plastics crisis.",
+    "The key messages that have been put together for World Environment Day do include a call for governments to enact legislation to curb single-use plastics. But the overarching message is directed at individuals.",
+    "My concern with leaving it to the individual, however, is our limited sense of what needs to be achieved. On their own, taking our own bags to the grocery store or quitting plastic straws, for example, will accomplish little and require very little of us. They could even be detrimental, satisfying a need to have \"done our bit\" without ever progressing onto bigger, bolder, more effective actions – a kind of \"moral licensing\" that allays our concerns and stops us doing more and asking more of those in charge.",
+    "While the conversation around our environment and our responsibility toward it remains centered on shopping bags and straws, we're ignoring the balance of power that implies that as \"consumers\" we must shop sustainably, rather than as \"citizens\" hold our governments and industries to account to push for real systemic change.",
+    "It's important to acknowledge that the environment isn't everyone's priority – or even most people's. We shouldn't expect it to be. In her latest book, Why Good People Do Bad Environmental Things, Wellesley College professor Elizabeth R. DeSombre argues that the best way to collectively change the behavior of large numbers of people is for the change to be structural.",
+    "This might mean implementing policy such as a plastic tax that adds a cost to environmentally problematic action, or banning single-use plastics altogether. India has just announced it will \"eliminate all single-use plastic in the country by 2022.\" There are also incentive-based ways of making better environmental choices easier, such as ensuring recycling is at least as easy as trash disposal.",
+    "DeSombre isn't saying people should stop caring about the environment. It's just that individual actions are too slow, she says, for that to be the only, or even primary, approach to changing widespread behavior.",
+    "None of this is about writing off the individual. It's just about putting things into perspective. We don't have time to wait. We need progressive policies that shape collective action (and rein in polluting businesses), alongside engaged citizens pushing for change."
+   ],
+   "qs": [
+    {
+     "n": 36,
+     "stem": "Some celebrities star in a new video to ____.",
+     "o": [
+      "demand new laws on the use of plastics",
+      "urge consumers to cut the use of plastics",
+      "invite public opinion on the plastics crisis",
+      "disclose the causes of the plastics crisis"
+     ],
+     "ans": "B",
+     "ev": "encouraging you, the consumer, to swap out your single-use plastic staples like straws and cutlery to combat the plastics crisis.",
+     "why": "鼓励消费者替换一次性塑料→敦促减少使用。",
+     "trap": "A 立法是政府呼吁非视频主旨；C 征求民意、D 揭示原因均无依据。"
+    },
+    {
+     "n": 37,
+     "stem": "The author is concerned that \"moral licensing\" may ____.",
+     "o": [
+      "mislead us into doing worthless things",
+      "prevent us from making further efforts",
+      "weaken our sense of accomplishment",
+      "suppress our desire for success"
+     ],
+     "ans": "B",
+     "ev": "a kind of \"moral licensing\" that allays our concerns and stops us doing more and asking more of those in charge.",
+     "why": "stops us doing more→阻止进一步努力。",
+     "trap": "A  worthless 过强（小事亦有益只是不够）；C 反：satisfying a need to have done our bit；D 成功欲无依据。"
+    },
+    {
+     "n": 38,
+     "stem": "By pointing out our identity \"citizens\", the author indicates that ____.",
+     "o": [
+      "our focus should be shifted to community welfare",
+      "our relationship with local industries is improving",
+      "we have been actively exercising our civil rights",
+      "we should press our government to lead the combat"
+     ],
+     "ans": "D",
+     "ev": "rather than as \"citizens\" hold our governments and industries to account to push for real systemic change.",
+     "why": "公民身份=问责政府推动系统变革→应敦促政府主导。",
+     "trap": "A 社区福利偷换；B 关系改善反；C 反：we're ignoring 而非已积极行使。"
+    },
+    {
+     "n": 39,
+     "stem": "DeSombre argues that the best way for a collective change should be ____.",
+     "o": [
+      "a win-win arrangement",
+      "a self-driven mechanism",
+      "a cost-effective approach",
+      "a top-down process"
+     ],
+     "ans": "D",
+     "ev": "the best way to collectively change the behavior of large numbers of people is for the change to be structural. ... implementing policy such as a plastic tax ... or banning single-use plastics altogether.",
+     "why": "结构性变革=政策立法自上而下。",
+     "trap": "A 双赢、B 自驱（反：individual too slow）、C 成本效益，均非 structural 义。"
+    },
+    {
+     "n": 40,
+     "stem": "The author concludes that individual efforts ____.",
+     "o": [
+      "can be too aggressive",
+      "can be too inconsistent",
+      "are far from sufficient",
+      "are far from rational"
+     ],
+     "ans": "C",
+     "ev": "individual actions are too slow ... None of this is about writing off the individual. It's just about putting things into perspective.",
+     "why": "个人行动太慢、不能作主要手段→远远不够（但非否定）。",
+     "trap": "A 过激反；B 不一致无依据；D 不理性反（作者不否定个人）。"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "label": "Part B",
+   "title": "Part B",
+   "layout": "partb",
+   "dirs": [
+    "Directions:",
+    "Read the following text and match each of the numbered items in the left column to its corresponding information in the right column. There are two extra choices in the right column. Mark your answers on the ANSWER SHEET. (10 points)"
+   ],
+   "heads": [
+    [
+     "A",
+     "remarks that significant moves may pose challenges to children."
+    ],
+    [
+     "B",
+     "says that it is wise to leave kids in the dark about real estate decisions."
+    ],
+    [
+     "C",
+     "advises that home purchases should not be based only on children's opinions."
+    ],
+    [
+     "D",
+     "thinks that children should be given a sense of involvement in homebuying decisions."
+    ],
+    [
+     "E",
+     "notes that aspects like children's friends and social activities should be considered upon homebuying."
+    ],
+    [
+     "F",
+     "believes that homebuying decisions should be based on children's needs rather than their opinions."
+    ],
+    [
+     "G",
+     "assumes that many children's views on real estate are influenced by the media."
+    ]
+   ],
+   "paras": [
+    "In choosing a new home, Camille McClain's kids have a single demand: a backyard.",
+    "McClain's little ones aren't the only kids who have an opinion when it comes to housing, and in many cases youngsters' views weigh heavily on parents' real estate decisions, according to a 2018 Harris Poll survey of more than 2,000 U.S. adults.",
+    "While more families buck an older-generation proclivity to leave kids in the dark about real estate decisions, realty agents and psychologists have mixed views about the financial, personal and long-term effects kids' opinions may have.",
+    "The idea of involving children in a big decision is a great idea because it can help them feel a sense of control and ownership in what can be an overwhelming process, said Ryan Hooper, clinical psychologist in Chicago.",
+    "\"Children may face serious difficulties in coping with significant moves, especially if it removes them from their current school or support system,\" he said.",
+    "Greg Jaroszewski, real estate broker with Gagliardo Realty Associates, said he's not convinced that kids should be involved in selecting a home – but their opinions should be considered in regards to proximity to friends and social activities, if possible.",
+    "Younger children should feel like they're choosing their home – without actually getting a choice in the matter, said Adam Bailey, real estate attorney based in New York.",
+    "Asking them questions about what they like about the backyard of a potential home will make them feel like they're being included in the decision-making process, Bailey said.",
+    "Many of the aspects of homebuying aren't a consideration for children, said Tracey Hampson, a real estate agent based in Santa Clarita, Calif. And placing too much emphasis on their opinions can ruin a fantastic home purchase.",
+    "\"Speaking with your children before you make a real estate decision is wise, but I wouldn't base the purchasing decision solely on their opinions.\" Hampson said.",
+    "The other issue is that many children – especially older ones – may base their real estate knowledge on HGTV shows, said Aaron Norris of The Norris Group in Riverside, Calif.",
+    "\"They love Chip and Joanna Gaines just as much as the rest of us,\" he said. \"HGTV has seriously changed how people view real estate. It's not shelter, it's a lifestyle. With that mindset change come some serious money consequences.\"",
+    "Kids tend to get stuck in the features and the immediate benefits to them personally, Norris said.",
+    "Parents need to remind their children that their needs and desires may change over time, said Julie Gurner, a real estate analyst with FitSmallBusiness.com.",
+    "\"Their opinions can change tomorrow,\" Gurner said. \"Harsh as it may be to say, that decision should likely not be made contingent on a child's opinions, but rather made for them with great consideration into what home can meet their needs best–and give them an opportunity to customize it a bit and make it their own.\"",
+    "This advice is more relevant now than ever before, even as more parents want to embrace the ideas of their children, despite the current housing crunch."
+   ],
+   "qs": [
+    {
+     "n": 41,
+     "stem": "Ryan Hooper",
+     "o": [],
+     "para": [],
+     "ans": "A",
+     "ev": "\"Children may face serious difficulties in coping with significant moves, especially if it removes them from their current school or support system,\" he said.",
+     "why": "搬迁给孩子带来困难→A。",
+     "trap": "D 参与感是 Hooper 前一句的正面看法，但 A 才是其 remarks 的对应信息（本题取 A，D 归 Bailey）。"
+    },
+    {
+     "n": 42,
+     "stem": "Adam Bailey",
+     "o": [],
+     "para": [],
+     "ans": "D",
+     "ev": "Asking them questions about what they like about the backyard of a potential home will make them feel like they're being included in the decision-making process, Bailey said.",
+     "why": "让孩子感觉被纳入决策→参与感 D。",
+     "trap": "B 反：Bailey 主张让孩子感觉参与而非蒙在鼓里。"
+    },
+    {
+     "n": 43,
+     "stem": "Tracey Hampson",
+     "o": [],
+     "para": [],
+     "ans": "C",
+     "ev": "I wouldn't base the purchasing decision solely on their opinions.\" Hampson said.",
+     "why": "原句直接对应 C。",
+     "trap": "F 是 Gurner 的 needs vs opinions。"
+    },
+    {
+     "n": 44,
+     "stem": "Aaron Norris",
+     "o": [],
+     "para": [],
+     "ans": "G",
+     "ev": "many children – especially older ones – may base their real estate knowledge on HGTV shows, said Aaron Norris",
+     "why": "HGTV 节目影响房产观→媒体影响 G。",
+     "trap": "E 朋友与社交是 Jaroszewski（未列入左栏）。"
+    },
+    {
+     "n": 45,
+     "stem": "Julie Gurner",
+     "o": [],
+     "para": [],
+     "ans": "F",
+     "ev": "that decision should likely not be made contingent on a child's opinions, but rather made for them with great consideration into what home can meet their needs best",
+     "why": "依需求而非意见决策→F。",
+     "trap": "C 是 Hampson 的 not solely；F 强调 needs 替代 opinions。"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label": "Translation",
+   "title": "Section III  Translation",
+   "dirs": [
+    "46. Directions:",
+    "Translate the following text into Chinese. Write your translation on the ANSWER SHEET. (15 points)"
+   ],
+   "paras": [
+    "It is easy to underestimate English writer James Herriot. He had such a pleasant, readable style that one might think that anyone could imitate it. How many times have I heard people say, \"I could write a book. I just haven't the time.\" Easily said. Not so easily done. James Herriot, contrary to popular opinion, did not find it easy in his early days of, as he put it, \"having a go at the writing game\". While he obviously had an abundance of natural talent, the final, polished work that he gave to the world was the result of years of practicing, re-writing and reading. Like the majority of authors, he had to suffer many disappointments and rejections along the way, but these made him all the more determined to succeed. Everything he achieved in life was earned the hard way and his success in the literary field was no exception."
+   ],
+   "extra": "<details class=\"ref\"><summary>参考译文（写完再看）</summary><div class=\"refbody\"><p>人们很容易低估英国作家詹姆斯·赫里奥特。他的文风轻松可读，以至于让人觉得谁都能模仿。我不知多少次听人说：“我也能写本书，只是没时间罢了。”说来容易，做来难。与普遍看法相反，赫里奥特在早年——用他自己的话说——“尝试写作这行当”时并不觉得轻松。他固然天赋过人，但呈给世人的那些最终打磨成型之作，是多年练习、改写与阅读的结果。和大多数作家一样，他一路上不得不承受许多失望与退稿，但这些反而使他更加决心成功。他一生取得的一切都是靠艰苦努力换来的，他在文学领域的成功也不例外。</p></div></details>",
+   "qs": []
+  },
+  {
+   "id": "w",
+   "label": "Writing",
+   "title": "Section IV  Writing",
+   "paras": [],
+   "extra": "<div class=\"wpart\"><div class=\"wpart-h\">Part A</div><div class=\"dirs\"><p>47. Directions:</p><p class=\"ind\">Suppose Professor Smith asked you to plan a debate on the theme of city traffic. Write him an email to</p><p class=\"ind2\">1) suggest a specific topic with your reasons, and</p><p class=\"ind2\">2) tell him about your arrangements.</p><p class=\"ind\">You should write about 100 words on the ANSWER SHEET.</p><p class=\"ind\">Do not use your own name. Use “Li Ming” instead. (10 points)</p></div><details class=\"ref\"><summary>Part A 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>Dear Professor Smith,</p><p>I am writing to propose the debate topic \"Should private cars be restricted in city centers?\" This topic touches every student's daily life and divides public opinion sharply, so it can spark heated yet meaningful argument.</p><p>As for arrangements, the debate is scheduled for next Friday afternoon in the lecture hall. Two teams of four will argue for and against the motion, with a ten-minute opening statement each, followed by free debate and audience questions. You are warmly invited to serve as the judge.</p><p>I look forward to your advice.</p><p>Yours sincerely,<br>Li Ming</p></div></details></div><div class=\"wpart\"><div class=\"wpart-h\">Part B</div><div class=\"dirs\"><p>48. Directions:</p><p class=\"ind\">Write an essay based on the chart below. In your writing, you should</p><p class=\"ind2\">1) interpret the chart, and</p><p class=\"ind2\">2) give your comments.</p><p class=\"ind\">You should write about 150 words on the ANSWER SHEET. (15 points)</p></div><div class=\"chart\"><div class=\"chart-title\">某高校2013年和2018年本科毕业生去向统计</div><div class=\"bar-row\"><span class=\"bar-label\">就业 2013</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:85.1%\"></span></span><span class=\"bar-val\">68.1%</span></div><div class=\"bar-row\"><span class=\"bar-label\">就业 2018</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:75.9%\"></span></span><span class=\"bar-val\">60.7%</span></div><div class=\"bar-row\"><span class=\"bar-label\">升学 2013</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:32.9%\"></span></span><span class=\"bar-val\">26.3%</span></div><div class=\"bar-row\"><span class=\"bar-label\">升学 2018</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:42.5%\"></span></span><span class=\"bar-val\">34.0%</span></div><div class=\"bar-row\"><span class=\"bar-label\">创业 2013</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:1.6%\"></span></span><span class=\"bar-val\">1.3%</span></div><div class=\"bar-row\"><span class=\"bar-label\">创业 2018</span><span class=\"bar-track\"><span class=\"bar-fill\" style=\"width:3.3%\"></span></span><span class=\"bar-val\">2.6%</span></div><div class=\"chart-note\">柱长按 0–80% 同一比例绘制；2013 与 2018 为原图两组柱。</div></div><details class=\"ref\"><summary>Part B 参考范文（写完再看）</summary><div class=\"refbody refen\"><p>The bar chart above compares the destinations of undergraduates at a certain university in 2013 and 2018. As is clearly shown, employment remained the dominant choice but fell from 68.1% to 60.7%, while further study rose from 26.3% to 34.0% and entrepreneurship, though tiny, doubled from 1.3% to 2.6%.</p><p>Several factors may account for these changes. For one thing, the increasingly fierce job market pushes graduates to pursue higher degrees for better competitiveness. For another, favorable policies and campus incubators have lowered the threshold for starting a business, encouraging a small but growing number of pioneers.</p><p>In my view, the diversification of choices reflects a maturing society. Universities should provide tailored guidance for job seekers, postgraduate candidates and would-be entrepreneurs alike, so that every graduate finds a path suited to his or her strengths.</p></div></details></div>",
+   "qs": []
+  }
+ ]
+}</script>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('payload').textContent);
+  const LETTERS = ['A','B','C','D','E','F','G'];
+  const STORE = 'exam2019_en2_v1';
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ answers = {}; }
+
+  const QMAP = {};
+  DATA.sections.forEach(function(sec){
+    (sec.qs || []).forEach(function(q){
+      q._sec = sec.id;
+      q._opts7 = sec.layout === 'partb';
+      q._cloze = sec.layout === 'cloze';
+      q._heads = (sec.heads || []).map(function(h){ return h[0]; });
+      QMAP[q.n] = q;
+    });
+  });
+  const TOTAL = Object.keys(QMAP).length;
+
+  function expHtml(q){
+    if(!answers[q.n]) return '';
+    return '<div class="exp show">'
+      + '<div class="row"><span class="lb">依据句</span><span class="ev">' + q.ev + '</span></div>'
+      + '<div class="row"><span class="lb">为什么选 ' + q.ans + '</span>' + q.why + '</div>'
+      + (q.trap ? '<div class="row trap"><span class="lb">其他选项错在哪</span>' + q.trap + '</div>' : '')
+      + '<button class="redo" data-redo="' + q.n + '">重做本题</button>'
+      + '</div>';
+  }
+
+  function optBtn(q, k, text, compact){
+    const picked = answers[q.n];
+    let c = 'opt' + (compact ? ' ltr' : '');
+    let mk = '';
+    if(picked){
+      c += ' lock';
+      if(k === q.ans){ c += ' correct'; mk = '✓'; }
+      else if(k === picked){ c += ' wrong'; mk = '✗'; }
+      else { c += ' dim'; }
+    }
+    const dot = compact ? '' : '.';
+    return '<button class="' + c + '" data-q="' + q.n + '" data-k="' + k + '"><span class="k">' + k + dot + '</span>'
+      + (text ? '<span class="t">' + text + '</span>' : '')
+      + (mk ? '<span class="mk">' + mk + '</span>' : '') + '</button>';
+  }
+
+  function questionHtml(q){
+    const picked = answers[q.n];
+    const cls = picked ? (picked === q.ans ? ' done-ok' : ' done-bad') : '';
+
+    if(q._opts7){
+      const ks = (q._heads && q._heads.length) ? q._heads : LETTERS;
+      const btns = ks.map(function(k){ return optBtn(q, k, '', true); }).join('');
+      const paras = (q.para || []).map(function(t){ return '<p class="bpara">' + t + '</p>'; }).join('');
+      const named = q.stem && q.stem.indexOf('___') < 0;
+      const line = named
+        ? '<div class="bmatch"><span class="bnum">' + q.n + '.</span><span class="bstem">' + q.stem + '</span><span class="bltrs">' + btns + '</span></div>'
+        : '<div class="bblank"><span class="bnum">' + q.n + '.</span><span class="bline"></span><span class="bltrs">' + btns + '</span></div>';
+      return '<div class="q' + cls + '" id="q-' + q.n + '">'
+        + line + paras + expHtml(q) + '</div>';
+    }
+
+    const letters = ['A','B','C','D'];
+    const opts = letters.map(function(k,i){ return optBtn(q, k, q.o[i], false); }).join('');
+    const stem = q._cloze ? '' : '<span class="stem">' + q.stem + '</span>';
+    return '<div class="q' + cls + '" id="q-' + q.n + '"><div class="qh"><span class="qn">' + q.n + '.</span>' + stem + '</div>'
+      + '<div class="opts' + (q._cloze ? ' cloze' : '') + '">' + opts + '</div>' + expHtml(q) + '</div>';
+  }
+
+  function headsHtml(sec){
+    if(!sec.heads) return '';
+    return '<div class="heads">' + sec.heads.map(function(h){
+      return '<div><b>' + h[0] + '.</b>' + h[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function passageHtml(sec){
+    if(!sec.paras || !sec.paras.length) return '';
+    const body = sec.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+    return '<div class="passage">' + body + '</div>';
+  }
+
+  function dirsHtml(sec){
+    if(!sec.dirs) return '';
+    return '<div class="dirs">' + sec.dirs.map(function(t){ return '<p>' + t + '</p>'; }).join('') + '</div>';
+  }
+
+  function sectionHtml(sec){
+    const qs = (sec.qs || []).map(questionHtml).join('');
+    const pre = sec.pre ? '<div class="pre">' + sec.pre.map(function(t){ return '<div>' + t + '</div>'; }).join('') + '</div>' : '';
+    const ptitle = sec.ptitle ? '<div class="ptitle">' + sec.ptitle + '</div>' : '';
+    return '<section id="' + sec.id + '">' + pre
+      + '<div class="sec-h"><h2>' + sec.title + '</h2></div>'
+      + dirsHtml(sec) + headsHtml(sec) + ptitle + passageHtml(sec) + qs + (sec.extra || '')
+      + '</section>';
+  }
+
+  function paint(){
+    document.getElementById('app').innerHTML =
+      '<div class="paper-title">2019 年全国硕士研究生招生考试英语（二）</div>'
+      + DATA.sections.map(sectionHtml).join('');
+  }
+
+  document.getElementById('chips').innerHTML = DATA.sections.map(function(s){
+    return '<a href="#' + s.id + '">' + s.title.replace(/\s+/g,' ') + '</a>';
+  }).join('');
+
+  function stats(){
+    const ns = Object.keys(QMAP);
+    let done = 0, right = 0;
+    ns.forEach(function(n){
+      if(answers[n]){ done++; if(answers[n] === QMAP[n].ans) right++; }
+    });
+    document.getElementById('prog').textContent = done + ' / ' + TOTAL;
+    document.getElementById('right').textContent = right;
+    document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+  }
+
+  let sec = 0, paused = false;
+  function fmt(s){
+    const m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  setInterval(function(){
+    if(paused) return;
+    sec++;
+    document.getElementById('clock').textContent = fmt(sec);
+  }, 1000);
+
+  document.getElementById('pause').addEventListener('click', function(){
+    paused = !paused;
+    this.textContent = paused ? '继续' : '暂停';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('清空全部作答记录，重新开始？')) return;
+    answers = {};
+    localStorage.removeItem(STORE);
+    paint(); stats();
+    sec = 0; document.getElementById('clock').textContent = '00:00';
+  });
+
+  document.getElementById('app').addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if(opt && !opt.classList.contains('lock')){
+      const n = opt.dataset.q, k = opt.dataset.k;
+      if(answers[n]) return;
+      answers[n] = k;
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+      return;
+    }
+    const redo = e.target.closest('[data-redo]');
+    if(redo){
+      const n = redo.dataset.redo;
+      delete answers[n];
+      localStorage.setItem(STORE, JSON.stringify(answers));
+      document.getElementById('q-' + n).outerHTML = questionHtml(QMAP[n]);
+      stats();
+    }
+  });
+
+  paint();
+  stats();
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'exam2019_en2_theme';
+  var btn = document.getElementById('themeBtn');
+  var panel = document.getElementById('themePanel');
+  var sws = panel.querySelectorAll('.swbtn');
+  function cur(){ try{ return localStorage.getItem(KEY) || 'default'; }catch(e){ return 'default'; } }
+  function mark(t){
+    for(var i=0;i<sws.length;i++){
+      var on = sws[i].getAttribute('data-theme') === t;
+      sws[i].classList.toggle('sel', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function apply(t){
+    if(t === 'default') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    mark(t);
+  }
+  function place(){
+    var r = btn.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  }
+  function open(on){ panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if(on) place(); }
+  window.addEventListener('scroll', function(){ if(panel.classList.contains('open')) place(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(panel.classList.contains('open')) place(); });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('.swbtn');
+    if(b) apply(b.getAttribute('data-theme'));
+  });
+  document.addEventListener('click', function(){ open(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+  mark(cur());
+})();
+</script>
+</body>
+</html>
