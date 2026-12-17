@@ -215,4 +215,14 @@
   }, 0);
 
   paint();
+
+  // 顶栏高度自适应：窄屏压缩后 chips 的粘性位置仍紧贴顶栏
+  const barEl = document.querySelector('.bar');
+  const syncBarH = () => {
+    if (!barEl) return;
+    document.documentElement.style.setProperty('--bar-h', barEl.offsetHeight + 'px');
+  };
+  syncBarH();
+  window.addEventListener('resize', syncBarH);
+  window.addEventListener('load', syncBarH);
 })();
