@@ -59,6 +59,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .kb-item:last-child{border-bottom:none}
 .kb-item .ki-title{font-size:14px;font-weight:600;color:#555;margin-bottom:0;display:flex;align-items:center;gap:8px}
 .kb-item .ki-title svg{color:#c0392b;font-size:14px}
+.ki-new{display:inline-block;padding:1px 6px;border-radius:6px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;line-height:1.4;margin-left:6px;letter-spacing:0.5px}
 .kb-item .ki-content{font-size:13px;color:#777;line-height:1.8;display:none;padding-top:8px}
 .kb-item.open .ki-content{display:block}
 .kb-item.open .ki-title{color:#2c2c2c}
@@ -154,7 +155,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <!-- KB view -->
     <div id="view-kb">
       <h2>知识点速查</h2>
-      <p class="subtitle">点开看详细，背完直接刷题</p>
+      <p class="subtitle">点开看详细，背完直接刷题 · 带“新”角标的是 2026 年 12 月补录的新增/修订考点</p>
       <div class="search-wrap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input class="search" id="kbSearch" type="text" placeholder="搜一下..." oninput="searchKB(this.value)">
@@ -181,7 +182,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   <div class="right-panel">
     <div class="tip-card">
       <div class="tip-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> 复习建议</div>
-      <div class="tip-text">马原重理解，毛中特重记忆。史纲按时间线背，思法靠刷题。形策最后一个月突击就行。</div>
+      <div class="tip-text">马原重理解，毛中特重记忆。史纲按时间线背，思法靠刷题。形策优先背“十五五专题”那一栏，剩下的按当年时政补。</div>
     </div>
     <div class="stat-block">
       <div class="nav-label">题库统计</div>
@@ -190,7 +191,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <div class="stat-block">
       <div class="nav-label">分值分布</div>
       <div class="stat-row"><span class="name">马原</span><span class="val">~24分</span></div>
-      <div class="stat-row"><span class="name">毛中特</span><span class="val">~24分</span></div>
+      <div class="stat-row"><span class="name">毛中特</span><span class="val">~30分</span></div>
       <div class="stat-row"><span class="name">史纲</span><span class="val">~14分</span></div>
       <div class="stat-row"><span class="name">思法</span><span class="val">~16分</span></div>
       <div class="stat-row"><span class="name">形策</span><span class="val">~16分</span></div>
@@ -235,7 +236,7 @@ function renderKB(filter){
       let itemsH='';
       for(const item of items){
         if(filter&&!item.t.includes(filter)&&!item.c.includes(filter))continue;
-        itemsH+=`<div class="kb-item" onclick="this.classList.toggle('open')"><div class="ki-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>${item.t}</div><div class="ki-content">${item.c}</div></div>`;
+        itemsH+=`<div class="kb-item" onclick="this.classList.toggle('open')"><div class="ki-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>${item.t}${item.n?'<span class="ki-new">新</span>':''}</div><div class="ki-content">${item.c}</div></div>`;
       }
       if(!itemsH)continue;
       h+=`<div class="kb-section"><div class="kb-head" onclick="toggleKB(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><div class="text"><div class="t1">${topic}</div><div class="t2">${part} · ${items.length}个考点</div></div><svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div><div class="kb-body">${itemsH}</div></div>`;
