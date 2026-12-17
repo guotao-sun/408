@@ -110,13 +110,19 @@
   }
 
   function stats() {
-    let done = 0, right = 0;
+    let done = 0, right = 0, score = 0;
+    const FULL = single.length + multi.length * 2; // 单选每题1分、多选每题2分，分析题不计分
     single.concat(multi).forEach(q => {
-      if (ans[q.n]) { done++; if (ans[q.n] === q.ans) right++; }
+      if (ans[q.n]) {
+        done++;
+        if (ans[q.n] === q.ans) { right++; score += (multi.some(m => m.n === q.n) ? 2 : 1); }
+      }
     });
     document.getElementById('prog').textContent = done + ' / ' + TOTAL;
     document.getElementById('right').textContent = right;
     document.getElementById('rate').textContent = done ? Math.round(right / done * 100) + '%' : '—';
+    const sc = document.getElementById('score');
+    if (sc) sc.textContent = score + ' / ' + FULL;
   }
 
   /* ---------- 事件 ---------- */
