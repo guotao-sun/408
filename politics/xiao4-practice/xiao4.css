@@ -181,6 +181,7 @@ main{max-width:820px;margin:0 auto;padding:22px 20px 60px}
   padding:11px 14px;font-size:13.5px;line-height:1.9;color:var(--ink);margin:10px 0;
 }
 .essay .material p+p{margin-top:8px}
+.essay .material p.mat-h{font-weight:700;margin-top:12px;color:var(--accent)}
 .asks{margin:10px 0;font-size:14px}
 .asks p{margin:4px 0}
 .reveal{

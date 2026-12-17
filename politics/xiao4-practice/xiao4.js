@@ -80,7 +80,7 @@
       (e.brief ? esc(e.brief) : '结合材料回答问题') + '</span>' +
       '<span class="tag">' + esc(e.subject || '分析题') + ' · 10分</span></div>' +
       (e.material && e.material.length ? '<div class="material">' +
-        e.material.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' : '') +
+        e.material.map(p => /^材料\d+$/.test(p) ? '<p class="mat-h">' + esc(p) + '</p>' : '<p>' + esc(p) + '</p>').join('') + '</div>' : '') +
       '<div class="asks">' + (e.asks || []).map(a => '<p>' + esc(a) + '</p>').join('') + '</div>' +
       '<button class="reveal" data-reveal="' + e.n + '">看参考答案</button>' +
       '<div class="ansbody" id="ans-' + e.n + '">' + pts + '</div></div>';
