@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="30 天英语听力训练材料：A1–A2 难度渐进，30 篇短文，配套每日 20 分钟训练流程与跟读方法。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>30 天英语听力训练 · 考研英语二</title>
+<style>
+  /* ===== 设计变量：浅色 / 深色（与站点首页保持一致） ===== */
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#f5f5f7;
+    --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+    --accent:#0071e3; --accent-soft:rgba(0,113,227,.1);
+    --border:rgba(0,0,0,.08); --border-strong:rgba(0,0,0,.16);
+    --nav-bg:rgba(255,255,255,.65);
+    --glass:rgba(255,255,255,.6);
+    --glass-edge:rgba(255,255,255,.6);
+    --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+    --shadow-md:0 2px 6px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08);
+    --shadow-lg:0 4px 12px rgba(0,0,0,.06),0 24px 48px rgba(0,0,0,.12);
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e;
+      --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+      --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+      --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.22);
+      --nav-bg:rgba(22,22,23,.65);
+      --glass:rgba(28,28,30,.55);
+      --glass-edge:rgba(255,255,255,.12);
+      --wash-a:rgba(41,151,255,.22); --wash-b:rgba(191,90,242,.18);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 2px 6px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.45);
+      --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:100%/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a{color:inherit; text-decoration:none}
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:60rem; margin:0 auto; padding:0 1.25rem}
+
+  /* ===== 吸顶导航 ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s var(--ease), background .3s var(--ease);
+  }
+  .nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; max-width:60rem; margin:0 auto}
+  .brand{display:inline-flex; align-items:center; gap:.5rem; font-weight:650; font-size:.95rem; letter-spacing:-.01em}
+  .brand svg{color:var(--accent)}
+  .nav-links{display:flex; align-items:center; gap:.25rem}
+  .navlink{
+    display:inline-flex; align-items:center; padding:.35rem .65rem; border-radius:8px;
+    font-size:.85rem; color:var(--text-2);
+    transition:color .2s, background .2s, transform .1s ease-out;
+  }
+  .navlink:hover{color:var(--text); background:var(--accent-soft)}
+  .navlink:active{transform:scale(.97)}
+
+  /* ===== 入场 ===== */
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .rise{animation:rise .55s var(--ease) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+
+  /* ===== Hero ===== */
+  .hero{padding:4.25rem 0 2.75rem}
+  .badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-size:.78rem; font-weight:550; letter-spacing:.01em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.3rem .8rem; border-radius:999px;
+  }
+  h1{
+    margin:.9rem 0 0; font-size:clamp(2.2rem,6vw,3.2rem);
+    line-height:1.08; letter-spacing:-.02em; font-weight:700; font-optical-sizing:auto;
+  }
+  .lead{margin:1rem 0 0; max-width:36rem; font-size:clamp(1rem,2.5vw,1.12rem); line-height:1.6; color:var(--text-2)}
+
+  /* ===== 区块 ===== */
+  section{scroll-margin-top:4.5rem; margin-top:3.25rem}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  h2{margin:0; font-size:1.35rem; font-weight:650; letter-spacing:-.015em; line-height:1.2}
+  .sec-sub{font-size:.85rem; color:var(--text-3)}
+  h3{margin:0; font-size:1.05rem; font-weight:650; letter-spacing:-.01em}
+
+  /* ===== 指标网格 ===== */
+  .metrics{display:grid; grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); gap:.75rem; margin-top:1.25rem}
+  .metric{
+    padding:1rem 1.25rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow-sm);
+  }
+  .metric-label{font-size:.78rem; color:var(--text-3)}
+  .metric-value{margin-top:.25rem; font-size:1.25rem; font-weight:650; letter-spacing:-.01em}
+
+  /* ===== 通用卡片 ===== */
+  .card{
+    margin-top:1.25rem; padding:1.5rem;
+    background:var(--surface); border:1px solid var(--border); border-radius:1.25rem;
+    box-shadow:var(--shadow-md);
+  }
+  .note{
+    display:flex; gap:.75rem; align-items:flex-start;
+    margin-top:1.25rem; padding:1rem 1.25rem;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:1rem;
+    font-size:.88rem; line-height:1.7; color:var(--text-2);
+  }
+  .note svg{flex-shrink:0; margin-top:.2rem; color:var(--text-3)}
+  .note p{margin:0 0 .6rem}
+  .note p:last-child{margin-bottom:0}
+
+  /* ===== 难度安排列表 ===== */
+  .week-list{list-style:none; margin:0; padding:0; display:grid; gap:.75rem}
+  .week-list li{
+    display:flex; gap:.85rem; align-items:flex-start;
+    padding:.9rem 1.1rem; background:var(--surface-2); border:1px solid var(--border); border-radius:.9rem;
+    font-size:.92rem; line-height:1.6;
+  }
+  .week-tag{
+    flex-shrink:0; font-size:.72rem; font-weight:600; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.2rem .55rem; border-radius:6px; margin-top:.15rem; white-space:nowrap;
+  }
+
+  /* ===== 要点列表 ===== */
+  .point-list{list-style:none; margin:0; padding:0; display:grid; gap:.6rem}
+  .point-list li{
+    display:flex; gap:.7rem; align-items:flex-start;
+    font-size:.92rem; line-height:1.65; color:var(--text-2);
+  }
+  .point-list li::before{
+    content:""; flex-shrink:0; width:.4rem; height:.4rem; border-radius:50%;
+    background:var(--accent); margin-top:.6rem;
+  }
+  .point-list strong{color:var(--text)}
+
+  /* ===== 流程表格 ===== */
+  .table-wrap{margin-top:1.25rem; overflow-x:auto; border:1px solid var(--border); border-radius:1.25rem; box-shadow:var(--shadow-sm); background:var(--surface)}
+  table{width:100%; border-collapse:collapse; font-size:.9rem}
+  th,td{padding:.85rem 1.1rem; text-align:left; border-bottom:1px solid var(--border)}
+  th{font-size:.78rem; color:var(--text-3); font-weight:600; letter-spacing:.02em; background:var(--surface-2)}
+  tr:last-child td{border-bottom:none}
+  td:first-child{white-space:nowrap; font-weight:600; color:var(--text)}
+  td:nth-child(2){color:var(--text)}
+  td:nth-child(3){color:var(--text-2)}
+
+  /* ===== 跟读两栏 ===== */
+  .two-col{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:.75rem; margin-top:1.25rem}
+  .def{
+    padding:1.25rem 1.4rem; background:var(--surface); border:1px solid var(--border);
+    border-radius:1rem; box-shadow:var(--shadow-sm);
+  }
+  .def-title{font-weight:650; font-size:.95rem}
+  .def-body{margin-top:.4rem; font-size:.9rem; line-height:1.65; color:var(--text-2)}
+  .example{
+    margin-top:1rem; padding:1rem 1.2rem; border-left:3px solid var(--accent);
+    background:var(--surface-2); border-radius:0 .9rem .9rem 0;
+    font-size:.95rem; color:var(--text);
+  }
+  .example-en{font-size:1.05rem; letter-spacing:.01em; margin:.35rem 0 0}
+
+  /* ===== 每日材料卡片 ===== */
+  .week-group{margin-top:2rem}
+  .week-title{display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap}
+  .week-title h3{font-size:1.1rem}
+  .week-title span{font-size:.82rem; color:var(--text-3)}
+  .lessons{display:grid; gap:.9rem; margin-top:1rem}
+  .lesson{
+    padding:1.35rem 1.4rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1.1rem; box-shadow:var(--shadow-sm);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .lesson:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+  .lesson-head{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap}
+  .day{
+    flex-shrink:0; font-size:.72rem; font-weight:600; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.2rem .55rem; border-radius:6px;
+  }
+  .lesson-title{flex:1}
+  .toggle{
+    flex-shrink:0; border:1px solid var(--border-strong); background:transparent;
+    color:var(--text-2); font:inherit; font-size:.78rem; padding:.3rem .7rem; border-radius:999px;
+    cursor:pointer; transition:background .2s, color .2s;
+  }
+  .toggle:hover{background:var(--accent-soft); color:var(--accent)}
+  .lesson-text{margin:.85rem 0 0; font-size:.98rem; line-height:1.8; color:var(--text)}
+  .lesson-text.hidden{color:var(--text-3); font-style:italic}
+
+  /* ===== 页脚 ===== */
+  footer{
+    margin-top:3rem; border-top:1px solid var(--border);
+    padding:2rem 0 2.75rem; font-size:.8rem; color:var(--text-3);
+  }
+  .foot-in{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  footer a{color:var(--text-2); transition:color .2s}
+  footer a:hover{color:var(--accent)}
+
+  /* ===== 无障碍：减弱动效 ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rise{animation:fade .2s ease both}
+    .lesson,.metric,.def,.note{transition:opacity .2s ease}
+    .lesson:hover{transform:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 吸顶导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>听力训练</span>
+    </a>
+    <nav class="nav-links" aria-label="站内导航">
+      <a class="navlink" href="#standard"><span>材料标准</span></a>
+      <a class="navlink" href="#routine"><span>每日流程</span></a>
+      <a class="navlink" href="#shadowing"><span>跟读方法</span></a>
+      <a class="navlink" href="#lessons"><span>30 天材料</span></a>
+      <a class="navlink" href="../index.html"><span>返回英语首页</span></a>
+      <a class="navlink" href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <div class="wrap">
+    <div class="hero rise d1">
+      <span class="badge"><span>30 天 · A1–A2 难度渐进</span></span>
+      <h1>完整的 30 天英语听力训练材料</h1>
+      <p class="lead">按照我们之前确定的学习方向，这套材料会以 A1–A2 难度为主，逐渐增加难度，不会一开始就使用复杂句子。</p>
+    </div>
+  </div>
+
+  <!-- ===== 一、训练材料标准 ===== -->
+  <section id="standard" class="wrap rise d2">
+    <div class="sec-head">
+      <h2>一、训练材料标准</h2>
+      <span class="sec-sub">周期 · 词数 · 时长 · 每日训练时间</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">训练周期</div><div class="metric-value">30 天</div></div>
+      <div class="metric"><div class="metric-label">每篇英文单词数</div><div class="metric-value">60–70</div></div>
+      <div class="metric"><div class="metric-label">目标音频时长</div><div class="metric-value">40–50 秒</div></div>
+      <div class="metric"><div class="metric-label">每天训练时间</div><div class="metric-value">20 分钟</div></div>
+    </div>
+
+    <div class="card">
+      <h3>难度安排</h3>
+      <ul class="week-list" style="margin-top:.9rem">
+        <li><span class="week-tag">第 1 周</span><span>日常生活，熟悉简单句。</span></li>
+        <li><span class="week-tag">第 2 周</span><span>人物、动物和自然，增加常见表达。</span></li>
+        <li><span class="week-tag">第 3 周</span><span>生活故事和简单科普，增加句子长度。</span></li>
+        <li><span class="week-tag">第 4 周</span><span>综合主题，逐渐加入连接词和简单从句。</span></li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div>
+        <p><strong>音频说明：</strong>我可以提供适合 TTS（文字转语音）朗读的完整英文稿，但这里不能直接为你附上 30 个独立的 MP3 音频文件。你可以使用 ChatGPT 朗读功能或 TTS 工具生成音频。建议选择自然、清晰的英语发音，语速先设为每分钟 90 词左右。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 执行建议 ===== -->
+  <section id="advice" class="wrap rise d2">
+    <div class="sec-head">
+      <h2>执行建议</h2>
+      <span class="sec-sub">不要求 30 天全部学完，每天重点一篇</span>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 1rem; font-size:.95rem; line-height:1.7; color:var(--text-2)">不要把 30 篇材料理解为必须 30 天全部学完，而且每天都必须换新文章。建议这样执行：</p>
+      <ul class="point-list">
+        <li><strong>每天重点学习一篇。</strong></li>
+        <li>如果当天没有听懂，可以第二天继续使用同一篇。</li>
+        <li>如果已经能够听懂大部分内容，就进入下一篇。</li>
+        <li>不要求每篇都达到 100% 理解。</li>
+        <li>不因为某一天听不懂，就推翻整个学习计划。</li>
+      </ul>
+      <div class="note" style="margin-top:1.1rem">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div>
+          <p>对于你目前的听力阶段，我建议<strong>先听、再看、再读、最后听</strong>。</p>
+          <p>原因是：听力训练的重点是让耳朵识别英语声音，而跟读可以帮助你熟悉单词的发音、重音和节奏。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 每天 20 分钟流程 ===== -->
+  <section id="routine" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>推荐每天 20 分钟流程</h2>
+      <span class="sec-sub">听 → 看 → 理解 → 跟读 → 再听</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>时间</th><th>训练方式</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2 分钟</td><td>不看文字听</td><td>尝试识别声音</td></tr>
+          <tr><td>4 分钟</td><td>看英文听</td><td>建立声音与单词的联系</td></tr>
+          <tr><td>4 分钟</td><td>理解文章</td><td>理解生词和意群</td></tr>
+          <tr><td>5 分钟</td><td>跟读</td><td>模仿发音、重音和节奏</td></tr>
+          <tr><td>5 分钟</td><td>不看文字听</td><td>检验听力理解</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 跟读方法 ===== -->
+  <section id="shadowing" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>跟读时怎么做？</h2>
+      <span class="sec-sub">模仿重音、停顿和节奏</span>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 .5rem; font-size:.92rem; color:var(--text-2)">例如：</p>
+      <div class="example">
+        <div class="example-en">I get up early / and make breakfast.</div>
+      </div>
+      <ul class="point-list" style="margin-top:1rem">
+        <li>先听 AI 朗读。</li>
+        <li>看着文字，跟着读。</li>
+        <li>模仿语音的重音和停顿。</li>
+        <li>尝试不看文字，自己说出来。</li>
+      </ul>
+      <div class="note" style="margin-top:1.1rem">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>注意：不要为了追求速度而含糊发音。</span>
+      </div>
+
+      <h3 style="margin-top:1.75rem">一个重要区别</h3>
+      <div class="two-col">
+        <div class="def">
+          <div class="def-title">朗读（Reading aloud）</div>
+          <div class="def-body">看着文字读出来。</div>
+        </div>
+        <div class="def">
+          <div class="def-title">跟读（Shadowing）</div>
+          <div class="def-body">听到声音后，尽量同步模仿。</div>
+        </div>
+      </div>
+      <ul class="point-list" style="margin-top:1.1rem">
+        <li>现阶段建议<strong>以跟读为主，朗读为辅</strong>。</li>
+        <li>不过，如果你发现自己连单词怎么发音都不熟悉，可以先看着文字朗读，再跟着 AI 模仿。</li>
+      </ul>
+      <div class="note" style="margin-top:1.1rem">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <span>记住：听力是主线，跟读是辅助。不要让跟读占用太多时间。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 二、30 天听力材料 ===== -->
+  <section id="lessons" class="wrap rise d4">
+    <div class="sec-head">
+      <h2>二、30 天听力材料</h2>
+      <span class="sec-sub">四周渐进 · 点击卡片按钮可隐藏文稿，先听再看</span>
+    </div>
+
+    <!-- 第一周 -->
+    <div class="week-group">
+      <div class="week-title"><h3>第一周：日常生活</h3><span>Day 1–7 · 熟悉简单句</span></div>
+      <div class="lessons">
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 1</span>
+            <h3 class="lesson-title">My Morning</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">I get up at seven every morning. I open the window and look outside. The weather is usually nice. Then I wash my face and brush my teeth. I make a simple breakfast. I usually eat bread and drink some milk. After breakfast, I put on my shoes and go to work.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 2</span>
+            <h3 class="lesson-title">My Room</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">My room is not very big, but I like it. There is a bed near the window. A small table is next to the bed. I keep my books and computer on the table. Every morning, I open the window. Fresh air comes into the room. I clean my room every Saturday.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 3</span>
+            <h3 class="lesson-title">Going Shopping</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Today I need to buy some food. I walk to a small shop near my home. I buy some apples, eggs, and bread. The shop is busy, but the people are friendly. I put everything in my bag and go home. Now I have enough food for the next few days.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 4</span>
+            <h3 class="lesson-title">A Cup of Coffee</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Every afternoon, I like to drink a cup of coffee. Sometimes I make it at home. First, I put some coffee into a cup. Then I add hot water and a little milk. I sit near the window and enjoy my coffee. It helps me feel relaxed after a long day.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 5</span>
+            <h3 class="lesson-title">My Weekend</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">I do not work on Sunday. In the morning, I get up late and make breakfast. After that, I go outside for a walk. Sometimes I meet my friends. We talk about our lives and have lunch together. In the evening, I stay at home and watch a movie.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 6</span>
+            <h3 class="lesson-title">On the Bus</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">This morning, I take the bus to work. There are many people on the bus. Some people are talking. Others are looking at their phones. An old man is sitting near the door. A young woman gives him her seat. He smiles and says thank you.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 7</span>
+            <h3 class="lesson-title">A Busy Day</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Today is a busy day. I have many things to do. First, I answer some messages. Then I finish my work and clean my desk. At lunchtime, I eat with a friend. In the afternoon, I have another meeting. I feel tired when I get home, but I am happy with my work.</p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 第二周 -->
+    <div class="week-group">
+      <div class="week-title"><h3>第二周：人物、动物与自然</h3><span>Day 8–14 · 增加常见表达</span></div>
+      <div class="lessons">
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 8</span>
+            <h3 class="lesson-title">A Little Cat</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">There is a little cat near my house. It is white and has blue eyes. Every morning, it sits near the door. Sometimes it looks at people walking by. Yesterday, I gave it some food. The cat came closer and started eating. It was very cute.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 9</span>
+            <h3 class="lesson-title">A Rainy Day</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">It is raining today. I can hear the rain outside my window. The streets are wet, and the sky is dark. I take my umbrella before leaving home. On my way to work, I see a man helping a woman. Her bag is too heavy, so he carries it for her.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 10</span>
+            <h3 class="lesson-title">A Walk in the Park</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">There is a beautiful park near my home. I often go there in the morning. Many people walk or run in the park. Some children are playing with a ball. Birds are singing in the trees. I sit on a bench and enjoy the fresh air. It is a good place to relax.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 11</span>
+            <h3 class="lesson-title">The Little Bird</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">A little bird is sitting in a tree. It is looking for food. It flies down and finds a small piece of bread. Then it takes the bread back to the tree. Another bird comes and sits next to it. They eat together and fly away.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 12</span>
+            <h3 class="lesson-title">The Weather Changes</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">The weather changes during the year. In spring, the days become warmer, and flowers begin to grow. Summer is hot, and many people go swimming. In autumn, the leaves turn yellow and red. Winter is cold, and some places get snow. Every season is different.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 13</span>
+            <h3 class="lesson-title">A Day at the Beach</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Last Sunday, I went to the beach with my friends. The sun was bright, and the sea was blue. We walked along the beach and collected some small shells. Later, we sat under a tree and ate lunch. We stayed there until the afternoon. It was a wonderful day.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 14</span>
+            <h3 class="lesson-title">A Dog in the Street</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">I saw a small dog in the street yesterday. It was walking alone and looking around. I thought it was lost. I stopped and looked at its name tag. There was a phone number on it. I called the owner. A few minutes later, a woman came and took her dog home.</p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 第三周 -->
+    <div class="week-group">
+      <div class="week-title"><h3>第三周：生活故事与简单科普</h3><span>Day 15–21 · 增加句子长度</span></div>
+      <div class="lessons">
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 15</span>
+            <h3 class="lesson-title">Learning to Ride a Bike</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">When I was a child, I wanted to ride a bike. My father helped me learn. At first, I was afraid of falling. He held the back of my bike and walked beside me. After a few days, I could ride alone. I was very happy because I learned something new.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 16</span>
+            <h3 class="lesson-title">A New Friend</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Tom moved to a new town last month. He did not know anyone there. One day, he went to a small coffee shop. A young man was sitting next to him. They started talking about music and movies. They liked many of the same things. Now they often meet after work.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 17</span>
+            <h3 class="lesson-title">Why Do We Sleep?</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">People need sleep every day. When we sleep, our bodies rest. Our brains also work during sleep. Sleep helps us remember things and learn new skills. Most adults need about seven to nine hours of sleep each night. Good sleep is important for our health.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 18</span>
+            <h3 class="lesson-title">How Plants Grow</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Plants need water, light, and air to grow. Their roots take water from the soil. Their leaves use sunlight to make food. When a plant gets enough water and light, it can grow well. Some plants grow very quickly, while others need many years to become big.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 19</span>
+            <h3 class="lesson-title">The Power of Water</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Water is very important for life. People, animals, and plants all need it. We use water to drink, cook, and clean. Farmers also need water to grow food. But clean water is not always easy to find. We should not waste it in our daily lives.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 20</span>
+            <h3 class="lesson-title">A Small Problem</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">One morning, Jack's computer stopped working. He tried to turn it on again, but nothing happened. He checked the power cable and found that it was loose. He put it back in the right place. Then he pressed the power button. The computer started working again. The problem was simple.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 21</span>
+            <h3 class="lesson-title">Why Do Birds Fly?</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Birds have wings that help them fly. Their bodies are usually light, and their feathers help them move through the air. Different birds fly in different ways. Some birds fly high in the sky. Others fly close to the ground. Some birds can travel very long distances.</p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 第四周 -->
+    <div class="week-group">
+      <div class="week-title"><h3>第四周：综合主题</h3><span>Day 22–30 · 连接词与简单从句</span></div>
+      <div class="lessons">
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 22</span>
+            <h3 class="lesson-title">A Visit to the Museum</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Last weekend, I visited a science museum with my friend. We saw many interesting things there. There were old machines, large models, and beautiful pictures. One room showed how people traveled in the past. Another room was about space. We spent three hours in the museum and learned a lot.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 23</span>
+            <h3 class="lesson-title">The Night Sky</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">At night, we can see many stars in the sky. Some stars look very bright, while others are difficult to see. The moon is also easy to find on a clear night. Stars are actually very far away from Earth. The light from some stars takes many years to reach us.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 24</span>
+            <h3 class="lesson-title">Taking Photos</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">I enjoy taking photos when I go outside. I often take pictures of people, trees, and buildings. Sometimes I use my phone, but I also have a camera. Before taking a photo, I look at the light and the background. A good photo does not always need an expensive camera.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 25</span>
+            <h3 class="lesson-title">A Long Walk</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Yesterday, I went for a long walk in the mountains. The road was not easy, but the view was beautiful. I could see green trees and high mountains. After walking for two hours, I found a quiet place to rest. I sat down, drank some water, and enjoyed the fresh air.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 26</span>
+            <h3 class="lesson-title">How Do We Hear Sounds?</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">When someone speaks, sound moves through the air as waves. These waves enter our ears and make small parts inside them move. Our ears send signals to the brain. Then the brain helps us understand what we hear. This is how we listen to music, voices, and other sounds.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 27</span>
+            <h3 class="lesson-title">The Importance of Practice</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Learning something new takes time. At first, a new skill may seem difficult. You may make many mistakes, and progress may be slow. But practice helps you become better. If you keep working on something every day, you will slowly improve. Small steps can lead to big changes.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 28</span>
+            <h3 class="lesson-title">A Trip to the Mountains</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">My friends and I planned a trip to the mountains. We left home early in the morning because we wanted to see the sunrise. The air was cold, but the sky was clear. We walked up a small hill and waited. Soon, the sun appeared behind the mountains. It was a beautiful sight.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 29</span>
+            <h3 class="lesson-title">How Does a Computer Work?</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">A computer can do many different jobs. It can store information, show pictures, and play music. When you use a computer, you give it instructions. The computer follows these instructions and works with data. It can do many simple tasks very quickly, but it needs people to tell it what to do.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="day">Day 30</span>
+            <h3 class="lesson-title">Small Steps Every Day</h3>
+            <button class="toggle" type="button">隐藏文稿</button>
+          </div>
+          <p class="lesson-text">Learning English is a long journey. Some days, you may understand everything. On other days, even simple sentences may seem difficult. This is normal. You do not need to learn everything in one day. Read a little, listen a little, and review what you have learned. Over time, you will become better.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot-in">
+    <span>guotao-sun / 408 · 由 GitHub Pages 托管</span>
+    <a href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>查看仓库 ↗</span></a>
+  </div>
+</footer>
+
+<script>
+  // 导航滚动阴影
+  (function(){
+    var nav = document.getElementById('nav');
+    var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+
+  // 每篇文稿：隐藏 / 显示，配合“先听不看文字”的流程
+  (function(){
+    var HIDDEN_TEXT = '文稿已隐藏，听完再点击显示。';
+    document.querySelectorAll('.lesson').forEach(function(lesson){
+      var btn = lesson.querySelector('.toggle');
+      var text = lesson.querySelector('.lesson-text');
+      var original = text.textContent;
+      btn.addEventListener('click', function(){
+        var hidden = text.classList.toggle('hidden');
+        if (hidden) {
+          text.textContent = HIDDEN_TEXT;
+          btn.textContent = '显示文稿';
+        } else {
+          text.textContent = original;
+          btn.textContent = '隐藏文稿';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
