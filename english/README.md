@@ -22,7 +22,7 @@
 | `papers/` | 2010–2026 年原始真题 PDF 共 18 份（纯试题、无解析，含 2010–2022 合并本） |
 | `extras/` | 备考资料：作文模板速记卡、阅读救命词表（各含网页版 HTML 与 PDF 双版本） |
 | `notes/` | 学习笔记（纯 Markdown，仅仓库存档、不上站点）：`pronunciation-linking-core.md` 发音连读与意群断句、`reading-question-logic.md` 阅读命题逻辑与定位法 |
-| `listening/` | 30 天听力训练材料（`index.html`：A1–A2 渐进 30 篇短文 + 每日 20 分钟流程 + 跟读方法），可从首页导航“听力”进入 |
+| `listening/` | 听力板块：`plan.html` 总体计划（目标拆解 + 五阶段成长路线）；`index.html` 30 天训练材料（A1–A2 渐进 30 篇短文 + 每日 20 分钟流程 + 跟读方法），可从首页导航“听力”进入 |
 | `vocab/` | 大纲词汇页（`index.html` 6551 词表 + `english_data.js` 词库数据），可从首页导航“词汇”进入 |
 
 ## 使用说明

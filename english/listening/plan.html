@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="英语听力总体计划：大目标拆解为小目标的理由，以及五阶段听力成长路线。">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>英语听力总体计划 · 考研英语二</title>
+<style>
+  /* ===== 设计变量：浅色 / 深色（与站点首页保持一致） ===== */
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#f5f5f7;
+    --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+    --accent:#0071e3; --accent-soft:rgba(0,113,227,.1);
+    --border:rgba(0,0,0,.08); --border-strong:rgba(0,0,0,.16);
+    --nav-bg:rgba(255,255,255,.65);
+    --glass:rgba(255,255,255,.6);
+    --glass-edge:rgba(255,255,255,.6);
+    --wash-a:rgba(0,113,227,.16); --wash-b:rgba(94,92,230,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+    --shadow-md:0 2px 6px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.08);
+    --shadow-lg:0 4px 12px rgba(0,0,0,.06),0 24px 48px rgba(0,0,0,.12);
+    --ease:cubic-bezier(.32,.72,0,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e;
+      --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
+      --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+      --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.22);
+      --nav-bg:rgba(22,22,23,.65);
+      --glass:rgba(28,28,30,.55);
+      --glass-edge:rgba(255,255,255,.12);
+      --wash-a:rgba(41,151,255,.22); --wash-b:rgba(191,90,242,.18);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 2px 6px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.45);
+      --shadow-lg:0 4px 12px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:100%/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  a{color:inherit; text-decoration:none}
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(52rem 32rem at 12% -6%, var(--wash-a), transparent 62%),
+      radial-gradient(46rem 30rem at 96% 12%, var(--wash-b), transparent 60%),
+      radial-gradient(60rem 36rem at 50% 108%, var(--wash-a), transparent 65%);
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:60rem; margin:0 auto; padding:0 1.25rem}
+
+  /* ===== 吸顶导航 ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    backdrop-filter:blur(28px) saturate(180%);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s var(--ease), background .3s var(--ease);
+  }
+  .nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem; max-width:60rem; margin:0 auto}
+  .brand{display:inline-flex; align-items:center; gap:.5rem; font-weight:650; font-size:.95rem; letter-spacing:-.01em}
+  .brand svg{color:var(--accent)}
+  .nav-links{display:flex; align-items:center; gap:.25rem}
+  .navlink{
+    display:inline-flex; align-items:center; padding:.35rem .65rem; border-radius:8px;
+    font-size:.85rem; color:var(--text-2);
+    transition:color .2s, background .2s, transform .1s ease-out;
+  }
+  .navlink:hover{color:var(--text); background:var(--accent-soft)}
+  .navlink:active{transform:scale(.97)}
+
+  /* ===== 入场 ===== */
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .rise{animation:rise .55s var(--ease) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+
+  /* ===== Hero ===== */
+  .hero{padding:4.25rem 0 2.75rem}
+  .badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-size:.78rem; font-weight:550; letter-spacing:.01em;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.3rem .8rem; border-radius:999px;
+  }
+  h1{
+    margin:.9rem 0 0; font-size:clamp(2.2rem,6vw,3.2rem);
+    line-height:1.08; letter-spacing:-.02em; font-weight:700; font-optical-sizing:auto;
+  }
+  .lead{margin:1rem 0 0; max-width:36rem; font-size:clamp(1rem,2.5vw,1.12rem); line-height:1.6; color:var(--text-2)}
+
+  /* ===== 区块 ===== */
+  section{scroll-margin-top:4.5rem; margin-top:3.25rem}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  h2{margin:0; font-size:1.35rem; font-weight:650; letter-spacing:-.015em; line-height:1.2}
+  .sec-sub{font-size:.85rem; color:var(--text-3)}
+  h3{margin:0; font-size:1.05rem; font-weight:650; letter-spacing:-.01em}
+
+  .intro{margin-top:1.25rem; font-size:.95rem; line-height:1.75; color:var(--text-2)}
+  .intro p{margin:0 0 .8rem}
+  .intro p:last-child{margin-bottom:0}
+
+  /* ===== 好处卡片 ===== */
+  .benefits{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; margin-top:1.25rem}
+  .benefit{
+    padding:1.35rem 1.4rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1.1rem; box-shadow:var(--shadow-sm);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .benefit:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+  .benefit-title{display:flex; align-items:center; gap:.6rem; font-weight:650; font-size:1rem}
+  .benefit-icon{
+    flex-shrink:0; display:inline-flex; align-items:center; justify-content:center;
+    width:1.9rem; height:1.9rem; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent);
+  }
+  .benefit-body{margin-top:.55rem; font-size:.9rem; line-height:1.65; color:var(--text-2)}
+
+  /* ===== 路线时间线 ===== */
+  .roadmap{display:grid; gap:.9rem; margin-top:1.25rem}
+  .stage{
+    position:relative; display:grid; grid-template-columns:3.2rem 1fr; gap:1rem;
+    padding:1.35rem 1.4rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:1.1rem; box-shadow:var(--shadow-sm);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .stage:hover{transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border-strong)}
+  .stage-current{border-color:var(--accent); background:var(--accent-soft)}
+  .stage-num{
+    display:flex; align-items:flex-start; justify-content:center;
+    font-size:.85rem; font-weight:650; color:var(--text-3);
+    padding-top:.15rem;
+  }
+  .stage-current .stage-num{color:var(--accent)}
+  .stage-body{min-width:0}
+  .stage-title{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap}
+  .stage-name{font-weight:650; font-size:1.02rem; letter-spacing:-.01em}
+  .stage-badge{
+    font-size:.7rem; font-weight:600; letter-spacing:.04em;
+    color:#fff; background:var(--accent);
+    padding:.18rem .6rem; border-radius:999px;
+  }
+  .stage-desc{margin-top:.45rem; font-size:.92rem; line-height:1.7; color:var(--text-2)}
+
+  /* ===== 说明卡片 ===== */
+  .note{
+    display:flex; gap:.75rem; align-items:flex-start;
+    margin-top:1.25rem; padding:1rem 1.25rem;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:1rem;
+    font-size:.88rem; line-height:1.7; color:var(--text-2);
+  }
+  .note svg{flex-shrink:0; margin-top:.2rem; color:var(--text-3)}
+  .note p{margin:0}
+
+  /* ===== 页脚 ===== */
+  footer{
+    margin-top:3rem; border-top:1px solid var(--border);
+    padding:2rem 0 2.75rem; font-size:.8rem; color:var(--text-3);
+  }
+  .foot-in{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  footer a{color:var(--text-2); transition:color .2s}
+  footer a:hover{color:var(--accent)}
+
+  /* ===== 无障碍：减弱动效 ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rise{animation:fade .2s ease both}
+    .stage,.benefit{transition:opacity .2s ease}
+    .stage:hover,.benefit:hover{transform:none}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .nav{background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none}
+    body::before{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 吸顶导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>听力计划</span>
+    </a>
+    <nav class="nav-links" aria-label="站内导航">
+      <a class="navlink" href="#why"><span>目标拆解</span></a>
+      <a class="navlink" href="#roadmap"><span>成长路线</span></a>
+      <a class="navlink" href="index.html"><span>30 天材料</span></a>
+      <a class="navlink" href="../index.html"><span>返回英语首页</span></a>
+      <a class="navlink" href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <div class="wrap">
+    <div class="hero rise d1">
+      <span class="badge"><span>总体计划 · 听力成长路线</span></span>
+      <h1>英语听力总体计划</h1>
+    </div>
+  </div>
+
+  <!-- ===== 一、为什么把大目标划分成小目标 ===== -->
+  <section id="why" class="wrap rise d2">
+    <div class="sec-head">
+      <h2>为什么需要把大目标划分成小目标？</h2>
+    </div>
+    <div class="intro">
+      <p>因为英语学习是一个长期过程。如果只知道最终目标是「听懂英语、能够交流」，这个目标太大，也很难判断自己每天的学习有没有效果。</p>
+      <p>把它拆成小目标，有三个好处：</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit">
+        <div class="benefit-title">
+          <span class="benefit-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span>方向明确</span>
+        </div>
+        <div class="benefit-body">知道当前应该训练什么。</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">
+          <span class="benefit-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg></span>
+          <span>容易反馈</span>
+        </div>
+        <div class="benefit-body">可以判断自己是否取得进步。</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-title">
+          <span class="benefit-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 3 6v3h8v-3c1-1 3-3 3-6a7 7 0 0 0-7-7z"/><path d="M9 21h6"/></svg></span>
+          <span>降低压力</span>
+        </div>
+        <div class="benefit-body">不需要每天想着最终目标还有多远。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 二、英语听力成长路线 ===== -->
+  <section id="roadmap" class="wrap rise d3">
+    <div class="sec-head">
+      <h2>英语听力成长路线</h2>
+    </div>
+    <div class="roadmap">
+
+      <div class="stage stage-current">
+        <div class="stage-num">阶段一</div>
+        <div class="stage-body">
+          <div class="stage-title">
+            <span class="stage-name">声音识别</span>
+            <span class="stage-badge">当前阶段</span>
+          </div>
+          <div class="stage-desc">从连续语流中识别熟悉的单词，建立声音与单词的联系。</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num">阶段二</div>
+        <div class="stage-body">
+          <div class="stage-title">
+            <span class="stage-name">短句理解</span>
+          </div>
+          <div class="stage-desc">能够跟上简单句子的速度，直接理解句意。</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num">阶段三</div>
+        <div class="stage-body">
+          <div class="stage-title">
+            <span class="stage-name">短文理解</span>
+          </div>
+          <div class="stage-desc">能够连续听懂一段简单英语，不容易因为漏听一句而丢失后面的内容。</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num">阶段四</div>
+        <div class="stage-body">
+          <div class="stage-title">
+            <span class="stage-name">自然语流理解</span>
+          </div>
+          <div class="stage-desc">逐渐适应弱读、连读、不同语速和更复杂的句子。</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num">阶段五</div>
+        <div class="stage-body">
+          <div class="stage-title">
+            <span class="stage-name">真实交流</span>
+          </div>
+          <div class="stage-desc">能够理解日常对话、不同说话者的表达，并参与交流。</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <p>这是一个简化的学习路线，不是严格的等级划分。实际训练中，各阶段会有重叠。</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot-in">
+    <span>guotao-sun / 408 · 由 GitHub Pages 托管</span>
+    <a href="https://github.com/guotao-sun/408" target="_blank" rel="noopener"><span>查看仓库 ↗</span></a>
+  </div>
+</footer>
+
+<script>
+  // 导航滚动阴影
+  (function(){
+    var nav = document.getElementById('nav');
+    var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+</script>
+</body>
+</html>
